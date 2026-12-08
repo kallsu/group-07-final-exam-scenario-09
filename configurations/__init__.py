@@ -1,1 +1,0 @@
-"""Shared smart-home configuration."""
