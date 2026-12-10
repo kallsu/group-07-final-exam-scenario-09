@@ -12,12 +12,12 @@ requirements:
     implementation: >-
       The additive S09 schema seeds synthetic TANK-01 with a 500 L opening volume
       and 1,000 L capacity, stores text event IDs and run-scoped transactions, and
-      the repository calculates opening + receipts - dispatches while locking the
-      tank row for transaction checks. Service tests using a fake repository verify
-      a 100 L receipt plus a 50 L dispatch yields 550 L and reject duplicate and
-      over-balance dispatches. API authorization and live SQL/API agreement were
-      not observed in this validation.
-    evidence_refs: ["database/s09.sql", "s09/repository.py", "s09/service.py", "tests/test_s09_schema_contract.py", "tests/test_s09_service.py"]
+      the repository locks the tank row and uses the shared tank_balance() rule
+      to calculate available volume before transaction checks. Service tests using
+      a fake repository verify a 100 L receipt plus a 50 L dispatch yields 550 L
+      and reject duplicate and over-balance dispatches. API authorization and live
+      SQL/API agreement were not observed in this validation.
+    evidence_refs: ["database/s09.sql", "s09/repository.py", "s09/service.py", "s09/rules.py", "tests/test_s09_schema_contract.py", "tests/test_s09_service.py"]
   - id: "US-04"
     implementation: >-
       S09Service uses the shared discrepancy rule and persists the absolute

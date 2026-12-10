@@ -13,4 +13,5 @@ reflections:
       - "fixtures/scenario-cases.yml"
 ai_entry_ids:
   - "AI-S09-MEMBER03-EVIDENCE-01"
+  - "AI-S09-MEMBER03-BALANCE-02"
 integrity_confirmation: false
