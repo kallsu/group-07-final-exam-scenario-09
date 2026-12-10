@@ -1,0 +1,15 @@
+# Sai Thit Swan Thu — individual reflection
+# DRAFT ONLY: Replace each TODO with your own truthful reflection and evidence links.
+# Set integrity_confirmation to true only after you personally review and confirm the statement.
+student_id: "6804860018"
+reflections:
+  - topic: "My implementation contribution"
+    reflection: "TODO: Describe the code, tests, issues, commits and pull requests you personally completed. Be specific and truthful."
+    evidence_refs:
+      - "SCENARIO.md"
+  - topic: "Technical decisions, testing and learning"
+    reflection: "TODO: Explain one technical decision or problem you personally handled, how you tested it, what the result was, and what you learned."
+    evidence_refs:
+      - "fixtures/scenario-cases.yml"
+ai_entry_ids: []
+integrity_confirmation: false

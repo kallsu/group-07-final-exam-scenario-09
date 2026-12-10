@@ -1,0 +1,31 @@
+# DRAFT ONLY — record observed results after running each investigation.
+# Keep expected results separate from actual observations. Use the contributor who led each case.
+cases:
+  - id: "F-01"
+    student_id: "6804860018"
+    trigger: "S09-C23 / S09-X23: Publish the same valid telemetry payload twice with the same event ID at QoS 1."
+    observed: "NOT RUN: Record the independent MQTT observation, raw event count, SQL row count and duplicate trace."
+    diagnosis: "NOT RUN: Record the actual cause or confirm that duplicate protection behaved as designed."
+    rerun_outcome: "NOT RUN: Reset the scoped synthetic run and repeat; record the actual result."
+    evidence_refs: ["fixtures/scenario-cases.yml"]
+  - id: "F-02"
+    student_id: "6804860016"
+    trigger: "S09-C24 / S09-X24: Inject an SQL write failure for event A, restore writes, then publish a fresh event B."
+    observed: "NOT RUN: Record whether A remains raw-present/SQL-absent and whether B has one raw and one SQL row."
+    diagnosis: "NOT RUN: Record the actual write failure and whether an explicit replay was performed. Do not claim implicit retry."
+    rerun_outcome: "NOT RUN: Restore writes, reset only this run and repeat the failed-write/fresh-event sequence."
+    evidence_refs: ["fixtures/scenario-cases.yml"]
+  - id: "F-03"
+    student_id: "6804860006"
+    trigger: "S09-C25 / S09-X25: Publish a string where a numeric telemetry field is required."
+    observed: "NOT RUN: Record the validation reason and raw/SQL lookups for the event ID."
+    diagnosis: "NOT RUN: Record the actual validation or processing fault, if any."
+    rerun_outcome: "NOT RUN: Repeat with invalid input, then corrected input using a fresh event ID; record actual results."
+    evidence_refs: ["fixtures/scenario-cases.yml"]
+  - id: "F-04"
+    student_id: "6704864036"
+    trigger: "S09-C26 / S09-X26: Interrupt SQL history reads while a known event is stored."
+    observed: "NOT RUN: Record the API status, safe response body and dashboard error."
+    diagnosis: "NOT RUN: Record the actual read-path failure and affected component."
+    rerun_outcome: "NOT RUN: Restore SQL reads and confirm the same stored event is returned."
+    evidence_refs: ["fixtures/scenario-cases.yml"]
