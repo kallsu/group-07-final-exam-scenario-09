@@ -11,6 +11,8 @@ import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
+from s09.rules import tank_balance
+
 
 class S09Repository:
     def __init__(self, database_url: str | None = None):
@@ -268,7 +270,11 @@ class S09Repository:
                 """,
                 (run_id, tank_id),
             ).fetchone()
-            available = tank["opening_volume_l"] + totals["receipts_l"] - totals["dispatches_l"]
+            available = tank_balance(
+                tank["opening_volume_l"],
+                totals["receipts_l"],
+                totals["dispatches_l"],
+            )
             if kind == "dispatch" and volume > available:
                 raise ValueError("dispatch volume exceeds available tank balance")
             if kind == "receipt" and tank["capacity_l"] is not None and available + volume > tank["capacity_l"]:
