@@ -1,0 +1,31 @@
+# DRAFT ONLY — replace all TODOs with the team's actual implementation and evidence.
+# Do not claim a requirement is complete until the submitted revision has been tested.
+architecture: "TODO: Describe the actual S09 architecture and trace telemetry from simulator through MQTT, ingestion, raw storage, processing, PostgreSQL, API and phone dashboard. Also describe the separate command and reported-state path."
+requirements:
+  - id: "US-01"
+    implementation: "TODO: Describe the implemented tank telemetry and 390 px dashboard result. Include observed S09-C20 results."
+    evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml"]
+  - id: "US-02"
+    implementation: "TODO: Describe each implemented tank sensor, actuator, trigger and observed effect. Include S09-C01 to S09-C04 and S09-C09."
+    evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml"]
+  - id: "US-03"
+    implementation: "TODO: Describe receipt, dispatch, transaction history and balance behaviour. Include S09-C05 to S09-C07."
+    evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml"]
+  - id: "US-04"
+    implementation: "TODO: Describe discrepancy calculation, threshold comparison and dashboard alert. Include S09-C08."
+    evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml"]
+  - id: "US-05"
+    implementation: "TODO: Describe authorisation, command publication, device-reported state correlation and simulated effect. Include S09-C22."
+    evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml"]
+  - id: "US-06"
+    implementation: "TODO: Describe S09-C21 and the actual F-01 to F-04 failure/recovery results."
+    evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml", "evidence/debugging.yml"]
+  - id: "US-07"
+    implementation: "TODO: Describe the measured manual/prototype task, actual elapsed times and prototype-minus-baseline difference. Do not use example timings."
+    evidence_refs: ["SCENARIO.md", "evidence/cost-benefit.yml"]
+baseline_differences: "TODO: Compare the Lesson 11 connected-home starter with the actual S09 extensions. Identify reused components and changed/new behaviour."
+startup_refs:
+  - "README.md"
+  - "compose.yaml"
+responsible_data_handling: "TODO: Document synthetic-only data, data collected, access controls, retention, deletion, command authorisation and applicable PDPA considerations."
+limitations: "TODO: State features not implemented, tests not run, known defects, environmental constraints and any unverified claims."
