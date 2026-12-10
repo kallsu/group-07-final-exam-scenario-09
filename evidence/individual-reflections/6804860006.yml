@@ -11,5 +11,6 @@ reflections:
     reflection: "TODO: Explain one technical decision or problem you personally handled, how you tested it, what the result was, and what you learned."
     evidence_refs:
       - "fixtures/scenario-cases.yml"
-ai_entry_ids: []
+ai_entry_ids:
+  - "AI-S09-MEMBER03-EVIDENCE-01"
 integrity_confirmation: false

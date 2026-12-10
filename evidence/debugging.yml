@@ -18,10 +18,20 @@ cases:
   - id: "F-03"
     student_id: "6804860006"
     trigger: "S09-C25 / S09-X25: Publish a string where a numeric telemetry field is required."
-    observed: "NOT RUN: Record the validation reason and raw/SQL lookups for the event ID."
-    diagnosis: "NOT RUN: Record the actual validation or processing fault, if any."
-    rerun_outcome: "NOT RUN: Repeat with invalid input, then corrected input using a fresh event ID; record actual results."
-    evidence_refs: ["fixtures/scenario-cases.yml"]
+    observed: >-
+      The S09 contract unit test rejects the string "not-a-number" with
+      ContractError, alongside null, boolean, non-finite and oversized values.
+      No MQTT publish or raw/typed SQL lookup was performed, so database absence
+      for an event ID was not observed.
+    diagnosis: >-
+      normalise_telemetry requires the value to be an int or float (excluding
+      booleans) and rejects invalid values before it returns a normalized event.
+      The test exercises this contract, not the MQTT-to-database processing path.
+    rerun_outcome: >-
+      The required live invalid-then-corrected publish using a fresh event ID was
+      not run. Only the contract unit test was run; no live retry outcome is
+      claimed.
+    evidence_refs: ["s09/contracts.py", "tests/test_s09_contracts.py", "fixtures/scenario-cases.yml"]
   - id: "F-04"
     student_id: "6704864036"
     trigger: "S09-C26 / S09-X26: Interrupt SQL history reads while a known event is stored."

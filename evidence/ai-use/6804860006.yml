@@ -3,4 +3,23 @@
 # Do not copy another member's record. Record actual prompts, decisions and verification.
 # Leave entries empty only if you have not yet recorded any interaction; update before submission.
 student_id: "6804860006"
-entries: []
+entries:
+  - id: "AI-S09-MEMBER03-EVIDENCE-01"
+    date_utc: "2026-12-10T06:22:12Z"
+    task_ref: "Member 03 scope and evidence review"
+    tool: "Copilot SDK in VS Code"
+    purpose: "Review Member 03 implementation evidence and verify the numeric-input contract case without inventing live system observations."
+    prompt_excerpt: "Please check the whole project again and do only instructions from v2-Member_03_6804860006 with evidence files."
+    response_excerpt: "I’ll inspect the Member 03 instructions and existing evidence files first, then update only Member 03 evidence that can be supported by actual project/test observations. I won’t invent personal or live-broker evidence."
+    decision: "adapted"
+    reason: "The changes were limited to Member 03 code/tests and the matching evidence fields; live integration claims and personal reflection statements were left unasserted."
+    output_used: "Added a string-valued numeric-field case to tests/test_s09_contracts.py and documented the verified US-03, US-04 and F-03 results in the evidence files."
+    verification_method: "Ran python -m unittest discover -s tests -p 'test_s09_*.py', python -m unittest discover -s tests, node --test tests/test_personal_access_frontend.mjs, python -m compileall -q s09 tests and python tools/validate.py."
+    verification_result: "All 18 S09 tests passed; the full Python suite passed 135 tests with 9 skipped; all 10 frontend tests passed; compileall succeeded. The evidence validator failed with 'Failure case references a non-member' because group.yml still contains placeholder student_id 00000001 while debugging.yml records 6804860006."
+    evidence_refs:
+      - "tests/test_s09_contracts.py"
+      - "tests/test_s09_service.py"
+      - "evidence/group-answer.yml"
+      - "evidence/debugging.yml"
+      - "group.yml"
+    limitations: "No live MQTT F-03 run, raw/typed SQL lookup, API or browser validation, or corrected-event retry was performed. The personal reflections and integrity confirmation remain for the student to complete. The model identifier was not available."

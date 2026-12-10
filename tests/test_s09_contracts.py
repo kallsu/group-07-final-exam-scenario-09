@@ -24,7 +24,7 @@ class S09ContractTests(unittest.TestCase):
         self.assertEqual(event["observed_at"].isoformat(), "2026-12-10T03:00:00+00:00")
 
     def test_missing_invalid_and_non_finite_values_are_rejected(self):
-        for value in (None, True, float("nan"), float("inf"), 10**4000):
+        for value in ("not-a-number", None, True, float("nan"), float("inf"), 10**4000):
             with self.subTest(value=repr(value)[:20]):
                 with self.assertRaises(ContractError):
                     normalise_telemetry(valid_payload(value=value))
