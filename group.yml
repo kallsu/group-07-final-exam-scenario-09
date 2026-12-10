@@ -27,6 +27,7 @@
       "gateway",
       "ingestion",
       "sensors",
+      "s09",
       "tools",
       "mqtt_connection.py",
       "registration_client.py"

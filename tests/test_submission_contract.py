@@ -19,6 +19,7 @@ class SubmissionContractTests(unittest.TestCase):
         self.root = Path(stage.name)
         for name in COMPONENTS | {"fixtures", "tests", "tools"}:
             (self.root / name).mkdir()
+        shutil.copytree(ROOT / "s09", self.root / "s09")
         shutil.copytree(ROOT / "template", self.root / "template")
         group = load(ROOT / "template/group.example.yml")
         for name in [*group["paths"]["dependencies"], group["paths"]["compose"],
