@@ -1,6 +1,6 @@
 # Member 03 — Thein Htet Aung (6804860006)
 
-**Branch:** `feat/s09-thein-database`  
+**Branch:** `TheinHtetAung-6804860006`  
 **Workstream:** W3 — Processing and SQL  
 **Primary scope:** US-03 (lead), US-04 calculation/storage support; F-03 lead
 

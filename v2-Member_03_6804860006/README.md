@@ -1,6 +1,6 @@
 # Thein Htet Aung — 6804860006
 
-**Personal branch:** `feat/s09-thein-database`
+**Personal branch:** `TheinHtetAung-6804860006`
 **Primary role:** W3 Processing/SQL; US-03 lead; US-04 calculation/storage; F-03 validation/storage lead
 
 ## Important: branch model
@@ -10,8 +10,8 @@ Create this one personal branch from the current `main`. Use it for every child 
 ```bash
 git switch main
 git pull origin main
-git switch -c feat/s09-thein-database
-git push -u origin feat/s09-thein-database
+git switch -c TheinHtetAung-6804860006
+git push -u origin TheinHtetAung-6804860006
 ```
 
 ## Owned code files

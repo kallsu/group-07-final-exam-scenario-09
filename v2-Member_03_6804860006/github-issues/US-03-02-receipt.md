@@ -3,7 +3,7 @@
 **Parent User Story:** `US-03` — create this as a direct sub-issue of the parent Issue. Replace the parent placeholder after the parent has been created.
 
 **Assigned member:** Thein Htet Aung (`6804860006`)  
-**Personal branch:** `feat/s09-thein-database` — use the same personal branch for all issues assigned to you; do not create a separate branch for this child issue.
+**Personal branch:** `TheinHtetAung-6804860006` — use the same personal branch for all issues assigned to you; do not create a separate branch for this child issue.
 **Acceptance mapping:** S09-C05; S09-X05
 
 ## Operation to implement
