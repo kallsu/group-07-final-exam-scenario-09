@@ -1,0 +1,17 @@
+test_command_topic (__main__.TestFixtureRunner.test_command_topic) ... ok
+test_event_id_scoping (__main__.TestFixtureRunner.test_event_id_scoping) ... ok
+test_fresh_event_id_scoping (__main__.TestFixtureRunner.test_fresh_event_id_scoping) ... ok
+test_incorrect_variant_selection (__main__.TestFixtureRunner.test_incorrect_variant_selection) ... ok
+test_invalid_run_id (__main__.TestFixtureRunner.test_invalid_run_id) ... ok
+test_invalid_value_variant (__main__.TestFixtureRunner.test_invalid_value_variant) ... ok
+test_load_fixtures (__main__.TestFixtureRunner.test_load_fixtures) ... ok
+test_missing_value_variant (__main__.TestFixtureRunner.test_missing_value_variant) ... ok
+test_original_fixture_preserved (__main__.TestFixtureRunner.test_original_fixture_preserved) ... ok
+test_unknown_fixture (__main__.TestFixtureRunner.test_unknown_fixture) ... ok
+test_valid_run_id (__main__.TestFixtureRunner.test_valid_run_id) ... ok
+test_valid_telemetry (__main__.TestFixtureRunner.test_valid_telemetry) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK
