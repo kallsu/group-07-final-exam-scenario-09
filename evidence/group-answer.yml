@@ -9,35 +9,17 @@ requirements:
     implementation: "TODO: Describe each implemented tank sensor, actuator, trigger and observed effect. Include S09-C01 to S09-C04 and S09-C09."
     evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml"]
   - id: "US-03"
-    implementation: >-
-      The additive S09 schema seeds synthetic TANK-01 with a 500 L opening volume
-      and 1,000 L capacity, stores text event IDs and run-scoped transactions, and
-      the repository locks the tank row and uses the shared tank_balance() rule
-      to calculate available volume before transaction checks. Service tests using
-      a fake repository verify a 100 L receipt plus a 50 L dispatch yields 550 L
-      and reject duplicate and over-balance dispatches. API authorization and live
-      SQL/API agreement were not observed in this validation.
-    evidence_refs: ["database/s09.sql", "s09/repository.py", "s09/service.py", "s09/rules.py", "tests/test_s09_schema_contract.py", "tests/test_s09_service.py"]
+    implementation: "TODO: Describe receipt, dispatch, transaction history and balance behaviour. Include S09-C05 to S09-C07."
+    evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml"]
   - id: "US-04"
-    implementation: >-
-      S09Service uses the shared discrepancy rule and persists the absolute
-      registered-versus-metered volume difference; an alert is raised only when
-      the difference is greater than the threshold. Service tests using a fake
-      repository verify 100 L registered, 90 L metered and a 5 L threshold gives
-      a 10 L alert, while a 5 L difference at the same threshold does not alert.
-      Live database, API and dashboard alert behaviour were not observed.
-    evidence_refs: ["s09/service.py", "s09/repository.py", "s09/rules.py", "tests/test_s09_service.py"]
+    implementation: "TODO: Describe discrepancy calculation, threshold comparison and dashboard alert. Include S09-C08."
+    evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml"]
   - id: "US-05"
     implementation: "TODO: Describe authorisation, command publication, device-reported state correlation and simulated effect. Include S09-C22."
     evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml"]
   - id: "US-06"
-    implementation: >-
-      For F-03, the S09 telemetry contract rejects string values and other
-      non-numeric or non-finite values before returning a normalized event. The
-      S09 unit suite covers this validation; MQTT publication, raw/typed SQL
-      lookups and a corrected-event retry were not performed, so the end-to-end
-      failure/recovery result remains unverified.
-    evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml", "evidence/debugging.yml", "s09/contracts.py", "tests/test_s09_contracts.py"]
+    implementation: "TODO: Describe S09-C21 and the actual F-01 to F-04 failure/recovery results."
+    evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml", "evidence/debugging.yml"]
   - id: "US-07"
     implementation: "TODO: Describe the measured manual/prototype task, actual elapsed times and prototype-minus-baseline difference. Do not use example timings."
     evidence_refs: ["SCENARIO.md", "evidence/cost-benefit.yml"]

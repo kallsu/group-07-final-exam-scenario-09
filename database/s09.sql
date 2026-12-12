@@ -1,5 +1,6 @@
 -- Scenario 09 extension. Existing Lesson 11 tables remain unchanged.
 -- Source event IDs are TEXT to preserve the published fixture identifiers.
+-- Fixture event IDs are TEXT (e.g. s09-trace-01), not UUIDs.
 
 CREATE TABLE IF NOT EXISTS s09_tanks (
     tank_id TEXT PRIMARY KEY,
@@ -7,11 +8,11 @@ CREATE TABLE IF NOT EXISTS s09_tanks (
     capacity_l NUMERIC(12,2) CHECK (capacity_l IS NULL OR capacity_l > 0),
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-
 INSERT INTO s09_tanks (tank_id, opening_volume_l, capacity_l)
 VALUES ('TANK-01', 500, 1000)
 ON CONFLICT (tank_id) DO NOTHING;
 
+-- Raw event insertion is committed separately from typed processing for S09-C24/F-02.
 CREATE TABLE IF NOT EXISTS s09_raw_events (
     run_id TEXT NOT NULL,
     event_id TEXT NOT NULL,
@@ -41,7 +42,6 @@ CREATE TABLE IF NOT EXISTS s09_telemetry (
     PRIMARY KEY (run_id, event_id, metric),
     FOREIGN KEY (run_id, event_id) REFERENCES s09_raw_events(run_id, event_id)
 );
-
 CREATE INDEX IF NOT EXISTS ix_s09_telemetry_tank_metric_time
     ON s09_telemetry (run_id, tank_id, metric, observed_at DESC);
 
@@ -56,10 +56,10 @@ CREATE TABLE IF NOT EXISTS s09_ingestion_trace (
     error_type TEXT,
     safe_message TEXT
 );
-
 CREATE INDEX IF NOT EXISTS ix_s09_ingestion_trace_event
     ON s09_ingestion_trace (run_id, event_id, occurred_at);
 
+-- Event IDs are retained on oil movements so SQL and the browser can show traceability.
 CREATE TABLE IF NOT EXISTS s09_transactions (
     run_id TEXT NOT NULL,
     transaction_id TEXT NOT NULL,
@@ -71,7 +71,6 @@ CREATE TABLE IF NOT EXISTS s09_transactions (
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY (run_id, transaction_id)
 );
-
 CREATE INDEX IF NOT EXISTS ix_s09_transactions_tank_time
     ON s09_transactions (run_id, tank_id, created_at DESC);
 
@@ -105,6 +104,7 @@ CREATE TABLE IF NOT EXISTS s09_commands (
     PRIMARY KEY (run_id, command_id)
 );
 
+-- Deterministic opt-in typed-write fault used only to demonstrate F-02.
 CREATE TABLE IF NOT EXISTS s09_fault_injections (
     run_id TEXT NOT NULL,
     event_id TEXT NOT NULL,

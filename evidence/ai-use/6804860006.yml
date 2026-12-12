@@ -3,6 +3,7 @@
 # Do not copy another member's record. Record actual prompts, decisions and verification.
 # Leave entries empty only if you have not yet recorded any interaction; update before submission.
 student_id: "6804860006"
+<<<<<<< HEAD
 entries:
   - id: "AI-S09-MEMBER03-EVIDENCE-01"
     date_utc: "2026-12-10T06:22:12Z"
@@ -42,3 +43,6 @@ entries:
       - "v2-Member_03_6804860006/MEMBER_GUIDE.md"
       - "evidence/group-answer.yml"
     limitations: "No live PostgreSQL or MQTT acceptance run was performed after this change, and the API/browser behavior was not verified. The model identifier was not available."
+=======
+entries: []
+>>>>>>> origin/main
