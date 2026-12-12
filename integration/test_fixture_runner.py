@@ -33,7 +33,8 @@ class TestFixtureRunner(unittest.TestCase):
             "invalid/run",
             "invalid+run",
             "invalid#run",
-            "invalid run"
+            "invalid run",
+            "a" * 65
         ]
 
         for run_id in invalid_ids:
@@ -186,6 +187,46 @@ class TestFixtureRunner(unittest.TestCase):
                     prepare_fixture(
                         fixture, self.run_id, variant
                     )
+
+
+    def test_maximum_run_id_length(self):
+        validate_run_id("a" * 64)
+
+    def test_excessive_run_id_length(self):
+        with self.assertRaises(ValueError):
+            validate_run_id("a" * 65)
+
+
+    def test_maximum_event_id_length(self):
+        fixture = copy.deepcopy(
+            find_fixture(self.fixtures, "S09-X20")
+        )
+
+        fixture["payload"]["event_id"] = "a" * (
+            128 - len(self.run_id) - 1
+        )
+
+        result = prepare_fixture(
+            fixture, self.run_id, "original"
+        )
+
+        self.assertEqual(
+            len(result["payload"]["event_id"]), 128
+        )
+
+    def test_excessive_event_id_length(self):
+        fixture = copy.deepcopy(
+            find_fixture(self.fixtures, "S09-X20")
+        )
+
+        fixture["payload"]["event_id"] = "a" * (
+            129 - len(self.run_id) - 1
+        )
+
+        with self.assertRaises(ValueError):
+            prepare_fixture(
+                fixture, self.run_id, "original"
+            )
 
 
 if __name__ == "__main__":

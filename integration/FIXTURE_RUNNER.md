@@ -166,3 +166,99 @@ No formal Scenario 09 acceptance test is claimed as passed.
 - integration/TEST_PLAN.md
 - integration/FAILURE_RUNBOOK.md
 - integration/mqtt_observer.py
+
+## Automated Unit Testing
+
+The fixture runner includes 12 automated unit tests using Python's built-in unittest framework.
+
+Test file: `integration/test_fixture_runner.py`
+
+Run the tests from the repository root:
+
+```powershell
+py integration/test_fixture_runner.py
+```
+
+Save reproducible test evidence:
+
+```powershell
+py integration/test_fixture_runner.py 2>&1 | Tee-Object -FilePath integration/logs/fixture-unit-tests.txt
+```
+
+### Observed Results — 2026-12-11
+
+- Tests executed: 12
+- Tests passed: 12
+- Failures: 0
+- Errors: 0
+- Initial execution time: 0.003 seconds
+- Repeat execution time: 0.001 seconds
+
+Both executions completed successfully.
+
+Evidence: `integration/logs/fixture-unit-tests.txt`
+
+The tests verify fixture loading, payload generation, event ID scoping, input validation, command topic generation and preservation of original fixture data.
+
+These tests require neither Docker nor an external MQTT connection.
+
+The results demonstrate fixture runner functionality only. They do not establish formal Scenario 09 acceptance, database recovery or end-to-end system correctness.
+
+## Shared Technical Contract Compatibility
+
+The integration tools were reviewed against the Member 03 and Member 04 technical implementations.
+
+Reference commits:
+
+- Member 03: 0ed5c3a
+- Member 04: ff0634c
+
+### Compatibility Improvements
+
+- Run IDs are restricted to 1–64 letters, numbers, hyphens or underscores.
+- Generated event IDs and fresh event IDs must not exceed 128 characters.
+- Empty and non-string original event IDs are rejected.
+- Unsupported fixture variants are rejected.
+- Direct actuator command publishing through the fixture runner CLI is blocked.
+- Command fixtures remain available for dry-run previews.
+- Formal actuator commands must use the authorised API.
+- Original fixtures remain unchanged.
+
+### Automated Unit Testing
+
+Run from the repository root:
+
+```powershell
+py integration/test_fixture_runner.py
+```
+
+Save test evidence:
+
+```powershell
+py integration/test_fixture_runner.py 2>&1 | Tee-Object -FilePath integration/logs/fixture-unit-tests.txt
+```
+
+### Observed Results — 2026-12-12
+
+| Verification | Result |
+|---|---|
+| Existing 12 unit tests | PASS |
+| Maximum run ID length | PASS |
+| Excessive run ID length rejection | PASS |
+| Maximum event ID length | PASS |
+| Excessive event ID length rejection | PASS |
+| Direct command publishing rejection | PASS |
+
+All 16 automated unit tests passed.
+
+Evidence: `integration/logs/fixture-unit-tests.txt`
+
+The tests verify fixture preparation and input validation independently of Docker and MQTT connectivity.
+
+### Remaining Limitations
+
+Formal C22 verification requires the authorised API, actual actuator feedback and a verified simulated process change.
+
+The external MQTT handshake and publisher disconnection warning remain unresolved.
+
+Compatibility has been assessed through source inspection and local tooling tests. Full integrated runtime compatibility has not yet been established.

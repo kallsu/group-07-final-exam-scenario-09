@@ -20,10 +20,10 @@ BROKER = args.broker
 PORT = args.port
 RUN_ID = args.run_id
 
-if not re.fullmatch(r"[A-Za-z0-9_-]+", RUN_ID):
+if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", RUN_ID):
     parser.error(
-        "Run ID must contain only letters, numbers, "
-        "hyphens and underscores."
+        "Run ID must contain 1-64 letters, numbers, "
+        "hyphens or underscores."
     )
 
 TOPIC_PREFIX = f"128-354/s09/{RUN_ID}"

@@ -26,10 +26,12 @@ def find_fixture(fixtures, fixture_id):
 
 
 def validate_run_id(run_id):
-    if not re.fullmatch(r"[A-Za-z0-9_-]+", run_id):
+    if not isinstance(run_id, str) or not re.fullmatch(
+        r"[A-Za-z0-9_-]{1,64}", run_id
+    ):
         raise ValueError(
-            "Run ID must contain only letters, numbers, "
-            "hyphens and underscores."
+            "Run ID must contain 1-64 letters, numbers, "
+            "hyphens or underscores."
         )
 
 
@@ -38,7 +40,23 @@ def prepare_fixture(fixture, run_id, variant):
 
     payload = copy.deepcopy(fixture["payload"])
 
-    original_event_id = payload["event_id"]
+    original_event_id = payload.get("event_id")
+
+    if (
+        not isinstance(original_event_id, str)
+        or not original_event_id.strip()
+    ):
+        raise ValueError(
+            "event_id must be a non-empty string."
+        )
+
+    if "fresh_event_id" in payload:
+        fresh_id = payload["fresh_event_id"]
+
+        if not isinstance(fresh_id, str) or not fresh_id.strip():
+            raise ValueError(
+                "fresh_event_id must be a non-empty string."
+            )
 
     payload["run_id"] = run_id
     payload["event_id"] = f"{run_id}-{original_event_id}"
@@ -65,6 +83,19 @@ def prepare_fixture(fixture, run_id, variant):
 
         payload["value"] = "bad"
         payload["event_id"] += "-invalid"
+
+    elif variant != "original":
+        raise ValueError(f"Unknown variant: {variant}")
+
+    for field in ["event_id", "fresh_event_id"]:
+        if field in payload:
+            value = payload[field]
+
+            if len(value) > 128:
+                raise ValueError(
+                    f"{field} must be no longer "
+                    "than 128 characters."
+                )
 
     category = (
         "command"
@@ -191,6 +222,11 @@ def main():
                 raise ValueError(
                     "Derived fixture publishing requires "
                     "--allow-derived."
+                )
+
+            if fixture["kind"] == "command":
+                raise ValueError(
+                    "Use the authorised API for actuator commands."
                 )
 
             publish_fixture(
