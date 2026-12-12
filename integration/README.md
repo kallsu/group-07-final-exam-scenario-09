@@ -69,3 +69,54 @@ The test publisher displayed a disconnection warning, although all three message
 The external broker handshake failure and publisher warning remain unresolved.
 
 These results demonstrate local observer functionality only and do not constitute formal Scenario 09 acceptance-test results.
+
+## Enhanced MQTT Observer — Command Correlation
+
+The observer was extended to support command and state correlation with the Member 04 MQTT implementation.
+
+Additional evidence fields:
+
+- `command_id`: Identifies related command and reported-state messages.
+- `broker`: Records the actual MQTT broker.
+- `port`: Records the actual broker port.
+- `duplicate`: Records the MQTT duplicate-delivery flag.
+
+Additional improvements:
+
+- Strict run ID validation.
+- Verification of granted subscription QoS.
+- MQTT disconnection logging.
+- Removal of redundant broker configuration.
+
+### Local Verification Results
+
+- Date: 2026-12-12
+- Run ID: g07-command-test-20261212-131140
+- Broker: 127.0.0.1:11883
+- Command ID: cmd-test-001
+- Synthetic device: TEST-VALVE
+
+| Verification | Result |
+|---|---|
+| Local MQTT connection | PASS |
+| Three QoS 1 subscriptions | PASS |
+| Command message capture | PASS |
+| State message capture | PASS |
+| Matching command IDs | PASS |
+| Broker and port metadata | PASS |
+| Duplicate flag recording | PASS |
+| JSONL evidence storage | PASS |
+
+Exactly two records were captured.
+
+Evidence: `integration/logs/g07-command-test-20261212-131140.jsonl`
+
+### Limitations
+
+The command and state messages were published independently as synthetic test messages. This verifies message capture and identifier correlation, not actual actuator execution.
+
+The MQTT duplicate flag does not independently establish application-level deduplication.
+
+The publisher disconnection warning and external MQTT handshake failure remain unresolved.
+
+Formal S09-C22 acceptance requires an authorised network command, actual actuator feedback and verification of the resulting simulated process change.
