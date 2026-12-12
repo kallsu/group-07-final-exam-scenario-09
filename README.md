@@ -19,6 +19,12 @@ Open [the API readiness endpoint](http://127.0.0.1:18000/api/v1/health) and [the
 
 If startup fails, check `docker compose ps` and `docker compose logs gateway ingestion postgres backend`. Check the port mappings and use the browser's API requests to distinguish an empty history from a failed read. Restart with `docker compose down` followed by the startup command. This retains SQL data. For a disposable test, start with `docker compose -p s09-replay up --build --wait` and finish with `docker compose -p s09-replay down --volumes`. This erases that test project's database.
 
+The S09 tables are created by Compose on a fresh PostgreSQL volume. If the stack already has an initialized volume, apply the additive S09 schema once from the repository root:
+
+```sh
+docker compose exec -T postgres psql -v ON_ERROR_STOP=1 -U telemetry -d telemetry < database/s09.sql
+```
+
 ## Seed synthetic data
 
 These instructions exercise the Lesson 11 baseline.
