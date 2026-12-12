@@ -4,8 +4,8 @@
   "project_title": "Oil Registration",
   "members": [
     {
-      "student_id": "00000001",
-      "github_username": "example-student"
+      "student_id": "6804860006",
+      "github_username": "TheinHtetAung-ux"
     }
   ],
   "paths": {
@@ -27,6 +27,7 @@
       "gateway",
       "ingestion",
       "sensors",
+      "s09",
       "tools",
       "mqtt_connection.py",
       "registration_client.py"
