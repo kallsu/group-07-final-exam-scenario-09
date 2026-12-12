@@ -1,15 +1,24 @@
-# Aung Pyae Sone — individual reflection
-# DRAFT ONLY: Replace each TODO with your own truthful reflection and evidence links.
-# Set integrity_confirmation to true only after you personally review and confirm the statement.
 student_id: "6704864036"
 reflections:
   - topic: "My implementation contribution"
-    reflection: "TODO: Describe the code, tests, issues, commits and pull requests you personally completed. Be specific and truthful."
+    reflection: "I implemented the W4 S09 API and dashboard changes in commit ff0634c: FastAPI routes and safe error responses (s09/api.py), operator authorization (s09/auth.py), MQTT command/state handling (s09/mqtt.py), the dashboard and client script, Nginx routing, and API/frontend tests. The dashboard presents readings, balance, transactions, discrepancies, and separates command acceptance from device confirmation. In this review, all six API tests were skipped because DATABASE_URL was unset; the frontend test could not run because Node.js was unavailable; and shared F-04 evidence remains NOT RUN. I do not claim those checks passed."
     evidence_refs:
-      - "SCENARIO.md"
+      - "s09/api.py"
+      - "s09/auth.py"
+      - "s09/mqtt.py"
+      - "frontend-web/s09.html"
+      - "frontend-web/scripts/s09.js"
+      - "frontend-web/nginx.conf"
+      - "frontend-web/Dockerfile"
+      - "tests/test_s09_api.py"
+      - "tests/test_s09_frontend.mjs"
   - topic: "Technical decisions, testing and learning"
-    reflection: "TODO: Explain one technical decision or problem you personally handled, how you tested it, what the result was, and what you learned."
+    reflection: "For F-04, I chose to return a safe HTTP 503 without database details and show a retrieval error in the dashboard instead of blank or misleading data. The code includes that handling, but the live F-04 recovery case remains unverified. I learned to align backend error responses with clear UI states and to distinguish implemented behavior from observed test results."
     evidence_refs:
-      - "fixtures/scenario-cases.yml"
-ai_entry_ids: []
-integrity_confirmation: True
+      - "s09/api.py"
+      - "frontend-web/scripts/s09.js"
+      - "tests/test_s09_api.py"
+      - "evidence/debugging.yml"
+ai_entry_ids:
+  - "AI-AUNG-W4-REFLECTION-01"
+integrity_confirmation: true
