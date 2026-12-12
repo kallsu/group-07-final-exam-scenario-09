@@ -1,6 +1,370 @@
-# Phone Myat Htut — AI-use record
-# Add one entry for EACH material AI interaction you personally used.
-# Do not copy another member's record. Record actual prompts, decisions and verification.
-# Leave entries empty only if you have not yet recorded any interaction; update before submission.
-student_id: "6704864004"
-entries: []
+{
+  "student_id": "6704864004",
+  "entries": [
+    {
+      "id": "AI-01",
+      "date_utc": "2026-12-10T14:37:40Z",
+      "task_ref": "W5/W6 - MQTT observer",
+      "tool": "ChatGPT",
+      "purpose": "Develop an independent MQTT observer for integration testing.",
+      "prompt_excerpt": "ok lets go",
+      "response_excerpt": "Subscribe to telemetry, command and state topics and record messages as JSONL evidence.",
+      "decision": "adapted",
+      "reason": "The observer provides independent MQTT verification and structured evidence collection.",
+      "output_used": "AI-generated MQTT observer code and usage instructions.",
+      "verification_method": "Execute the observer and publish three synthetic messages from a separate terminal.",
+      "verification_result": "Three distinct telemetry, command and state messages were captured with QoS 1 and saved successfully using the local broker. Git references: commit:70079cf.",
+      "evidence_refs": [
+        "integration/mqtt_observer.py",
+        "integration/README.md",
+        "integration/logs/g07-observer-20261210-211330.jsonl"
+      ],
+      "limitations": "The exact AI interaction timestamp was unavailable. The recorded date_utc is an estimated reference based on the related Git commit or test run, not the actual message timestamp."
+    },
+    {
+      "id": "AI-02",
+      "date_utc": "2026-12-10T14:37:40Z",
+      "task_ref": "W5 - MQTT troubleshooting",
+      "tool": "ChatGPT",
+      "purpose": "Diagnose MQTT connection failures.",
+      "prompt_excerpt": "WinError 10054: An existing connection was forcibly closed by the remote host",
+      "response_excerpt": "Test using your local Docker MQTT broker.",
+      "decision": "adapted",
+      "reason": "Local testing isolates observer functionality from external broker connectivity problems.",
+      "output_used": "MQTT debugging callbacks and configurable broker settings.",
+      "verification_method": "Inspect connection logs and test the observer using 127.0.0.1:11883.",
+      "verification_result": "Local CONNACK and three SUBACK responses were received. All subscriptions granted QoS 1. The external broker handshake remained unresolved. Git references: commit:70079cf.",
+      "evidence_refs": [
+        "integration/mqtt_observer.py",
+        "integration/README.md"
+      ],
+      "limitations": "The exact AI interaction timestamp was unavailable. The recorded date_utc is an estimated reference based on the related Git commit or test run, not the actual message timestamp."
+    },
+    {
+      "id": "AI-03",
+      "date_utc": "2026-12-11T13:27:06Z",
+      "task_ref": "W5/W6 - Integration test plan",
+      "tool": "ChatGPT",
+      "purpose": "Prepare a repeatable Scenario 09 integration test plan.",
+      "prompt_excerpt": "done opening testplan . md",
+      "response_excerpt": "Record the Git commit hash, generate a unique run ID and verify the relevant event IDs.",
+      "decision": "adopted",
+      "reason": "The proposed plan organizes the required acceptance tests and evidence collection.",
+      "output_used": "AI-generated integration test plan.",
+      "verification_method": "Compare the proposed acceptance criteria with fixtures/scenario-cases.yml and inspect the saved document.",
+      "verification_result": "The plan was saved, committed and pushed. Formal acceptance tests have not yet been executed. Git references: commit:be3008d.",
+      "evidence_refs": [
+        "fixtures/scenario-cases.yml",
+        "integration/TEST_PLAN.md"
+      ],
+      "limitations": "The exact AI interaction timestamp was unavailable. The recorded date_utc is an estimated reference based on the related Git commit or test run, not the actual message timestamp."
+    },
+    {
+      "id": "AI-04",
+      "date_utc": "2026-12-11T13:31:26Z",
+      "task_ref": "W5 - Failure and recovery runbook",
+      "tool": "ChatGPT",
+      "purpose": "Prepare procedures for the four required failure scenarios.",
+      "prompt_excerpt": "opened FAILURE_RUNBOOK.md",
+      "response_excerpt": "Define repeatable procedures for injecting, diagnosing and recovering from the four required failure scenarios.",
+      "decision": "adopted",
+      "reason": "The runbook separates failure injection, diagnosis, recovery and evidence collection.",
+      "output_used": "AI-generated failure and recovery runbook.",
+      "verification_method": "Inspect the documented procedures against the supplied failure case definitions.",
+      "verification_result": "Procedures for F-01 through F-04 were documented and committed. Actual failure execution remains pending. Git references: commit:997d03b.",
+      "evidence_refs": [
+        "fixtures/scenario-cases.yml",
+        "integration/FAILURE_RUNBOOK.md"
+      ],
+      "limitations": "The exact AI interaction timestamp was unavailable. The recorded date_utc is an estimated reference based on the related Git commit or test run, not the actual message timestamp."
+    },
+    {
+      "id": "AI-05",
+      "date_utc": "2026-12-11T13:46:01Z",
+      "task_ref": "W5/W6 - Synthetic fixture runner",
+      "tool": "ChatGPT",
+      "purpose": "Create a reusable tool for generating scoped synthetic test payloads.",
+      "prompt_excerpt": "lets go next one done",
+      "response_excerpt": "Read the original scenario fixtures and prepare scoped payloads without modifying the source file.",
+      "decision": "adapted",
+      "reason": "A reusable fixture runner reduces manual payload preparation and supports repeatability.",
+      "output_used": "AI-generated fixture runner implementation with dry-run mode and derived fixture variants.",
+      "verification_method": "Execute fixture listing and dry-run commands for X20, X21 and X25.",
+      "verification_result": "All 18 fixtures were loaded. Valid telemetry, missing-value and invalid-value payloads were generated successfully. Git references: commit:1cf975e.",
+      "evidence_refs": [
+        "integration/fixture_runner.py",
+        "integration/FIXTURE_RUNNER.md",
+        "fixtures/scenario-cases.yml"
+      ],
+      "limitations": "The exact AI interaction timestamp was unavailable. The recorded date_utc is an estimated reference based on the related Git commit or test run, not the actual message timestamp."
+    },
+    {
+      "id": "AI-06",
+      "date_utc": "2026-12-11T13:46:01Z",
+      "task_ref": "W5/W6 - Python debugging",
+      "tool": "ChatGPT",
+      "purpose": "Correct indentation errors in the fixture runner.",
+      "prompt_excerpt": "Submitted the modified fixture_runner.py source code for review.",
+      "response_excerpt": "There are two indentation errors and one redundant print statement.",
+      "decision": "adopted",
+      "reason": "The corrected implementation resolves Python indentation errors and prevents misleading dry-run output.",
+      "output_used": "Corrected Python source code.",
+      "verification_method": "Execute py_compile, the help command and an X20 dry run.",
+      "verification_result": "Compilation succeeded without errors. Command-line options and dry-run output worked correctly. Git references: commit:1cf975e.",
+      "evidence_refs": [
+        "integration/fixture_runner.py"
+      ],
+      "limitations": "The exact AI interaction timestamp was unavailable. The recorded date_utc is an estimated reference based on the related Git commit or test run, not the actual message timestamp."
+    },
+    {
+      "id": "AI-07",
+      "date_utc": "2026-12-11T13:46:01Z",
+      "task_ref": "W5/W6 - MQTT publishing and safeguards",
+      "tool": "ChatGPT",
+      "purpose": "Add and verify optional MQTT publishing and input safeguards.",
+      "prompt_excerpt": "Provided fixture runner dry-run results and MQTT observer output.",
+      "response_excerpt": "Enable optional publishing and verify delivery using the independent observer.",
+      "decision": "adapted",
+      "reason": "Explicit publishing and input validation reduce accidental or invalid test execution.",
+      "output_used": "MQTT publishing function, broker arguments and publishing safeguards.",
+      "verification_method": "Publish X20 locally, inspect JSONL evidence and test three rejected command-line inputs.",
+      "verification_result": "X20 was captured successfully. Derived publishing without permission, invalid run IDs and cost fixture publishing were rejected. The evidence file contained exactly one record. A publisher disconnection warning remained unresolved. Git references: commit:1cf975e.",
+      "evidence_refs": [
+        "integration/fixture_runner.py",
+        "integration/FIXTURE_RUNNER.md",
+        "integration/logs/g07-fixture-smoke-20261211-203859.jsonl"
+      ],
+      "limitations": "The exact AI interaction timestamp was unavailable. The recorded date_utc is an estimated reference based on the related Git commit or test run, not the actual message timestamp."
+    },
+    {
+      "id": "AI-08",
+      "date_utc": "2026-12-11T08:13:44Z",
+      "task_ref": "W5/W6 - Earlier integration assistance",
+      "tool": "OpenAI Codex and ChatGPT",
+      "purpose": "Prepare integration testing tools, review assessment requirements and validate earlier Member 5 evidence.",
+      "prompt_excerpt": "so can u give me back the prompt ? i will deny th push to github for now, check everything is according to the what the professsor want ?",
+      "response_excerpt": "Separate the two local archive-based runs from the assessed public-broker run.",
+      "decision": "rejected",
+      "reason": "I decided to restart from the previously verified MQTT observer commit rather than retain the earlier integration implementation and archive-based results.",
+      "output_used": "Earlier AI-assisted integration code and evidence were reviewed and backed up, but removed from the active branch.",
+      "verification_method": "Inspect Git history, preserve a backup branch and stash, restore the verified baseline and check Git status.",
+      "verification_result": "The earlier work was preserved in commit 745e0c7 and the backup-codex branch. The active branch was restored to commit 70079cf before independent development continued.",
+      "evidence_refs": [
+        "integration/logs/codex-restoration.txt"
+      ],
+      "limitations": "The recovered conversation reports two archive-based local integration runs. These are not formal acceptance results for the current integrated Git revision. The exact interaction timestamp and original Codex execution transcript remain unconfirmed. Timestamp is a reference estimate based on the Git stash creation time, not the actual AI message timestamp."
+    },
+    {
+      "id": "AI-09",
+      "date_utc": "2026-12-11T08:14:09Z",
+      "task_ref": "W6 - Repository restoration",
+      "tool": "ChatGPT",
+      "purpose": "Review previous AI-assisted work and restore a verified development baseline.",
+      "prompt_excerpt": "ok lets forget about the codex stuffs and can we restart from the very beginning?",
+      "response_excerpt": "Preserve a backup before restoring a clean starting point.",
+      "decision": "adopted",
+      "reason": "The original observer commit contains locally verified work that can be retained independently.",
+      "output_used": "Git backup, stash and restoration instructions.",
+      "verification_method": "Inspect Git branch, stash, commit history and working tree status.",
+      "verification_result": "The backup branch and stash were created successfully. The active branch returned to commit 70079cf with a clean working tree. Git references: commit:70079cf, Local backup-codex branch.",
+      "evidence_refs": [
+        "integration/logs/codex-restoration.txt"
+      ],
+      "limitations": "Timestamp is a reference estimate based on the Git reflog reset time, not the actual AI message timestamp."
+    },
+    {
+      "id": "AI-10",
+      "date_utc": "2026-12-11T15:23:50Z",
+      "task_ref": "W6 - Automated unit testing",
+      "tool": "ChatGPT",
+      "purpose": "Develop automated tests for the synthetic fixture runner.",
+      "prompt_excerpt": "Opened test_fixture_runner.py",
+      "response_excerpt": "We'll use Python's built-in unittest library.",
+      "decision": "adopted",
+      "reason": "Automated testing provides repeatable verification without additional dependencies.",
+      "output_used": "AI-generated Python unit tests and test execution instructions.",
+      "verification_method": "Execute the unit tests twice and save the terminal output using Tee-Object.",
+      "verification_result": "All 12 unit tests passed in both executions, with zero failures or errors. Git references: commit:f7dcfa9.",
+      "evidence_refs": [
+        "integration/test_fixture_runner.py",
+        "integration/logs/fixture-unit-tests.txt"
+      ],
+      "limitations": "The exact AI interaction timestamp was unavailable. The recorded date_utc is an estimated reference based on the related Git commit or test run, not the actual message timestamp."
+    },
+    {
+      "id": "AI-11",
+      "date_utc": "2026-12-11T15:42:14Z",
+      "task_ref": "W5 - External MQTT troubleshooting",
+      "tool": "ChatGPT",
+      "purpose": "Investigate the external MQTT connection failure using independent clients.",
+      "prompt_excerpt": "TcpTestSucceeded : True",
+      "response_excerpt": "Test the external broker using a different MQTT client.",
+      "decision": "adopted",
+      "reason": "Testing independent MQTT clients helps isolate whether the failure is specific to the Python observer.",
+      "output_used": "PowerShell connectivity checks and Docker Mosquitto diagnostic commands.",
+      "verification_method": "Run Test-NetConnection, the Python observer and mosquitto_sub inside the gateway container.",
+      "verification_result": "TCP connectivity succeeded, but both MQTT clients repeatedly sent CONNECT without receiving CONNACK. Local MQTT tests succeeded. The external handshake remains blocked and the root cause is unconfirmed.",
+      "evidence_refs": [
+        "integration/mqtt_observer.py",
+        "integration/README.md"
+      ],
+      "limitations": "The exact AI interaction timestamp was unavailable. The recorded date_utc is an estimated reference based on the related Git commit or test run, not the actual message timestamp."
+    },
+    {
+      "id": "AI-12",
+      "date_utc": "2026-12-11T17:21:32Z",
+      "task_ref": "S09-R30 - Cost-benefit experiment",
+      "tool": "ChatGPT",
+      "purpose": "Prepare a comparable manual and prototype timing experiment.",
+      "prompt_excerpt": "Provided evidence/cost-benefit.yml and template/cost-benefit.schema.yml.",
+      "response_excerpt": "Do not treat those zeros as actual measurements.",
+      "decision": "adopted",
+      "reason": "The procedure establishes comparable conditions and prevents unsupported performance or financial claims.",
+      "output_used": "AI-generated TX-01 cost-benefit experiment procedure.",
+      "verification_method": "Inspect the existing cost-benefit draft and schema, save the experiment procedure and verify the Git commit.",
+      "verification_result": "The experiment procedure was committed and pushed. Actual baseline and prototype timings have not been measured. No annual savings or payback are claimed. Git references: commit:e4e5f94.",
+      "evidence_refs": [
+        "integration/COST_EXPERIMENT.md",
+        "evidence/cost-benefit.yml",
+        "template/cost-benefit.schema.yml"
+      ],
+      "limitations": "The exact AI interaction timestamp was unavailable. The recorded date_utc is an estimated reference based on the related Git commit or test run, not the actual message timestamp."
+    },
+    {
+      "id": "AI-13",
+      "date_utc": "2026-12-12T06:15:01Z",
+      "task_ref": "W5 - MQTT command and state correlation",
+      "tool": "ChatGPT",
+      "purpose": "Extend the independent MQTT observer to capture command identifiers and broker metadata.",
+      "prompt_excerpt": "Provided the current mqtt_observer.py implementation.",
+      "response_excerpt": "We should preserve both identifiers separately rather than replacing event_id with command_id.",
+      "decision": "adapted",
+      "reason": "Separate command identifiers support correlation between command and reported-state messages.",
+      "output_used": "Updated observer code with command_id, broker, port, duplicate flag and subscription validation.",
+      "verification_method": "Publish synthetic command and state messages with the same command ID using the local broker and inspect the JSONL records.",
+      "verification_result": "Exactly two records were captured with matching command ID cmd-test-001, broker 127.0.0.1, port 11883 and QoS 1. Both duplicate flags were false. Actual actuator execution was not tested. Git references: commit:abb3d69.",
+      "evidence_refs": [
+        "integration/mqtt_observer.py",
+        "integration/README.md",
+        "integration/logs/g07-command-test-20261212-131140.jsonl"
+      ],
+      "limitations": "The exact AI interaction timestamp was unavailable. The recorded date_utc is an estimated reference based on the related Git commit or test run, not the actual message timestamp."
+    },
+    {
+      "id": "AI-14",
+      "date_utc": "2026-12-12T06:31:53Z",
+      "task_ref": "W5/W6 - Shared technical contract compatibility",
+      "tool": "ChatGPT",
+      "purpose": "Review integration tool compatibility with the Member 03 and Member 04 implementations.",
+      "prompt_excerpt": "Provided s09/contracts.py and s09/auth.py from teammates' branches.",
+      "response_excerpt": "For formal C22 testing, we should use Aung's authorized API endpoint rather than publishing commands directly.",
+      "decision": "adapted",
+      "reason": "The integration tools must respect shared identifier limits, MQTT conventions and operator authorization.",
+      "output_used": "Compatibility recommendations and a CLI safeguard against direct actuator command publishing.",
+      "verification_method": "Inspect the shared contracts and execute the X22 fixture runner with the publish option.",
+      "verification_result": "The fixture runner rejected direct actuator command publishing and instructed the user to use the authorised API. Integrated API authorization and actuator behaviour remain untested. Git references: commit:0ed5c3a, commit:ff0634c, commit:09a1d37.",
+      "evidence_refs": [
+        "integration/fixture_runner.py",
+        "integration/FIXTURE_RUNNER.md"
+      ],
+      "limitations": "The exact AI interaction timestamp was unavailable. The recorded date_utc is an estimated reference based on the related Git commit or test run, not the actual message timestamp."
+    },
+    {
+      "id": "AI-15",
+      "date_utc": "2026-12-12T06:31:53Z",
+      "task_ref": "W6 - Identifier validation and boundary testing",
+      "tool": "ChatGPT",
+      "purpose": "Align run ID and event ID validation with the shared Scenario 09 technical contract.",
+      "prompt_excerpt": "Provided modified fixture_runner.py and test_fixture_runner.py for review.",
+      "response_excerpt": "We need the validation to apply to all fixtures, not just the invalid-value variant.",
+      "decision": "adapted",
+      "reason": "Consistent identifier validation prevents generated identifiers from exceeding the shared contract limits.",
+      "output_used": "Corrected Python code and four additional identifier boundary tests.",
+      "verification_method": "Compile both integration scripts, run the automated unit tests and attempt to start the observer with a 65-character run ID.",
+      "verification_result": "All 16 unit tests passed. The fixture runner accepted 64-character run IDs and 128-character event IDs, and rejected 65-character run IDs and 129-character event IDs. The observer also rejected a 65-character run ID. Git references: commit:09a1d37.",
+      "evidence_refs": [
+        "integration/mqtt_observer.py",
+        "integration/fixture_runner.py",
+        "integration/test_fixture_runner.py",
+        "integration/logs/fixture-unit-tests.txt",
+        "integration/FIXTURE_RUNNER.md"
+      ],
+      "limitations": "The exact AI interaction timestamp was unavailable. The recorded date_utc is an estimated reference based on the related Git commit or test run, not the actual message timestamp."
+    },
+    {
+      "id": "AI-16",
+      "date_utc": "2026-12-11T06:59:13Z",
+      "task_ref": "US-06 / S09-C20, C21, C22 and F-01 through F-04",
+      "tool": "OpenAI Codex",
+      "purpose": "Draft the integration plan and execute repeatable synthetic local integration checks.",
+      "prompt_excerpt": "can u complete them? i can give u necessary permissions.",
+      "response_excerpt": "Run the uploaded complete package locally, identify it as the test source and record the actual verification results.",
+      "decision": "adapted",
+      "reason": "The personal branch did not contain the complete S09 services, so an uploaded project archive was used for isolated local testing. The resulting work was subsequently discarded from the active branch.",
+      "output_used": "Integration test plan, local verification harness and draft failure recovery evidence, subsequently backed up.",
+      "verification_method": "Codex ran two isolated Compose scenarios using Mosquitto, PostgreSQL, MQTT observation, API calls and Chromium at a 390 px viewport.",
+      "verification_result": "Codex reported two archive-based local runs covering C20, C21 and F-01 through F-04, plus C22 command and state correlation and the TX-01 alert. Formal verification on the integrated revision remains pending.",
+      "evidence_refs": [
+        "integration/logs/codex-restoration.txt"
+      ],
+      "limitations": "The runtime checks were performed by Codex, not independently by me. The timestamp and excerpts were recovered from the backed-up AI-use record. The earlier results are not formal acceptance evidence for the current revision."
+    },
+    {
+      "id": "AI-17",
+      "date_utc": "2026-12-11T07:35:57Z",
+      "task_ref": "S09-R30 - Earlier TX-01 timing experiment",
+      "tool": "OpenAI Codex",
+      "purpose": "Assist with the timing experiment setup and cost-benefit calculation.",
+      "prompt_excerpt": "[Summary] Requested assistance with the TX-01 timing experiment and cost-benefit evidence.",
+      "response_excerpt": "[Summary] Compare manual and prototype completion times and calculate prototype minus baseline.",
+      "decision": "adapted",
+      "reason": "AI assistance helped prepare the experiment and calculate the difference, while I personally performed both stopwatch trials.",
+      "output_used": "Earlier timing setup and cost-benefit worksheet.",
+      "verification_method": "Personally perform the manual and prototype lookup trials and review the recorded timings.",
+      "verification_result": "The earlier manual lookup took 8.851 seconds and the prototype lookup took 182.541 seconds. The difference was positive 173.690 seconds, meaning the prototype was slower in that trial.",
+      "evidence_refs": [
+        "integration/logs/codex-restoration.txt",
+        "integration/COST_EXPERIMENT.md"
+      ],
+      "limitations": "The timestamp is an estimated reference based on commit 745e0c7. The excerpts are summaries rather than exact quotations. The earlier experiment was backed up and removed from the active branch. These measurements must not be treated as results from the current integrated revision."
+    },
+    {
+      "id": "AI-18",
+      "date_utc": "2026-12-12T09:20:54Z",
+      "task_ref": "W6 - Individual reflection",
+      "tool": "ChatGPT",
+      "purpose": "Organise my personal reflection using my own answers and demonstrated project activities.",
+      "prompt_excerpt": "How to coordinate with team, tell something more about mqtt etc",
+      "response_excerpt": "It covers teamwork, MQTT, error handling, testing and how you verified AI-generated suggestions.",
+      "decision": "adapted",
+      "reason": "AI helped organise my experiences into the required reflection structure.",
+      "output_used": "Draft individual reflection based on my answers and project evidence.",
+      "verification_method": "Review the reflection against my actual experience, validate its JSON syntax and check the evidence references.",
+      "verification_result": "Reflection JSON validation and evidence reference validation passed. Personal review and integrity confirmation remain pending.",
+      "evidence_refs": [
+        "evidence/individual-reflections/6704864004.yml"
+      ],
+      "limitations": "The reflection wording was drafted with AI assistance. I must personally review it and ensure that it represents my own understanding and experience. The timestamp is a reference estimate based on the reflection file modification time, not the actual AI interaction time."
+    },
+    {
+      "id": "AI-19",
+      "date_utc": "2026-12-12T09:20:50Z",
+      "task_ref": "W6 - AI-use documentation and validation",
+      "tool": "ChatGPT",
+      "purpose": "Prepare and correct my AI-use documentation according to the supplied schema.",
+      "prompt_excerpt": "[Summary] Provided the AI-use schema, validation script and terminal results for review.",
+      "response_excerpt": "Passing JSON validation only confirms syntax, not compliance with the assessment requirements.",
+      "decision": "adapted",
+      "reason": "The official schema and repository reference checks helped identify documentation errors.",
+      "output_used": "AI-use entry drafts, PowerShell correction commands and validation instructions.",
+      "verification_method": "Execute the official validate_record and references functions against my personal evidence files.",
+      "verification_result": "The existing 16-entry AI-use record passed schema validation and evidence reference validation. Reflection evidence references also passed.",
+      "evidence_refs": [
+        "evidence/ai-use/6704864004.yml",
+        "template/ai-use.schema.yml",
+        "tools/validate.py"
+      ],
+      "limitations": "Most earlier interaction timestamps were unavailable and were replaced with explicitly labelled reference estimates based on Git history and test logs. Some excerpts are summaries. Schema validation does not establish academic compliance or completeness of disclosure. The timestamp is a reference estimate based on the AI-use file modification time, not the actual AI interaction time."
+    }
+  ]
+}

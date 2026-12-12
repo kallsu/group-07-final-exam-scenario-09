@@ -1,0 +1,25 @@
+745e0c7fd32c137b624cecd66dee4a2428fa461d
+2026-12-11T14:35:57+07:00
+Add Member 5 Scenario 09 integration evidence
+
+ evidence/ai-use/6704864004.yml                     |  36 +-
+ evidence/cost-benefit.yml                          |  58 +--
+ evidence/debugging.yml                             |  97 ++--
+ integration/README.md                              |   6 +-
+ integration/RUN_REPORT.md                          |  43 ++
+ integration/TEST_PLAN.md                           |  40 ++
+ integration/runs/6704864004-reflection-draft.yml   |  22 +
+ integration/runs/TX-01-timing.json                 |   6 +
+ .../dashboard-390.png                              | Bin 0 -> 193258 bytes
+ .../mqtt.jsonl                                     |  11 +
+ .../observer-console.log                           | 245 ++++++++++
+ .../results.json                                   | 503 +++++++++++++++++++++
+ .../dashboard-390.png                              | Bin 0 -> 193528 bytes
+ .../mqtt.jsonl                                     |  11 +
+ .../observer-console.log                           | 245 ++++++++++
+ .../results.json                                   | 503 +++++++++++++++++++++
+ integration/verify_s09.py                          | 266 +++++++++++
+ 17 files changed, 2027 insertions(+), 65 deletions(-)
+745e0c7 Add Member 5 Scenario 09 integration evidence
+70079cf Implement independent MQTT observer and verify local message capture
+stash@{0}: On PhoneMyatHtut-6704864004: Backup staged Codex changes before restart
