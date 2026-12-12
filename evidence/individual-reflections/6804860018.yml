@@ -1,15 +1,61 @@
 # Sai Thit Swan Thu — individual reflection
-# DRAFT ONLY: Replace each TODO with your own truthful reflection and evidence links.
-# Set integrity_confirmation to true only after you personally review and confirm the statement.
+# Draft completed from the repository snapshot and work verified so far.
+# Review every statement personally before setting integrity_confirmation to true.
 student_id: "6804860018"
 reflections:
   - topic: "My implementation contribution"
-    reflection: "TODO: Describe the code, tests, issues, commits and pull requests you personally completed. Be specific and truthful."
+    reflection: >-
+      I implemented the first device-side S09 foundation on my personal branch
+      SaiThitSwanThu-6804860018. Commit 8e8b1b4 ("Add S09 device contracts
+      simulator and tests") added eight files: the S09 package, MQTT/message
+      contracts, deterministic tank rules, the TANK-01 simulator, its dependency
+      file, and three focused test modules. The implementation defines the
+      TANK-01 telemetry envelope and run-scoped telemetry, command and state
+      topics; validates telemetry and device commands; models the inlet, cooling,
+      pump and safety-valve responses; publishes synthetic sensor readings; and
+      reports command-correlated device state. I ran Python compilation checks
+      and the S09 unit tests; the 22 contract, rules and simulator tests passed.
+      I opened pull request #4, "Sai Thit Swan Thu 6804860018 - S09 device
+      contracts simulator and tests". It remains open, so I am not describing
+      the work as merged or the overall project as complete. I also completed
+      the live US-01 MQTT publishing check described below. The remaining steps
+      in my device work, including the full actuator mapping review, live
+      command/state scenarios, duplicate-delivery check, persistent evidence
+      updates and final integration/PR follow-up, are still in progress.
     evidence_refs:
       - "SCENARIO.md"
+      - "s09/contracts.py"
+      - "s09/rules.py"
+      - "s09/simulator.py"
+      - "tests/test_s09_contracts.py"
+      - "tests/test_s09_rules.py"
+      - "tests/test_s09_simulator.py"
   - topic: "Technical decisions, testing and learning"
-    reflection: "TODO: Explain one technical decision or problem you personally handled, how you tested it, what the result was, and what you learned."
+    reflection: >-
+      One problem I handled was the external MQTT broker connection. DNS lookup
+      and TCP socket tests to test.mosquitto.org succeeded, but the Paho MQTT
+      client sent CONNECT and then received a connection reset before it could
+      complete the MQTT handshake. I tested a second public broker,
+      broker.emqx.io on port 1883, with a separate Paho MQTT 3.1.1 diagnostic
+      client; it returned a successful MQTT connection. I then configured the
+      simulator and independent observer through S09_MQTT_HOST,
+      S09_MQTT_PORT and S09_RUN_ID environment variables, without changing the
+      project source. The observer connected and received the TANK-01 telemetry
+      topic at QoS 1. It observed tank_level 850.0 L, oil_temperature 35.0 deg C,
+      flow_rate 15.0 L/min and pressure 250.0 kPa, with the expected run ID,
+      distinct event IDs and repeated publishing cycles at approximately
+      15-second intervals. This taught me to distinguish DNS resolution and a
+      successful TCP connection from a completed MQTT protocol handshake, and
+      to verify publishing with an independent subscriber rather than assuming
+      that a quiet simulator terminal means messages were sent. This live check
+      verifies the simulator-to-broker telemetry path only; it does not prove
+      raw/SQL persistence, API or dashboard agreement, command/state behaviour,
+      duplicate handling, recovery, or overall CI success.
     evidence_refs:
+      - "SCENARIO.md"
       - "fixtures/scenario-cases.yml"
+      - "s09/contracts.py"
+      - "s09/simulator.py"
+      - "tests/test_s09_simulator.py"
 ai_entry_ids: []
 integrity_confirmation: false

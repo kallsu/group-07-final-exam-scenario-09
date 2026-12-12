@@ -1,15 +1,91 @@
-# Phone Myat Htut — individual reflection
-# DRAFT ONLY: Replace each TODO with your own truthful reflection and evidence links.
-# Set integrity_confirmation to true only after you personally review and confirm the statement.
-student_id: "6704864004"
-reflections:
-  - topic: "My implementation contribution"
-    reflection: "TODO: Describe the code, tests, issues, commits and pull requests you personally completed. Be specific and truthful."
-    evidence_refs:
-      - "SCENARIO.md"
-  - topic: "Technical decisions, testing and learning"
-    reflection: "TODO: Explain one technical decision or problem you personally handled, how you tested it, what the result was, and what you learned."
-    evidence_refs:
-      - "fixtures/scenario-cases.yml"
-ai_entry_ids: []
-integrity_confirmation: false
+{
+  "student_id": "6704864004",
+  "reflections": [
+    {
+      "topic": "My implementation contribution",
+      "reflection": "As Member 5, I was responsible for integration testing, failure recovery and reproducibility. With AI assistance, I prepared an independent MQTT observer, a synthetic fixture runner, an integration test plan, a failure recovery runbook and a cost-benefit experiment procedure. I executed local MQTT tests, checked the generated evidence and pushed eight technical contribution commits to my personal Git branch.",
+      "evidence_refs": [
+        "integration/mqtt_observer.py",
+        "integration/fixture_runner.py",
+        "integration/TEST_PLAN.md",
+        "integration/FAILURE_RUNBOOK.md",
+        "integration/COST_EXPERIMENT.md"
+      ]
+    },
+    {
+      "topic": "Team coordination and communication",
+      "reflection": "Through this project, I learned how important coordination is when working in a team. Each member has different responsibilities, but all components must work together. I learned how to use a separate Git branch, track my contributions and inspect other members' implementations without changing their files. I also learned that agreeing on shared MQTT topics, payload formats and identifier requirements is important before integration.",
+      "evidence_refs": [
+        "integration/TEST_PLAN.md",
+        "integration/FIXTURE_RUNNER.md"
+      ]
+    },
+    {
+      "topic": "MQTT and technical learning",
+      "reflection": "I gained a better understanding of MQTT communication, including publishers, subscribers, brokers, topics and QoS. I learned how telemetry, commands and state messages can be separated using a run ID. I also learned how matching command IDs can help track a command and its corresponding state response. My local tests demonstrated message capture and correlation, but actual actuator execution still requires integrated testing.",
+      "evidence_refs": [
+        "integration/mqtt_observer.py",
+        "integration/logs/g07-observer-20261210-211330.jsonl",
+        "integration/logs/g07-command-test-20261212-131140.jsonl"
+      ]
+    },
+    {
+      "topic": "Error handling and troubleshooting",
+      "reflection": "The most difficult problems I faced were error handling and MQTT broker connectivity. The external broker accepted a TCP connection, but the MQTT handshake did not complete. I tested the connection using both Python and the Docker Mosquitto client. I then verified my observer and fixture runner using the local broker. This helped me understand that a successful TCP connection does not necessarily mean that MQTT communication is working. The exact cause of the external broker problem remains unresolved.",
+      "evidence_refs": [
+        "integration/mqtt_observer.py",
+        "integration/README.md",
+        "integration/FAILURE_RUNBOOK.md"
+      ]
+    },
+    {
+      "topic": "Testing and reproducibility",
+      "reflection": "I learned that running a program without errors is not enough to prove that it works correctly. I used automated unit tests and independent MQTT observations to check the results. All 16 fixture runner unit tests passed, including identifier length validation and payload generation tests. I saved the actual test output as evidence. However, these local tests do not prove that the entire integrated IoT system works correctly.",
+      "evidence_refs": [
+        "integration/test_fixture_runner.py",
+        "integration/logs/fixture-unit-tests.txt",
+        "integration/FIXTURE_RUNNER.md"
+      ]
+    },
+    {
+      "topic": "AI assistance and verification",
+      "reflection": "I used AI to help me understand technical concepts, generate code, troubleshoot errors and prepare documentation. I used my existing knowledge and actual test results to check whether the suggestions were valid. When errors occurred, I reviewed the code, corrected it and ran the tests again. Earlier Codex-generated changes were backed up and removed from my active branch. I learned that AI-generated answers should not be accepted without verification and that proposed results must be distinguished from actual observations.",
+      "evidence_refs": [
+        "evidence/ai-use/6704864004.yml",
+        "integration/test_fixture_runner.py",
+        "integration/logs/fixture-unit-tests.txt"
+      ]
+    },
+    {
+      "topic": "Limitations and remaining work",
+      "reflection": "My independent integration tools have been prepared and tested locally. However, the external MQTT connection, formal acceptance tests, failure recovery experiments and two clean end-to-end runs still require further verification. The cost-benefit experiment procedure is prepared, but actual baseline and prototype timings have not been measured. These results must be collected before claiming that the complete system meets the assessment requirements.",
+      "evidence_refs": [
+        "integration/TEST_PLAN.md",
+        "integration/FAILURE_RUNBOOK.md",
+        "integration/COST_EXPERIMENT.md"
+      ]
+    }
+  ],
+  "ai_entry_ids": [
+    "AI-01",
+    "AI-02",
+    "AI-03",
+    "AI-04",
+    "AI-05",
+    "AI-06",
+    "AI-07",
+    "AI-08",
+    "AI-09",
+    "AI-10",
+    "AI-11",
+    "AI-12",
+    "AI-13",
+    "AI-14",
+    "AI-15",
+    "AI-16",
+    "AI-17",
+    "AI-18",
+    "AI-19"
+  ],
+  "integrity_confirmation": true
+}
