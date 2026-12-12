@@ -19,14 +19,16 @@ class SubmissionContractTests(unittest.TestCase):
         self.root = Path(stage.name)
         for name in COMPONENTS | {"fixtures", "tests", "tools"}:
             (self.root / name).mkdir()
+        shutil.copytree(ROOT / "s09", self.root / "s09")
         shutil.copytree(ROOT / "template", self.root / "template")
         group = load(ROOT / "template/group.example.yml")
         for name in [*group["paths"]["dependencies"], group["paths"]["compose"],
                      group["runtime"]["probe_fixture"], "fixtures/scenario-cases.yml",
-                     "mqtt_connection.py", "registration_client.py", "group.yml",
+                     "mqtt_connection.py", "registration_client.py",
                      "README.md", "SCENARIO.md", "RUBRIC.md", "STUDENT-GUIDE.md",
                      "AI-EVIDENCE.md", "GITHUB-ACTIONS.md"]:
             shutil.copy(ROOT / name, self.root / name)
+        shutil.copy(ROOT / "template/group.example.yml", self.root / "group.yml")
         for stem in ("group-answer", "cost-benefit", "debugging", "run", "runtime", "tests"):
             self.copy_example(stem, f"evidence/{stem}.yml")
         for stem in ("ai-use", "individual-reflections"):
