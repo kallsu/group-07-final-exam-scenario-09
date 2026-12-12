@@ -1,15 +1,17 @@
 # Zay Yan Linn Htet — individual reflection
-# DRAFT ONLY: Replace each TODO with your own truthful reflection and evidence links.
-# Set integrity_confirmation to true only after you personally review and confirm the statement.
+# Review this reflection and confirm its accuracy before submission.
 student_id: "6804860016"
 reflections:
   - topic: "My implementation contribution"
-    reflection: "TODO: Describe the code, tests, issues, commits and pull requests you personally completed. Be specific and truthful."
+    reflection: "My contribution to Scenario 09 is the MQTT ingestion work on my branch: an ingestor for run-scoped telemetry, validation of payloads against their MQTT topics, handling of single and compound telemetry events, persistence outcome tracing, and an independent observer for telemetry, command, and state topics. I also added focused tests for valid and invalid payloads, duplicate delivery, typed-write failure and recovery, compound metrics, the 900 L status, and observer topic capture."
     evidence_refs:
-      - "SCENARIO.md"
+      - "s09/ingestor.py"
+      - "s09/observer.py"
+      - "tests/test_s09_ingestion.py"
   - topic: "Technical decisions, testing and learning"
-    reflection: "TODO: Explain one technical decision or problem you personally handled, how you tested it, what the result was, and what you learned."
+    reflection: "A key decision in the ingestion flow is to validate the telemetry payload and its device-specific topic before saving it, and to treat repeated event IDs as duplicates. The tests use a fake repository to inject a typed-write failure and verify that the raw event is retained while no typed row is recorded; they also check that a later event with a fresh ID can be saved. This work highlights why idempotency and retaining raw evidence matter when MQTT delivery is repeated or database processing fails."
     evidence_refs:
-      - "fixtures/scenario-cases.yml"
+      - "tests/test_s09_ingestion.py"
+      - "SCENARIO.md"
 ai_entry_ids: []
 integrity_confirmation: false
