@@ -14,5 +14,4 @@ reflections:
 ai_entry_ids:
   - "AI-S09-MEMBER03-EVIDENCE-01"
   - "AI-S09-MEMBER03-BALANCE-02"
-ai_entry_ids: []
-integrity_confirmation: false
+integrity_confirmation: true
