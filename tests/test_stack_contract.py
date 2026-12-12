@@ -49,6 +49,18 @@ class StackContractTests(unittest.TestCase):
             self.assertNotIn("registrations", health)
             self.assertNotIn("activation", health)
 
+    def test_s09_api_is_available_to_the_frontend(self):
+        service = self.services["s09-api"]
+        self.assertEqual(service["build"]["dockerfile"], "backend-api/Dockerfile")
+        self.assertEqual(service["command"][:2], ["uvicorn", "s09.api:app"])
+        self.assertEqual(service["environment"]["DATABASE_URL"],
+                         self.services["backend"]["environment"]["DATABASE_URL"])
+        self.assertEqual(service["environment"]["S09_MQTT_HOST"], "public-broker")
+        self.assertIn("8001/api/health", " ".join(service["healthcheck"]["test"]))
+        self.assertEqual(self.services["frontend"]["depends_on"]["s09-api"]["condition"],
+                         "service_healthy")
+        self.assertIn("http://s09-api:8001", (ROOT / "frontend-web/nginx.conf").read_text())
+
     def test_network_boundaries_and_build_context(self):
         backend = self.services["backend"]
         self.assertEqual(Path(backend["build"]["context"]).resolve(), ROOT)
@@ -118,10 +130,11 @@ class StackContractTests(unittest.TestCase):
         self.assertEqual({r["Service"] for r in rows}, set(self.services))
         for row in rows:
             self.assertEqual(row["State"], "running", row)
-            if row["Service"] in ("postgres", "backend", "gateway", "environment", "public-broker"):
+            if row["Service"] in ("postgres", "backend", "s09-api", "gateway", "environment", "public-broker"):
                 self.assertEqual(row["Health"], "healthy", row)
         base = os.getenv("STACK_FRONTEND_URL", "http://127.0.0.1:18080")
-        for path in ("/api/v1/health", "/scripts/registration.js", "/scripts/actuators.js", "/scripts/personal-access.js"):
+        for path in ("/api/v1/health", "/api/health", "/s09.html", "/scripts/registration.js",
+                     "/scripts/actuators.js", "/scripts/personal-access.js"):
             with urlopen(base + path, timeout=5) as response:
                 self.assertEqual(response.status, 200)
                 self.assertTrue(response.read())

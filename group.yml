@@ -98,6 +98,7 @@
       "postgres",
       "ingestion",
       "backend",
+      "s09-api",
       "frontend"
     ],
     "broker_service": "public-broker",
