@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Scenario 09 · Oil Registration</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#172033;background:#f4f6fa}
+    *{box-sizing:border-box}body{margin:0}header{background:#13233d;color:#fff;padding:16px 20px}
+    header a{color:#fff;text-decoration:none;font-weight:700}main{max-width:1100px;margin:auto;padding:18px}
+    h1{font-size:1.6rem;margin:.2rem 0}.muted{color:#64748b;font-size:.9rem}
+    section{background:#fff;border:1px solid #dbe2ec;border-radius:12px;padding:16px;margin:14px 0}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:#f7f9fc;border:1px solid #e1e7ef;border-radius:10px;padding:12px;min-width:0}
+    .value{font-size:1.35rem;font-weight:700;overflow-wrap:anywhere}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+    label{display:block;font-weight:600;margin:8px 0 4px}input,select{width:100%;min-width:0;padding:10px;border:1px solid #b9c4d3;border-radius:7px;font:inherit}
+    .field{flex:1 1 160px;min-width:0}button{background:#1759a6;color:#fff;border:0;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer;margin-top:8px}
+    button.secondary{background:#475569}.message{min-height:1.3em;color:#334155}.error{color:#b42318}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;border-bottom:1px solid #e5eaf1;padding:8px;overflow-wrap:anywhere}
+    .table-wrap{overflow-x:auto}.status{font-weight:700}.pill{background:#e6f0ff;color:#124a86;padding:3px 7px;border-radius:20px;font-size:.8rem}
+    @media(max-width:600px){main{padding:10px}.grid{grid-template-columns:1fr}section{padding:12px}header{padding:14px}}
+  </style>
+</head>
+<body>
+<header><a href="/">IoT Lab</a> / Scenario 09 — Oil Registration</header>
+<main>
+  <h1>Oil Registration</h1><p class="muted">Synthetic TANK-01 prototype. Current run: <code id="run-id">configured in service</code></p>
+  <section>
+    <h2>Operator access</h2>
+    <p class="muted">Read-only views do not require a token. Registering transactions and issuing device commands require the operator token from your local .env file.</p>
+    <label for="operator-token">Local operator bearer token</label>
+    <input id="operator-token" type="password" autocomplete="off" placeholder="Paste local operator token (kept in this page only)">
+    <p id="auth-message" class="message" aria-live="polite"></p>
+  </section>
+  <section><div class="row"><div><h2>Current tank readings</h2><p class="muted">Latest processed value by metric, scoped to the current run.</p></div><button id="refresh" type="button">Refresh</button></div>
+    <div id="readings" class="grid"><div class="card">Loading readings…</div></div><p id="readings-status" class="message" role="status"></p>
+  </section>
+  <section><h2>Tank balance</h2><div id="balance" class="card">Loading balance…</div></section>
+  <section><h2>Register a receipt</h2><form id="receipt-form" class="row">
+    <div class="field"><label for="receipt-id">Transaction ID</label><input id="receipt-id" required value="TX-RECEIPT-01"></div>
+    <div class="field"><label for="receipt-volume">Volume (L)</label><input id="receipt-volume" required type="number" min="0.01" step="0.01" value="100"></div>
+    <button type="submit">Register receipt</button></form><p id="receipt-status" class="message" role="status"></p></section>
+  <section><h2>Register a dispatch</h2><form id="dispatch-form" class="row">
+    <div class="field"><label for="dispatch-id">Transaction ID</label><input id="dispatch-id" required value="TX-DISPATCH-01"></div>
+    <div class="field"><label for="dispatch-volume">Volume (L)</label><input id="dispatch-volume" required type="number" min="0.01" step="0.01" value="50"></div>
+    <button type="submit">Register dispatch</button></form><p id="dispatch-status" class="message" role="status"></p></section>
+  <section><h2>Transaction history</h2><div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Type</th><th>Volume</th><th>Source event</th><th>Status</th></tr></thead><tbody id="transactions"><tr><td colspan="5">Loading…</td></tr></tbody></table></div></section>
+  <section><h2>Compare a transfer</h2><form id="discrepancy-form" class="grid">
+    <div><label for="compare-id">Transaction ID</label><input id="compare-id" required value="TX-01"></div>
+    <div><label for="registered">Registered volume (L)</label><input id="registered" type="number" min="0" step="0.01" required value="100"></div>
+    <div><label for="metered">Metered volume (L)</label><input id="metered" type="number" min="0" step="0.01" required value="90"></div>
+    <div><label for="threshold">Threshold (L)</label><input id="threshold" type="number" min="0" step="0.01" required value="5"></div>
+    <div><button type="submit">Calculate discrepancy</button></div></form><p id="discrepancy-status" class="message" role="status"></p>
+  </section>
+  <section><h2>Discrepancy alerts</h2><div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Registered</th><th>Metered</th><th>Difference</th><th>Alert</th><th>Source event</th></tr></thead><tbody id="discrepancies"><tr><td colspan="6">Loading…</td></tr></tbody></table></div></section>
+  <section><h2>Remote equipment controls</h2><p class="muted">A successful POST means the command was published. The separate MQTT state report is what confirms the actuator response.</p>
+    <div class="grid">
+      <div class="card"><strong>Inlet valve</strong><p>Close inlet at 900 L</p><button data-command="close inlet" data-device="INLET-01">Close inlet</button></div>
+      <div class="card"><strong>Cooling system</strong><p>Activate cooling above 40°C</p><button data-command="cool" data-device="COOL-01">Cool</button></div>
+      <div class="card"><strong>Pump</strong><p>Increase pump speed below 20 L/min</p><button data-command="increase pump speed" data-device="PUMP-01">Increase pump speed</button></div>
+      <div class="card"><strong>Safety shut-off valve</strong><p>Close above 300 kPa</p><button data-command="close safety valve" data-device="SAFETY-01">Close safety valve</button></div>
+    </div><p id="command-status" class="message" role="status"></p><div id="command-history"></div>
+  </section>
+</main>
+<script type="module" src="/scripts/s09.js"></script>
+</body></html>
