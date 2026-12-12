@@ -42,3 +42,4 @@ entries:
       - "v2-Member_03_6804860006/MEMBER_GUIDE.md"
       - "evidence/group-answer.yml"
     limitations: "No live PostgreSQL or MQTT acceptance run was performed after this change, and the API/browser behavior was not verified. The model identifier was not available."
+entries: []

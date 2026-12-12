@@ -32,6 +32,10 @@ cases:
       not run. Only the contract unit test was run; no live retry outcome is
       claimed.
     evidence_refs: ["s09/contracts.py", "tests/test_s09_contracts.py", "fixtures/scenario-cases.yml"]
+    observed: "NOT RUN: Record the validation reason and raw/SQL lookups for the event ID."
+    diagnosis: "NOT RUN: Record the actual validation or processing fault, if any."
+    rerun_outcome: "NOT RUN: Repeat with invalid input, then corrected input using a fresh event ID; record actual results."
+    evidence_refs: ["fixtures/scenario-cases.yml"]
   - id: "F-04"
     student_id: "6704864036"
     trigger: "S09-C26 / S09-X26: Interrupt SQL history reads while a known event is stored."
