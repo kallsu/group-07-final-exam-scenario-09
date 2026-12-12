@@ -3,4 +3,24 @@
 # Do not copy another member's record. Record actual prompts, decisions and verification.
 # Leave entries empty only if you have not yet recorded any interaction; update before submission.
 student_id: "6704864036"
-entries: []
+entries:
+  - id: "AI-AUNG-W4-REFLECTION-01"
+    date_utc: "2026-12-12T15:39:03Z"
+    task_ref: "US-01, US-03, US-04, US-05; individual evidence"
+    tool: "Copilot SDK in VS Code"
+    purpose: "Review and structure my individual reflection and AI-use evidence."
+    prompt_excerpt: "i already write reflection how to do after if you can do it do it for me"
+    response_excerpt: "The reflection file currently contains an AI-use entry and a Markdown code fence, not the required reflections list; the validator reports that YAML syntax error."
+    decision: "adapted"
+    reason: "Used my self-reported W4 work and checked it against the implementation commit and current repository evidence; did not reuse the synthetic AI entry."
+    output_used: "Structured reflection text distinguishing implemented features from unverified tests and the pending F-04 live case."
+    verification_method: "Compared the claims with commit ff0634c, the referenced implementation and test files, the API test run, the frontend test attempt, and evidence/debugging.yml."
+    verification_result: "Commit ff0634c contains the listed API, auth, MQTT, dashboard, Nginx, and test files. The API tests were skipped because DATABASE_URL was unset; the frontend test could not run because Node.js is unavailable; F-04 remains NOT RUN."
+    evidence_refs:
+      - "s09/api.py"
+      - "s09/auth.py"
+      - "s09/mqtt.py"
+      - "frontend-web/scripts/s09.js"
+      - "tests/test_s09_api.py"
+      - "evidence/debugging.yml"
+    limitations: "This records the current Copilot SDK interaction only; no prior AI prompt or response is inferred, and the model is not exposed."
