@@ -1,0 +1,40 @@
+# DRAFT ONLY — numeric zero values below are schema-compatible placeholders, NOT observed timings.
+# Replace baseline, prototype and difference only after running the prescribed stopwatch experiment.
+# Keep annual benefit, net benefit and payback null unless supported by sourced inputs.
+requirement_id: "S09-R30"
+intended_user: "Oil distribution operator"
+activity: "Identify the transfer discrepancy for TANK-01 dispatch TX-01."
+procedure: "Present the same fixed task to the same operator role. TX-01 has 100 L registered, 90 L metered and a 5 L threshold. Time from task presentation to the correct answer (10 L discrepancy alert) for both manual baseline and prototype using the same stopwatch procedure."
+evidence_refs:
+  - "SCENARIO.md"
+  - "fixtures/scenario-cases.yml"
+baseline:
+  value: 0
+  unit: "s"
+  source: "PLACEHOLDER ONLY — replace with the actual observed manual stopwatch time; zero is not a measurement."
+  kind: "estimated"
+prototype:
+  value: 0
+  unit: "s"
+  source: "PLACEHOLDER ONLY — replace with the actual observed prototype stopwatch time; zero is not a measurement."
+  kind: "estimated"
+one_time_cost:
+  value: null
+  currency: "THB"
+  source: "Not yet measured or sourced. Record actual development hours and any evidenced setup/hardware costs."
+annual_operating_cost:
+  value: null
+  currency: "THB"
+  source: "Not yet measured or sourced. Add documented operating/hosting costs if applicable."
+assumptions:
+  - "The correct answer is TX-01 with a 10 L discrepancy alert."
+  - "Baseline and prototype use the same operator role, task presentation and stopwatch start/stop conditions."
+difference: 0
+annual_benefit: null
+annual_net_benefit: null
+simple_payback_years: null
+missing_inputs:
+  - "Observed baseline completion time in seconds."
+  - "Observed prototype completion time in seconds."
+  - "Actual task frequency if an annual projection is attempted."
+  - "Sourced labour-cost basis and any supported one-time/operating cost inputs."
