@@ -3,10 +3,6 @@
 # Do not copy another member's record. Record actual prompts, decisions and verification.
 # Leave entries empty only if you have not yet recorded any interaction; update before submission.
 student_id: "6804860006"
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> origin/TheinHtetAung-6804860006
 entries:
   - id: "AI-S09-MEMBER03-EVIDENCE-01"
     date_utc: "2026-12-10T06:22:12Z"
@@ -46,10 +42,24 @@ entries:
       - "v2-Member_03_6804860006/MEMBER_GUIDE.md"
       - "evidence/group-answer.yml"
     limitations: "No live PostgreSQL or MQTT acceptance run was performed after this change, and the API/browser behavior was not verified. The model identifier was not available."
-<<<<<<< HEAD
-=======
-entries: []
->>>>>>> origin/main
-=======
-entries: []
->>>>>>> origin/TheinHtetAung-6804860006
+  - id: "AI-S09-MEMBER03-SCHEMA-03"
+    date_utc: "2026-12-12T13:30:35Z"
+    task_ref: "Member 03 whole-project validation and merge repair"
+    tool: "Copilot SDK in VS Code"
+    purpose: "Apply the Member 03 instructions while checking the repository and its post-merge state."
+    prompt_excerpt: "now check the whole project and do the instructions in v2-Member_03_6804860006"
+    response_excerpt: "I found SQL merge-conflict residue and conflicting evidence records. The versioned bundle was older than the current implementation, so I preserved the fuller code and repaired the schema and directly related evidence."
+    decision: "adapted"
+    reason: "The current service/repository already contain stronger validation and balance behavior than the supplied bundle; replacing them would remove functionality. I used the clean merge-parent SQL and resolved only conflict artifacts in the related evidence."
+    output_used: "Repaired database/s09.sql; added numeric-schema and exact invalid-value checks; made the submission-contract tests use a self-contained example roster; cleaned duplicate/conflicting evidence entries; filled group.yml usernames from user confirmations."
+    verification_method: "Ran python -m unittest discover -s tests -p 'test_s09_*.py', python -m unittest discover -s tests, python -m compileall -q s09 tests, node --test tests/test_personal_access_frontend.mjs, python tools/validate.py --examples, docker compose config -q, and python tools/project.py check."
+    verification_result: "All 18 S09 tests passed; the full Python suite passed 135 tests with 9 skipped; all 10 frontend tests passed; compilation, example validation, Compose config and edited evidence YAML parsing passed. With all five roster usernames supplied, python tools/project.py check now stops at evidence/debugging.yml because F-01 has a blank student_id."
+    evidence_refs:
+      - "database/s09.sql"
+      - "tests/test_s09_schema_contract.py"
+      - "tests/test_s09_contracts.py"
+      - "tests/test_submission_contract.py"
+      - "evidence/group-answer.yml"
+      - "evidence/debugging.yml"
+      - "group.yml"
+    limitations: "No live PostgreSQL migration, MQTT, API/browser acceptance run or GitHub runtime workflow was performed. The F-01, F-02 and F-04 owner IDs remain blank because they are unconfirmed; these required fields must be verified before the project check can pass."

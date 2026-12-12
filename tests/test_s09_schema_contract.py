@@ -30,6 +30,7 @@ class S09SchemaContractTests(unittest.TestCase):
     def test_metric_units_and_transaction_idempotency_are_constrained(self):
         self.assertIn("metric = 'tank_level' AND unit = 'L'", SQL)
         self.assertIn("metric = 'oil_temperature' AND unit = 'deg C'", SQL)
+        self.assertIn("numeric_value NUMERIC(14,3) NOT NULL", SQL)
         self.assertIn("PRIMARY KEY (run_id, transaction_id)", SQL)
         self.assertIn("FOREIGN KEY (run_id, transaction_id)", SQL)
 
