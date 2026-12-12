@@ -38,8 +38,9 @@ class S09Repository:
         stage: str,
         outcome: str,
         error: Exception | None = None,
+        safe_message: str | None = None,
     ) -> None:
-        safe_message = f"{stage} failed ({type(error).__name__})" if error else None
+        safe_message = safe_message or (f"{stage} failed ({type(error).__name__})" if error else None)
         with self.connection() as conn:
             conn.execute(
                 """

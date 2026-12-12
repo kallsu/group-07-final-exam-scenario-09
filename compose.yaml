@@ -126,12 +126,15 @@ services:
     build:
       context: .
       dockerfile: backend-api/Dockerfile
-    command: ["uvicorn", "s09.api:app", "--host", "0.0.0.0", "--port", "8001", "--no-access-log"]
     restart: unless-stopped
+    command: ["uvicorn", "s09.api:app", "--host", "0.0.0.0", "--port", "8001", "--no-access-log"]
     environment:
       DATABASE_URL: postgresql://telemetry:telemetry@postgres:5432/telemetry
       S09_MQTT_HOST: public-broker
       S09_MQTT_PORT: "1883"
+      S09_RUN_ID: "${S09_RUN_ID:-s09-local-demo}"
+      S09_OPERATOR_TOKEN: "${S09_OPERATOR_TOKEN:-}"
+      S09_VIEWER_TOKEN: "${S09_VIEWER_TOKEN:-}"
     depends_on:
       postgres:
         condition: service_healthy
@@ -142,6 +145,35 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+  s09-simulator:
+    build:
+      context: .
+      dockerfile: backend-api/Dockerfile
+    restart: unless-stopped
+    command: ["python", "-m", "s09.simulator"]
+    environment:
+      S09_MQTT_HOST: public-broker
+      S09_MQTT_PORT: "1883"
+      S09_RUN_ID: "${S09_RUN_ID:-s09-local-demo}"
+    depends_on:
+      public-broker:
+        condition: service_healthy
+  s09-ingestion:
+    build:
+      context: .
+      dockerfile: backend-api/Dockerfile
+    restart: unless-stopped
+    command: ["python", "-m", "s09.ingestion"]
+    environment:
+      DATABASE_URL: postgresql://telemetry:telemetry@postgres:5432/telemetry
+      S09_MQTT_HOST: public-broker
+      S09_MQTT_PORT: "1883"
+      S09_RUN_ID: "${S09_RUN_ID:-s09-local-demo}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      public-broker:
+        condition: service_healthy
   frontend:
     build: ./frontend-web
     restart: unless-stopped

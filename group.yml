@@ -72,7 +72,8 @@
     "frontend_tests": [
       "node",
       "--test",
-      "tests/test_personal_access_frontend.mjs"
+      "tests/test_personal_access_frontend.mjs",
+      "tests/test_s09_frontend.mjs"
     ],
     "compose": [
       "docker",
@@ -99,6 +100,8 @@
       "ingestion",
       "backend",
       "s09-api",
+      "s09-simulator",
+      "s09-ingestion",
       "frontend"
     ],
     "broker_service": "public-broker",

@@ -2,11 +2,11 @@
 
 Draft for Academic Affairs. Follow the assessment instructions published by the Course Leader for the actual submission and controlled exam.
 
-The source baseline is the IoT Lesson 11 practical at course repository commit `c12a023caf30fb917d59215850617c53470d53b1`. It supplies simulated devices, Gateway, ingestion, PostgreSQL, FastAPI and the web dashboard. The added files support Scenario S09 evidence and CI, and the optional broker overlay changes only the application-side MQTT connection and topic namespace. The [scenario](SCENARIO.md) identifies the prototype work.
+The source baseline is the IoT Lesson 11 practical at course repository commit `c12a023caf30fb917d59215850617c53470d53b1`. It supplies simulated devices, Gateway, ingestion, PostgreSQL, FastAPI and the web dashboard. The Scenario S09 API, tank simulator and MQTT ingestion worker run alongside the baseline services, using the same local broker and PostgreSQL instance. The added files support Scenario S09 evidence and CI, and the optional broker overlay changes only the application-side MQTT connection and topic namespace. The [scenario](SCENARIO.md) identifies the prototype work.
 
 ## Start the stack
 
-Run from this repository root. Use Docker with Compose v2, Python 3.12 and Node 22 for the supplied checks. The [Compose file](compose.yaml) builds the [simulator](Dockerfile), [API](backend-api/Dockerfile), [ingestion](ingestion/Dockerfile) and [frontend](frontend-web/Dockerfile). It starts the Gateway, simulator, local broker, PostgreSQL and web/API services. Published MQTT, API and web endpoints bind to loopback by default. [Group settings](group.yml) record the defaults and the [workflow guide](GITHUB-ACTIONS.md) gives the test commands. Keep the settings and documented commands aligned when customising the interface.
+Run from this repository root. Use Docker with Compose v2, Python 3.12 and Node 22 for the supplied checks. The [Compose file](compose.yaml) builds the [simulator](Dockerfile), [API](backend-api/Dockerfile), [ingestion](ingestion/Dockerfile) and [frontend](frontend-web/Dockerfile). It starts the baseline Gateway and simulator, the S09 API, tank simulator and MQTT ingestion worker, a local broker, PostgreSQL and web services. Published MQTT, API and web endpoints bind to loopback by default. [Group settings](group.yml) record the defaults and the [workflow guide](GITHUB-ACTIONS.md) gives the test commands. Keep the settings and documented commands aligned when customising the interface.
 
 ```sh
 docker compose up --build --wait
@@ -15,9 +15,11 @@ docker compose exec postgres pg_isready -U telemetry -d telemetry
 docker compose exec public-broker mosquitto_pub -h localhost -t healthcheck -m ok
 ```
 
-Open [the API readiness endpoint](http://127.0.0.1:18000/api/v1/health) and [the dashboard](http://127.0.0.1:18080/).
+Open [the baseline API readiness endpoint](http://127.0.0.1:18000/api/v1/health), [the dashboard](http://127.0.0.1:18080/), and the S09 page at <http://127.0.0.1:18080/s09.html>. The S09 API health endpoint is <http://127.0.0.1:18080/api/health>.
 
-If startup fails, check `docker compose ps` and `docker compose logs gateway ingestion postgres backend`. Check the port mappings and use the browser's API requests to distinguish an empty history from a failed read. Restart with `docker compose down` followed by the startup command. This retains SQL data. For a disposable test, start with `docker compose -p s09-replay up --build --wait` and finish with `docker compose -p s09-replay down --volumes`. This erases that test project's database.
+The S09 services share `S09_RUN_ID` (default `s09-local-demo`). To enable receipt, dispatch, discrepancy and actuator-command actions, set `S09_OPERATOR_TOKEN` before starting Compose; keep it private and enter the same value in the S09 page. `S09_VIEWER_TOKEN` is optional and permits read-only role checks.
+
+If startup fails, check `docker compose ps` and `docker compose logs gateway ingestion postgres backend s09-api s09-simulator s09-ingestion frontend`. Check the port mappings and use the browser's API requests to distinguish an empty history from a failed read. Restart with `docker compose down` followed by the startup command. This retains SQL data. For a disposable test, start with `docker compose -p s09-replay up --build --wait` and finish with `docker compose -p s09-replay down --volumes`. This erases that test project's database.
 
 The S09 tables are created by Compose on a fresh PostgreSQL volume. If the stack already has an initialized volume, apply the additive S09 schema once from the repository root:
 

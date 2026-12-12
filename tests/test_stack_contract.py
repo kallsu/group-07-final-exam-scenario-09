@@ -84,6 +84,36 @@ class StackContractTests(unittest.TestCase):
         self.assertNotIn("lesson10", json.dumps(self.config))
         self.assertNotIn("lesson-10", json.dumps(self.config))
 
+    def test_s09_frontend_upstreams_are_compose_services(self):
+        nginx = (ROOT / "frontend-web/nginx.conf").read_text()
+        for service in ("backend", "s09-api"):
+            self.assertIn(f"http://{service}:", nginx)
+            self.assertIn(service, self.services)
+
+        s09_api = self.services["s09-api"]
+        self.assertEqual(s09_api["command"][:2], ["uvicorn", "s09.api:app"])
+        self.assertEqual(s09_api["environment"]["S09_MQTT_HOST"], "public-broker")
+        self.assertIn("postgres", s09_api["depends_on"])
+        self.assertIn("public-broker", s09_api["depends_on"])
+
+        simulator = self.services["s09-simulator"]
+        self.assertEqual(simulator["command"], ["python", "-m", "s09.simulator"])
+        self.assertEqual(simulator["environment"]["S09_MQTT_HOST"], "public-broker")
+        self.assertEqual(
+            s09_api["environment"]["S09_RUN_ID"],
+            simulator["environment"]["S09_RUN_ID"],
+        )
+
+        ingestion = self.services["s09-ingestion"]
+        self.assertEqual(ingestion["command"], ["python", "-m", "s09.ingestion"])
+        self.assertEqual(ingestion["environment"]["S09_MQTT_HOST"], "public-broker")
+        self.assertEqual(
+            s09_api["environment"]["S09_RUN_ID"],
+            ingestion["environment"]["S09_RUN_ID"],
+        )
+        self.assertIn("postgres", ingestion["depends_on"])
+        self.assertIn("public-broker", ingestion["depends_on"])
+
     def test_protected_sql_and_safe_server_logging_are_packaged(self):
         dockerfile = (ROOT / "backend-api/Dockerfile").read_text()
         self.assertIn("COPY database/personal_access.sql ./database/personal_access.sql", dockerfile)
@@ -106,6 +136,9 @@ class StackContractTests(unittest.TestCase):
     def test_actual_images_import_shared_modules_and_find_upgrade_sql(self):
         scripts = {
             "backend": "from app.data.registration_repository import RegistrationRepository; import app.data.actuator_mqtt; import configurations.device_registry,mqtt_connection; from s09.repository import S09Repository; from s09.service import S09Service; from pathlib import Path; assert all(Path('/app/database/' + name).is_file() for name in ('registration.sql', 'personal_access.sql', 's09.sql'))",
+            "s09-api": "import s09.api",
+            "s09-simulator": "import s09.simulator",
+            "s09-ingestion": "import s09.ingestion",
             "gateway": "import gateway.main,registration_client,configurations.room_layout,mqtt_connection",
             "environment": "import environment.main,configurations.room_layout",
             "sensors": "import sensors.main,configurations.device_registry",
@@ -133,8 +166,13 @@ class StackContractTests(unittest.TestCase):
             if row["Service"] in ("postgres", "backend", "s09-api", "gateway", "environment", "public-broker"):
                 self.assertEqual(row["Health"], "healthy", row)
         base = os.getenv("STACK_FRONTEND_URL", "http://127.0.0.1:18080")
+<<<<<<< HEAD
         for path in ("/api/v1/health", "/api/health", "/s09.html", "/scripts/registration.js",
                      "/scripts/actuators.js", "/scripts/personal-access.js"):
+=======
+        for path in ("/api/v1/health", "/api/health", "/scripts/registration.js", "/scripts/actuators.js",
+                     "/scripts/personal-access.js", "/scripts/s09.js"):
+>>>>>>> 3fe7413 (Add S09 runtime services)
             with urlopen(base + path, timeout=5) as response:
                 self.assertEqual(response.status, 200)
                 self.assertTrue(response.read())
