@@ -1,0 +1,17 @@
+# Use only for an isolated synthetic S09 run against the required public broker.
+services:
+  s09-api:
+    environment:
+      S09_MQTT_HOST: test.mosquitto.org
+      S09_MQTT_PORT: "1883"
+      S09_RUN_ID: "${S09_RUN_ID:?Set a unique synthetic S09_RUN_ID}"
+  s09-ingestion:
+    environment:
+      S09_MQTT_HOST: test.mosquitto.org
+      S09_MQTT_PORT: "1883"
+      S09_RUN_ID: "${S09_RUN_ID:?Set a unique synthetic S09_RUN_ID}"
+  s09-simulator:
+    environment:
+      S09_MQTT_HOST: test.mosquitto.org
+      S09_MQTT_PORT: "1883"
+      S09_RUN_ID: "${S09_RUN_ID:?Set a unique synthetic S09_RUN_ID}"

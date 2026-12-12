@@ -2,7 +2,7 @@
 
 Draft for Academic Affairs. Follow the assessment instructions published by the Course Leader for the actual submission and controlled exam.
 
-The source baseline is the IoT Lesson 11 practical at course repository commit `c12a023caf30fb917d59215850617c53470d53b1`. It supplies simulated devices, Gateway, ingestion, PostgreSQL, FastAPI and the web dashboard. The Scenario S09 API, tank simulator and MQTT ingestion worker run alongside the baseline services, using the same local broker and PostgreSQL instance. The added files support Scenario S09 evidence and CI, and the optional broker overlay changes only the application-side MQTT connection and topic namespace. The [scenario](SCENARIO.md) identifies the prototype work.
+The source baseline is the IoT Lesson 11 practical at course repository commit `c12a023caf30fb917d59215850617c53470d53b1`. It supplies simulated devices, Gateway, ingestion, PostgreSQL, FastAPI and the web dashboard. The Scenario S09 API, tank simulator and MQTT ingestion worker run alongside the baseline services, using the same local broker and PostgreSQL instance. The baseline broker overlay changes only the Lesson 11 application transport; `compose.s09.external.yaml` separately routes S09 clients to the assessed public broker. The [scenario](SCENARIO.md) identifies the prototype work.
 
 ## Start the stack
 
@@ -74,9 +74,74 @@ With the independent subscriber running, register `t1` and wait for its telemetr
 
 ## Oil Registration transport
 
-For the assessed prototype, adapt the application-side transport to `test.mosquitto.org:1883` with QoS 1 and UTF-8 JSON. Set a fresh synthetic run ID and use `128-354/s09/{run_id}/telemetry/{device_id}`, `128-354/s09/{run_id}/command/{device_id}` and `128-354/s09/{run_id}/state/{device_id}`. Assign each participant a distinct `s09-{run_id}-{role}` client ID. Use the observer role to subscribe independently to the scoped topics and record topic, timestamp, payload and event ID. The external baseline above continues to use its `iot-class/<run-id>/gw/out` topic.
+The local S09 services use the local broker. For the assessed prototype, set a fresh synthetic run ID and use `compose.s09.external.yaml` to route all S09 clients to `test.mosquitto.org:1883` with QoS 1 and UTF-8 JSON. The S09 topics are `128-354/s09/{run_id}/telemetry/{device_id}`, `128-354/s09/{run_id}/command/{device_id}` and `128-354/s09/{run_id}/state/{device_id}`. Each role uses a distinct `s09-{run_id}-{role}` client ID. Start the independent observer before publishing and record topic, timestamp, payload and event or command ID. The external baseline above continues to use its `iot-class/<run-id>/gw/out` topic.
 
-Document the prototype injection, raw and processed lookups, 390 px browser view, authorised command, separate reported state referencing the command ID, and run-scoped reset. Use the [synthetic cases](fixtures/scenario-cases.yml) and preserve the observables when adapting the baseline.
+## Run S09 user-story cases
+
+The [fixture runner](s09/run_case.py) publishes the synthetic cases from `fixtures/scenario-cases.yml` and exercises the receipt, balance, discrepancy and command API flows. The [reset helper](s09/reset_run.py) deletes only data for the selected synthetic run.
+
+Copy `.env.s09.example` to `.env.s09`, then edit it with a unique `S09_RUN_ID` and separate random operator and viewer tokens. Keep `.env.s09` private; it is ignored by Git. Leave fault injection disabled except when running F-02.
+
+Start the local-broker stack:
+
+```sh
+docker compose --env-file .env.s09 up --build --wait
+```
+
+In one terminal, start an independent observer:
+
+```sh
+docker compose --env-file .env.s09 exec s09-api python -m s09.observer
+```
+
+In another terminal, load the same synthetic run and token settings, then run one case:
+
+```sh
+set -a
+. ./.env.s09
+set +a
+S09_MQTT_HOST=127.0.0.1 S09_MQTT_PORT=11883 S09_API_BASE=http://127.0.0.1:18080 python -m s09.run_case S09-C20
+```
+
+For the assessed public-broker run, use a unique `S09_RUN_ID` from `.env.s09` and start with the S09 external overlay:
+
+```sh
+docker compose --env-file .env.s09 -f compose.yaml -f compose.s09.external.yaml up --build --wait
+```
+
+The observer inside `s09-api` uses the external broker automatically. In the runner terminal, set `S09_MQTT_HOST=test.mosquitto.org` and `S09_MQTT_PORT=1883` instead of the local values above. The runner defaults to the S09 API through the frontend at `http://127.0.0.1:18080`.
+
+Run the cases separately and reset before repeating stateful cases. To inspect the raw envelope and typed records for `S09-C20`:
+
+```sh
+docker compose --env-file .env.s09 exec -T postgres psql -U telemetry -d telemetry \
+  -v run_id="$S09_RUN_ID" -v event_id=s09-trace-01 <<'SQL'
+SELECT event_id, device_id, observed_at, raw_payload
+FROM s09_raw_events WHERE run_id = :'run_id' AND event_id = :'event_id';
+SQL
+docker compose --env-file .env.s09 exec -T postgres psql -U telemetry -d telemetry \
+  -v run_id="$S09_RUN_ID" -v event_id=s09-trace-01 <<'SQL'
+SELECT event_id, metric, numeric_value, unit, status, observed_at
+FROM s09_telemetry WHERE run_id = :'run_id' AND event_id = :'event_id' ORDER BY metric;
+SQL
+```
+
+Open `/s09.html`, enter the same operator token for write actions, and verify the corresponding event at a 390 CSS-pixel viewport. For command cases, compare the observer's command and separate state report, then check `GET /api/commands/<command_id>` for confirmation.
+
+Reset only the selected run and restart the simulator to restore its in-memory device state:
+
+```sh
+docker compose --env-file .env.s09 exec -T s09-api python -m s09.reset_run --run-id "$S09_RUN_ID"
+docker compose --env-file .env.s09 restart s09-simulator
+```
+
+For F-02 only, set `S09_ENABLE_FAULT_INJECTION=true` in `.env.s09` and recreate the API:
+
+```sh
+docker compose --env-file .env.s09 up -d --force-recreate s09-api
+```
+
+Run `python -m s09.run_case S09-C24`, inspect the failed and fresh event IDs, then set the flag back to `false` and recreate `s09-api` again. Cases S09-C26 and S09-C30 require the manual recovery and stopwatch procedures described in [SCENARIO.md](SCENARIO.md); do not invent evidence or timings.
 
 ## Project materials
 
@@ -84,6 +149,6 @@ Document the prototype injection, raw and processed lookups, 390 px browser view
 
 - [Student guide](STUDENT-GUIDE.md), [scenario stories](SCENARIO.md), [synthetic cases](fixtures/scenario-cases.yml) and [rubric](RUBRIC.md)
 - [AI evidence guide](AI-EVIDENCE.md) and [YAML schemas and examples](template/)
-- [GitHub Actions guide](GITHUB-ACTIONS.md), [PR workflow](.github/workflows/check-project.yml) and [merge workflow](.github/workflows/build-submission.yml)
-- [Device dependencies](requirements.txt), [API dependencies](backend-api/requirements.txt), [ingestion dependencies](ingestion/requirements.txt), [CI dependencies](requirements-ci.txt) and [baseline tests](tests/)
+- [GitHub Actions guide](GITHUB-ACTIONS.md), [PR workflow](.github/workflows/check-project.yml), [merge workflow](.github/workflows/build-submission.yml) and [S09 external broker overlay](compose.s09.external.yaml)
+- [Device dependencies](requirements.txt), [API dependencies](backend-api/requirements.txt), [ingestion dependencies](ingestion/requirements.txt), [S09 dependencies](s09/requirements.txt), [CI dependencies](requirements-ci.txt), [S09 fixture runner](s09/run_case.py), [run-scoped reset helper](s09/reset_run.py) and [tests](tests/)
 - [Student validation](tools/validate.py) and [build, runtime and ZIP command](tools/project.py). The merge generates `evidence/run.yml`, `evidence/runtime.yml` and `evidence/tests.yml`.

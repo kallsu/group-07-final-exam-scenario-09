@@ -4,6 +4,7 @@ __pycache__/
 node_modules/
 .env
 .env.*
+!.env.s09.example
 dist/
 /evidence/run.yml
 /evidence/runtime.yml
