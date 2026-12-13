@@ -1,41 +1,73 @@
-# DRAFT ONLY — record observed results after running each investigation.
-# Keep expected results separate from actual observations. Use the contributor who led each case.
+# Observed failure-investigation results. Keep expected results separate from observations.
+# Contributor attribution for F-01 to F-04 was confirmed by a team member.
 cases:
   - id: "F-01"
     student_id: "6804860018"
     trigger: "S09-C23 / S09-X23: Publish the same valid telemetry payload twice with the same event ID at QoS 1."
-    observed: "NOT RUN: Record the independent MQTT observation, raw event count, SQL row count and duplicate trace."
-    diagnosis: "NOT RUN: Record the actual cause or confirm that duplicate protection behaved as designed."
-    rerun_outcome: "NOT RUN: Reset the scoped synthetic run and repeat; record the actual result."
-    evidence_refs: ["fixtures/scenario-cases.yml"]
+    observed: >-
+      Reset synthetic run s09-live-c6e89cfe3ffd, then published event
+      s09-failure-01 twice at QoS 1 through python -m s09.run_case S09-C23.
+      The independent observer captured both identical MQTT deliveries. SQL
+      lookup returned one row in s09_raw_events and one row in s09_telemetry
+      for run_id s09-live-c6e89cfe3ffd and event_id s09-failure-01.
+    diagnosis: >-
+      Duplicate MQTT delivery preserved exactly one raw record and exactly one
+      typed record, and did not create a second SQL effect.
+    rerun_outcome: >-
+      The reset and rerun were performed once successfully. The scoped reset
+      removed prior records before the duplicate fixture was published.
+    evidence_refs: ["fixtures/scenario-cases.yml", "s09/run_case.py", "s09/ingestor.py"]
   - id: "F-02"
     student_id: "6804860016"
     trigger: "S09-C24 / S09-X24: Inject an SQL write failure for event A, restore writes, then publish a fresh event B."
-    observed: "NOT RUN: Record whether A remains raw-present/SQL-absent and whether B has one raw and one SQL row."
-    diagnosis: "NOT RUN: Record the actual write failure and whether an explicit replay was performed. Do not claim implicit retry."
-    rerun_outcome: "NOT RUN: Restore writes, reset only this run and repeat the failed-write/fresh-event sequence."
-    evidence_refs: ["fixtures/scenario-cases.yml"]
+    observed: >-
+      For run s09-live-c6e89cfe3ffd, fault injection enabled event
+      s09-failure-02 to fail its SQL write. Raw SQL lookup found one
+      s09_raw_events row for s09-failure-02 and zero s09_telemetry rows.
+      Fresh event s09-failure-02-fresh had one raw row and one typed row.
+    diagnosis: >-
+      The documented SQL-write fault left the accepted payload in raw storage
+      without a typed SQL record. No explicit replay was invoked, so
+      s09-failure-02 remained missed. The fresh event processed normally.
+    rerun_outcome: >-
+      Writes were restored by recreating s09-api with
+      S09_ENABLE_FAULT_INJECTION=false. The fresh-event query passed; the failed
+      event was not implicitly replayed.
+    evidence_refs: ["fixtures/scenario-cases.yml", "s09/run_case.py", "s09/ingestor.py"]
   - id: "F-03"
     student_id: "6804860006"
     trigger: "S09-C25 / S09-X25: Publish a string where a numeric telemetry field is required."
     observed: >-
-      The S09 contract unit test rejects the fixture string "bad" and
-      "not-a-number" with ContractError, alongside null, boolean, non-finite and
-      oversized values. No MQTT publish or raw/typed SQL lookup was performed,
-      so database absence for an event ID was not observed.
+      Reset run s09-live-c6e89cfe3ffd and published invalid event
+      s09-failure-03 through python -m s09.run_case S09-C25. SQL lookup returned
+      zero raw and zero typed rows. Publishing corrected event
+      s09-failure-03-corrected produced one raw row and one typed row.
     diagnosis: >-
-      normalise_telemetry requires the value to be an int or float (excluding
-      booleans) and rejects invalid values before it returns a normalized event.
-      The test exercises this contract, not the MQTT-to-database processing path.
+      normalise_telemetry rejects a string numeric field before raw or typed
+      storage. The live corrected event confirmed that the write path recovered
+      and processed normal numeric telemetry.
     rerun_outcome: >-
-      The required live invalid-then-corrected publish using a fresh event ID was
-      not run. Only the contract unit test was run; no live retry outcome is
-      claimed.
+      The live invalid publish was followed by a fresh corrected event. The
+      invalid event remained absent from raw and typed SQL, while the corrected
+      event had one row in each store.
     evidence_refs: ["s09/contracts.py", "tests/test_s09_contracts.py", "fixtures/scenario-cases.yml"]
   - id: "F-04"
     student_id: "6704864036"
     trigger: "S09-C26 / S09-X26: Interrupt SQL history reads while a known event is stored."
-    observed: "NOT RUN: Record the API status, safe response body and dashboard error."
-    diagnosis: "NOT RUN: Record the actual read-path failure and affected component."
-    rerun_outcome: "NOT RUN: Restore SQL reads and confirm the same stored event is returned."
-    evidence_refs: ["fixtures/scenario-cases.yml"]
+    observed: >-
+      With PostgreSQL stopped, the telemetry API returned HTTP 503 with
+      error code database_unavailable and the safe message "Oil registration
+      data is temporarily unavailable." The dashboard showed a friendly
+      read-failure message and did not expose SQL details. After PostgreSQL
+      recovery, the same stored C20 event s09-trace-01 (900 L,
+      inlet_closed) and the C08 discrepancy alert appeared again without
+      republishing. SQL contained one raw and one typed row for the C20 event.
+    diagnosis: >-
+      Stopping PostgreSQL made the API telemetry read unavailable. The API
+      and dashboard returned safe read-failure behavior instead of exposing
+      internal database details. Recovery restored reads of existing data.
+    rerun_outcome: >-
+      The recovered API and dashboard returned the previously stored C20
+      event and C08 alert. No republish was performed; raw and typed SQL each
+      contained exactly one C20 row.
+    evidence_refs: ["fixtures/scenario-cases.yml", "s09/api.py", "s09/repository.py"]

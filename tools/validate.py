@@ -123,8 +123,13 @@ def validate_cost(cost):
     require(all(value is None or math.isfinite(value) for value in numbers),
             "Cost figures must be finite")
     require(baseline["unit"] == prototype["unit"], "Cost comparison requires identical units")
-    require(close(cost["difference"], prototype["value"] - baseline["value"]),
-            "difference must equal prototype minus baseline")
+    if baseline["value"] is None or prototype["value"] is None:
+        require(cost["difference"] is None,
+                "difference must be null until both timings are recorded")
+    else:
+        require(cost["difference"] is not None
+                and close(cost["difference"], prototype["value"] - baseline["value"]),
+                "difference must equal prototype minus baseline")
     one_time, operating = cost["one_time_cost"], cost["annual_operating_cost"]
     require(one_time["currency"] == operating["currency"], "Use one currency for cost inputs")
     benefit, net, payback = (cost[k] for k in ("annual_benefit", "annual_net_benefit", "simple_payback_years"))

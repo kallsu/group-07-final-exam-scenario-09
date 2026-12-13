@@ -1,13 +1,46 @@
-# DRAFT ONLY — replace all TODOs with the team's actual implementation and evidence.
-# Do not claim a requirement is complete until the submitted revision has been tested.
-architecture: "TODO: Describe the actual S09 architecture and trace telemetry from simulator through MQTT, ingestion, raw storage, processing, PostgreSQL, API and phone dashboard. Also describe the separate command and reported-state path."
+architecture: >-
+  Scenario 09 extends the Lesson 11 connected-home starter around synthetic
+  IDs (such as TANK-01 and device/actuator IDs) and run-scoped test IDs.
+  Telemetry flows from simulated sensors/gateway over MQTT (test.mosquitto.org:1883,
+  QoS 1, UTF-8 JSON on 128-354/s09/{run_id}/telemetry/{device_id}) into
+  ingestion/validation, raw event and ingestion-trace storage, typed processing
+  into PostgreSQL, FastAPI endpoints, and a 390 px mobile dashboard view, with
+  an independent observer subscribing separately across topics. Remote control
+  uses a separate path: operator/dashboard request -> FastAPI permission check ->
+  MQTT command on 128-354/s09/{run_id}/command/{device_id} -> simulated actuator
+  action -> separate MQTT reported-state message on 128-354/s09/{run_id}/state/{device_id}
+  referencing command_id, ingested and surfaced separately from command
+  acceptance.
 requirements:
   - id: "US-01"
-    implementation: "TODO: Describe the implemented tank telemetry and 390 px dashboard result. Include observed S09-C20 results."
+    implementation: >-
+      S09-C20 was run on the local Compose stack. The independent MQTT observer
+      saw s09-trace-01 on the scoped telemetry topic; SQL contained one raw row
+      and one typed row (tank_level 900 L, status inlet_closed), and the API
+      returned the corresponding reading. At a Playwright-configured 390 x 844
+      viewport, the dashboard displayed the same event ID, 900 L and
+      inlet_closed status without horizontal overflow.
     evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml"]
   - id: "US-02"
-    implementation: "TODO: Describe each implemented tank sensor, actuator, trigger and observed effect. Include S09-C01 to S09-C04 and S09-C09."
-    evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml"]
+    implementation: >-
+      S09-C01 to C04 and C09 were run on the local stack. C01 closed the inlet
+      and clamped a subsequent attempted increase; C02 activated cooling and
+      reduced temperature by 2 °C; C03 raised the pump and flow to 20 L/min;
+      C04 closed the safety valve and reduced flow to 0 L/min. C09 closed both
+      valves and reported 0 L/min. The previous flow status incorrectly
+      requested a pump increase during the safety shutdown. The status logic
+      now gives safety pressure priority; the rerun showed 0 L/min and
+      safety_shutdown in SQL, API and the dashboard, and both command reports
+      confirmed closed valves. The rules use synthetic
+      identifiers: tank_level (L) -> inlet valve (at 900 L, close inlet and
+      prevent increase; S09-C01); oil_temperature (°C) -> cooling (above 40 °C,
+      activate cooling and lower temperature by 2 °C; S09-C02); flow_rate
+      (L/min) -> pump (below 20 L/min, set pump high and raise flow to 20 L/min;
+      S09-C03); pressure (kPa) -> safety shut-off valve (above 300 kPa, close
+      safety valve and set transfer flow to 0 L/min; S09-C04); plus combined
+      safety at pressure 310 kPa and tank level 900 L closing both inlet and
+      safety valves with 0 L/min transfer flow (S09-C09).
+    evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml", "s09/rules.py", "s09/repository.py", "tests/test_s09_rules.py", "tests/test_s09_repository.py"]
   - id: "US-03"
     implementation: >-
       The additive S09 schema seeds synthetic TANK-01 with a 500 L opening volume
@@ -15,8 +48,9 @@ requirements:
       the repository locks the tank row and uses the shared tank_balance() rule
       to calculate available volume before transaction checks. Service tests using
       a fake repository verify a 100 L receipt plus a 50 L dispatch yields 550 L
-      and reject duplicate and over-balance dispatches. API authorization and live
-      SQL/API agreement were not observed in this validation.
+      and reject duplicate and over-balance dispatches. Live C05-C07 checks
+      recorded the 100 L receipt, 550 L balance and 50 L dispatch; C06/C07 API
+      results agreed with SQL.
     evidence_refs: ["database/s09.sql", "s09/repository.py", "s09/service.py", "s09/rules.py", "tests/test_s09_schema_contract.py", "tests/test_s09_service.py"]
   - id: "US-04"
     implementation: >-
@@ -25,26 +59,86 @@ requirements:
       the difference is greater than the threshold. Service tests using a fake
       repository verify 100 L registered, 90 L metered and a 5 L threshold gives
       a 10 L alert, while a 5 L difference at the same threshold does not alert.
-      Live database, API and dashboard alert behaviour were not observed.
+      Live C08 API and SQL showed the 10 L difference and alert for TX-01
+      (100 L registered, 90 L metered). The 390 px dashboard showed the alert
+      without horizontal overflow.
     evidence_refs: ["s09/service.py", "s09/repository.py", "s09/rules.py", "tests/test_s09_service.py"]
   - id: "US-05"
-    implementation: "TODO: Describe authorisation, command publication, device-reported state correlation and simulated effect. Include S09-C22."
+    implementation: >-
+      S09-C22 was exercised on the local stack. A request without a bearer token
+      was denied with HTTP 401. With the operator token, the command was
+      confirmed and the independent observer saw distinct command and reported
+      state MQTT messages with the same command_id. The command screen showed
+      INLET-01 closed and its simulated effect. The temporary local token was
+      rotated after the check.
     evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml"]
   - id: "US-06"
     implementation: >-
-      For F-03, the S09 telemetry contract rejects string values and other
-      non-numeric or non-finite values before returning a normalized event. The
-      S09 unit suite covers this validation. MQTT publication, raw/typed SQL
-      lookups and a corrected-event retry were not performed, so end-to-end F-03
-      remains unverified. S09-C21 and F-01, F-02 and F-04 were not run in this
-      validation.
+      Live F-01 duplicate delivery, F-02 failed SQL write, F-03 invalid numeric
+      telemetry, and F-04 database read recovery were exercised from scoped
+      synthetic runs. F-01 produced one raw and one typed row for the duplicate
+      event. F-02 produced a raw-present/SQL-absent failed event and a fresh
+      event with one raw and one typed row. F-03 rejected s09-failure-03, then
+      accepted corrected event s09-failure-03-corrected. F-04 returned a safe
+      HTTP 503 with PostgreSQL stopped; the dashboard displayed a safe
+      read-failure message without internal details. After recovery, the same
+      C20 event (s09-trace-01, 900 L, inlet_closed) and C08 alert were visible
+      again, with one raw and one typed C20 row in SQL.
     evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml", "evidence/debugging.yml", "s09/contracts.py", "tests/test_s09_contracts.py"]
   - id: "US-07"
-    implementation: "TODO: Describe the measured manual/prototype task, actual elapsed times and prototype-minus-baseline difference. Do not use example timings."
+    implementation: >-
+      The 100 L registered and 90 L metered values are task volumes, not elapsed
+      times. Phone Myat Htut reported full-task stopwatch observations on local
+      candidate commit 0616f29f6885af8420536c598508d636345d37e9: manual baseline
+      0.4 s, prototype 0.6 s, difference +0.2 s (prototype slower). The shared
+      dashboard screenshot confirms the 10 L prototype alert, but stopwatch
+      evidence and trial order are not yet in the repository; the measurements
+      remain user-reported pending supporting evidence. The candidate is not
+      merged to main. Annual benefit, net benefit and payback remain null because
+      sourced frequency and cost inputs were not supplied.
     evidence_refs: ["SCENARIO.md", "evidence/cost-benefit.yml"]
-baseline_differences: "TODO: Compare the Lesson 11 connected-home starter with the actual S09 extensions. Identify reused components and changed/new behaviour."
+baseline_differences: >-
+  Reuses and extends the Lesson 11 connected-home starter (simulated devices,
+  gateway, MQTT flow, ingestion/raw-event and trace patterns, PostgreSQL,
+  FastAPI backend, and browser dashboard) rather than building a disconnected
+  system. S09 adds oil-tank telemetry metrics (tank_level in L, oil_temperature
+  in °C, flow_rate in L/min, pressure in kPa), deterministic actuator/safety
+  rules (including combined pressure and level safety), run-scoped MQTT topics
+  (telemetry, command, and separate reported state), tank balance and
+  discrepancy rules, server-side command authorisation, reliability/failure
+  cases (C21 and F-01 to F-04), and a 390 px mobile dashboard view.
 startup_refs:
   - "README.md"
   - "compose.yaml"
-responsible_data_handling: "TODO: Document synthetic-only data, data collected, access controls, retention, deletion, command authorisation and applicable PDPA considerations."
-limitations: "TODO: State features not implemented, tests not run, known defects, environmental constraints and any unverified claims."
+responsible_data_handling: >-
+  Uses synthetic tank, device, event, command, and transaction identifiers and
+  test roles only; no real company, customer, financial, regulated pipeline data,
+  or credentials are permitted in source files, logs, or MQTT payloads. Role
+  checks gate sensitive actions such as dispatches and remote commands
+  server-side, and command timeouts/missing acknowledgements are not reported as
+  confirmed success. Scoped test resets target only the relevant run ID without
+  wiping unrelated data. Data retention, deletion procedures, and applicable
+  Thailand PDPA considerations for the deployed environment should be confirmed
+  and documented prior to release.
+limitations: >-
+  After the C09 fix, source compilation and all 178 Python tests passed
+  (15 skipped); authored evidence and examples validation passed. Two earlier
+  repeatable local checks each passed the 13 frontend tests; no frontend code
+  has changed since. These are not GitHub Actions run records. The latest
+  public C20 retry did not receive an MQTT QoS 1 acknowledgement; the
+  independent observer and database recorded zero events for run
+  s09-public-final-20261213, so public-broker verification remains outstanding.
+  Two further isolated disposable local runtime checks passed using the current
+  working tree (Compose projects s09-900013091-1 and s09-900013092-1). Each
+  passed service readiness, local MQTT-to-SQL/dashboard API, simulated-device
+  gateway-to-SQL/dashboard API, compilation, Python tests and frontend tests.
+  These are local results, not GitHub Actions records or checks of a committed
+  revision. A subsequent public-broker handshake probe could open TCP but
+  received no MQTT CONNACK; no C20 publish was made during that probe.
+  Phone Myat Htut reported full-task C30 timings on local candidate commit
+  0616f29f6885af8420536c598508d636345d37e9: 0.4 s manual, 0.6 s prototype,
+  +0.2 s difference (prototype slower). The dashboard screenshot confirms the
+  prototype alert, but stopwatch evidence and trial order remain to be added;
+  these values are user-reported, not independently verified. The candidate is
+  not merged to main. Genuine run.yml, runtime.yml, tests.yml and the
+  exact-commit ZIP require a successful GitHub Actions run on the merged commit.

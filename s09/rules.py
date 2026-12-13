@@ -66,7 +66,7 @@ def evaluate_tank_rules(readings: dict[str, object]) -> dict[str, Any]:
         result["actuators"]["COOL-01"] = "on"
         result["effects"]["oil_temperature"] = temperature - Decimal("2")
         result["status"].append("cooling_on")
-    if flow < Decimal("20"):
+    if flow < Decimal("20") and pressure <= Decimal("300"):
         result["actuators"]["PUMP-01"] = "high"
         result["effects"]["flow_rate"] = Decimal("20")
         result["status"].append("pump_high")

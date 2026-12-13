@@ -222,7 +222,7 @@
       "reason": "The procedure establishes comparable conditions and prevents unsupported performance or financial claims.",
       "output_used": "AI-generated TX-01 cost-benefit experiment procedure.",
       "verification_method": "Inspect the existing cost-benefit draft and schema, save the experiment procedure and verify the Git commit.",
-      "verification_result": "The experiment procedure was committed and pushed. Actual baseline and prototype timings have not been measured. No annual savings or payback are claimed. Git references: commit:e4e5f94.",
+      "verification_result": "The experiment procedure was committed and pushed. A preliminary pre-integration stopwatch trial is documented in AI-17; final integrated-version timings remain pending. No annual savings or payback are claimed. Git references: commit:e4e5f94.",
       "evidence_refs": [
         "integration/COST_EXPERIMENT.md",
         "evidence/cost-benefit.yml",
@@ -321,7 +321,7 @@
       "reason": "AI assistance helped prepare the experiment and calculate the difference, while I personally performed both stopwatch trials.",
       "output_used": "Earlier timing setup and cost-benefit worksheet.",
       "verification_method": "Personally perform the manual and prototype lookup trials and review the recorded timings.",
-      "verification_result": "The earlier manual lookup took 8.851 seconds and the prototype lookup took 182.541 seconds. The difference was positive 173.690 seconds, meaning the prototype was slower in that trial.",
+      "verification_result": "The preliminary manual lookup took 8.851 seconds and the prototype lookup took 182.541 seconds, a prototype-minus-baseline difference of +173.690 seconds. Operator: Phone Myat Htut; both trials used the same browser-based stopwatch. This experiment was performed before the team implementation was integrated, so these results are preliminary and excluded from final assessment values.",
       "evidence_refs": [
         "integration/logs/codex-restoration.txt",
         "integration/COST_EXPERIMENT.md"
