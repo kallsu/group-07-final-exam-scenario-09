@@ -88,12 +88,14 @@ requirements:
   - id: "US-07"
     implementation: >-
       The 100 L registered and 90 L metered values are task volumes, not elapsed
-      times. A preliminary timing trial is recorded in AI-17, but it predates
-      integration and is excluded from final assessment results. Baseline,
-      prototype and difference remain null pending repeat stopwatch trials on
-      the integrated version using the same operator and procedure.
-      Annual benefit, net benefit and payback remain null because sourced
-      frequency and cost inputs were not supplied.
+      times. Phone Myat Htut reported full-task stopwatch observations on local
+      candidate commit 0616f29f6885af8420536c598508d636345d37e9: manual baseline
+      0.4 s, prototype 0.6 s, difference +0.2 s (prototype slower). The shared
+      dashboard screenshot confirms the 10 L prototype alert, but stopwatch
+      evidence and trial order are not yet in the repository; the measurements
+      remain user-reported pending supporting evidence. The candidate is not
+      merged to main. Annual benefit, net benefit and payback remain null because
+      sourced frequency and cost inputs were not supplied.
     evidence_refs: ["SCENARIO.md", "evidence/cost-benefit.yml"]
 baseline_differences: >-
   Reuses and extends the Lesson 11 connected-home starter (simulated devices,
@@ -133,8 +135,10 @@ limitations: >-
   These are local results, not GitHub Actions records or checks of a committed
   revision. A subsequent public-broker handshake probe could open TCP but
   received no MQTT CONNACK; no C20 publish was made during that probe.
-  Stopwatch timings and difference remain null pending verified observations.
-  Phone Myat Htut's preliminary timing method and pre-integration status are
-  documented in AI-17 and the individual reflection; final integrated-version
-  timings remain pending. Genuine run.yml, runtime.yml, tests.yml and the
+  Phone Myat Htut reported full-task C30 timings on local candidate commit
+  0616f29f6885af8420536c598508d636345d37e9: 0.4 s manual, 0.6 s prototype,
+  +0.2 s difference (prototype slower). The dashboard screenshot confirms the
+  prototype alert, but stopwatch evidence and trial order remain to be added;
+  these values are user-reported, not independently verified. The candidate is
+  not merged to main. Genuine run.yml, runtime.yml, tests.yml and the
   exact-commit ZIP require a successful GitHub Actions run on the merged commit.
