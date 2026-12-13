@@ -5,7 +5,7 @@
 
 ## Important: branch model
 
-Create this one personal branch from the current `main`. Use it for every child issue assigned to you. Do not create one branch per User Story, do not use another member branch, and do not commit directly to `main`.
+Use one personal branch for every child issue assigned to you. Do not create one branch per User Story, do not use another member branch, and do not commit directly to `main`. The commands below are for creating a new branch; if it already exists, switch to the existing branch instead. Repository history records that PR #5 was merged; the issue checklist in this historical bundle is not a current status report.
 
 ```bash
 git switch main
@@ -16,7 +16,7 @@ git push -u origin TheinHtetAung-6804860006
 
 ## Owned code files
 
-The following files are included in this bundle at their exact repository-relative paths. Copy them into the same locations in your personal branch after the team agrees to use this implementation version. Do not copy the read-only dependencies over another member’s changes.
+The following files are included as a historical snapshot at their repository-relative paths. They differ from the current repository versions; use the current versions and do not overwrite them with this bundle without reviewing the differences and agreeing with the team.
 
 - `database/s09.sql`
 - `s09/repository.py`
@@ -45,7 +45,7 @@ The following files are included in this bundle at their exact repository-relati
 
 ## Exact test commands
 
-Run from the repository root after copying code:
+Run from the repository root:
 
 ```bash
 python -m pip install -r s09/requirements.txt
@@ -54,7 +54,7 @@ python -m unittest discover -s tests -p 'test_s09_*.py'
 node --test tests/test_s09_frontend.mjs
 ```
 
-Then run the acceptance cases listed in `member-guides/Member_03_6804860006.md` and the full matrix in `TESTING.md`. Include actual observer, SQL, API and browser observations in the PR. Unit tests do not replace the Docker/public-MQTT integration run.
+For the browser demonstration, use [Thein's demonstration guide](../member-demonstration-guides/03-thein-htet-aung.md) and the [team guide](../BROWSER-DEMONSTRATION-GUIDE.md). The scenario and case matrix are in [SCENARIO.md](../SCENARIO.md) and [fixtures/scenario-cases.yml](../fixtures/scenario-cases.yml). Include actual observer, SQL, API and browser observations in the PR. Unit tests do not replace the Docker/public-MQTT integration run.
 
 ## Pull request rule
 
