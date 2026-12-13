@@ -57,9 +57,29 @@ class StackContractTests(unittest.TestCase):
                          self.services["backend"]["environment"]["DATABASE_URL"])
         self.assertEqual(service["environment"]["S09_MQTT_HOST"], "public-broker")
         self.assertIn("8001/api/health", " ".join(service["healthcheck"]["test"]))
+        self.assertEqual(service["environment"]["S09_ENABLE_FAULT_INJECTION"], "false")
         self.assertEqual(self.services["frontend"]["depends_on"]["s09-api"]["condition"],
                          "service_healthy")
-        self.assertIn("http://s09-api:8001", (ROOT / "frontend-web/nginx.conf").read_text())
+        self.assertIn("set $s09_api s09-api:8001;", (ROOT / "frontend-web/nginx.conf").read_text())
+
+    def test_s09_external_overlay_uses_one_public_broker_and_run_id(self):
+        environment = os.environ.copy()
+        environment["S09_RUN_ID"] = "contract-run-01"
+        command = [
+            "docker", "compose",
+            "-f", str(ROOT / "compose.yaml"),
+            "-f", str(ROOT / "compose.s09.external.yaml"),
+            "config", "--format", "json",
+        ]
+        result = subprocess.run(command, capture_output=True, text=True, timeout=30, env=environment)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        services = json.loads(result.stdout)["services"]
+        for name in ("s09-api", "s09-ingestion", "s09-simulator"):
+            with self.subTest(service=name):
+                settings = services[name]["environment"]
+                self.assertEqual(settings["S09_MQTT_HOST"], "test.mosquitto.org")
+                self.assertEqual(settings["S09_MQTT_PORT"], "1883")
+                self.assertEqual(settings["S09_RUN_ID"], "contract-run-01")
 
     def test_network_boundaries_and_build_context(self):
         backend = self.services["backend"]
@@ -86,8 +106,12 @@ class StackContractTests(unittest.TestCase):
 
     def test_s09_frontend_upstreams_are_compose_services(self):
         nginx = (ROOT / "frontend-web/nginx.conf").read_text()
+        self.assertIn("resolver 127.0.0.11 valid=10s ipv6=off;", nginx)
+        self.assertIn("set $backend backend:8000;", nginx)
+        self.assertIn("set $s09_api s09-api:8001;", nginx)
+        self.assertIn("proxy_pass http://$backend;", nginx)
+        self.assertIn("proxy_pass http://$s09_api;", nginx)
         for service in ("backend", "s09-api"):
-            self.assertIn(f"http://{service}:", nginx)
             self.assertIn(service, self.services)
 
         s09_api = self.services["s09-api"]
@@ -166,13 +190,8 @@ class StackContractTests(unittest.TestCase):
             if row["Service"] in ("postgres", "backend", "s09-api", "gateway", "environment", "public-broker"):
                 self.assertEqual(row["Health"], "healthy", row)
         base = os.getenv("STACK_FRONTEND_URL", "http://127.0.0.1:18080")
-<<<<<<< HEAD
         for path in ("/api/v1/health", "/api/health", "/s09.html", "/scripts/registration.js",
-                     "/scripts/actuators.js", "/scripts/personal-access.js"):
-=======
-        for path in ("/api/v1/health", "/api/health", "/scripts/registration.js", "/scripts/actuators.js",
-                     "/scripts/personal-access.js", "/scripts/s09.js"):
->>>>>>> 3fe7413 (Add S09 runtime services)
+                     "/scripts/actuators.js", "/scripts/personal-access.js", "/scripts/s09.js"):
             with urlopen(base + path, timeout=5) as response:
                 self.assertEqual(response.status, 200)
                 self.assertTrue(response.read())

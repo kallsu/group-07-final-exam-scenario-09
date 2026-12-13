@@ -135,6 +135,7 @@ services:
       S09_RUN_ID: "${S09_RUN_ID:-s09-local-demo}"
       S09_OPERATOR_TOKEN: "${S09_OPERATOR_TOKEN:-}"
       S09_VIEWER_TOKEN: "${S09_VIEWER_TOKEN:-}"
+      S09_ENABLE_FAULT_INJECTION: "${S09_ENABLE_FAULT_INJECTION:-false}"
     depends_on:
       postgres:
         condition: service_healthy
