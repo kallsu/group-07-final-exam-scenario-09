@@ -20,7 +20,7 @@ requirements:
       returned the corresponding reading. At a Playwright-configured 390 x 844
       viewport, the dashboard displayed the same event ID, 900 L and
       inlet_closed status without horizontal overflow.
-    evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml"]
+    evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml", "submission-support/observed-exports/US01-C20-local.json", "submission-support/screenshots/US01-dashboard-c20.png"]
   - id: "US-02"
     implementation: >-
       S09-C01 to C04 and C09 were run on the local stack. C01 closed the inlet
@@ -40,7 +40,7 @@ requirements:
       safety valve and set transfer flow to 0 L/min; S09-C04); plus combined
       safety at pressure 310 kPa and tank level 900 L closing both inlet and
       safety valves with 0 L/min transfer flow (S09-C09).
-    evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml", "s09/rules.py", "s09/repository.py", "tests/test_s09_rules.py", "tests/test_s09_repository.py"]
+    evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml", "s09/rules.py", "s09/repository.py", "tests/test_s09_rules.py", "tests/test_s09_repository.py", "submission-support/observed-exports/US02-C09-combined-safety.json", "submission-support/observed-exports/US02-C04-pressure-301-boundary.json", "submission-support/observed-exports/US02-C04-pressure-300-boundary.json", "submission-support/screenshots/US02-boundary-readings-19L-300kPa.png", "submission-support/screenshots/US02-boundary-cooling-41C-pressure-301.png"]
   - id: "US-03"
     implementation: >-
       The additive S09 schema seeds synthetic TANK-01 with a 500 L opening volume
@@ -51,7 +51,7 @@ requirements:
       and reject duplicate and over-balance dispatches. Live C05-C07 checks
       recorded the 100 L receipt, 550 L balance and 50 L dispatch; C06/C07 API
       results agreed with SQL.
-    evidence_refs: ["database/s09.sql", "s09/repository.py", "s09/service.py", "s09/rules.py", "tests/test_s09_schema_contract.py", "tests/test_s09_service.py"]
+    evidence_refs: ["database/s09.sql", "s09/repository.py", "s09/service.py", "s09/rules.py", "tests/test_s09_schema_contract.py", "tests/test_s09_service.py", "submission-support/member-03-local-20261213/S09-C05-run1.txt", "submission-support/member-03-local-20261213/S09-C06-run1.txt", "submission-support/member-03-local-20261213/S09-C07-run1.txt"]
   - id: "US-04"
     implementation: >-
       S09Service uses the shared discrepancy rule and persists the absolute
@@ -62,7 +62,7 @@ requirements:
       Live C08 API and SQL showed the 10 L difference and alert for TX-01
       (100 L registered, 90 L metered). The 390 px dashboard showed the alert
       without horizontal overflow.
-    evidence_refs: ["s09/service.py", "s09/repository.py", "s09/rules.py", "tests/test_s09_service.py"]
+    evidence_refs: ["s09/service.py", "s09/repository.py", "s09/rules.py", "tests/test_s09_service.py", "submission-support/observed-exports/US04-C08-alert.json", "submission-support/member-03-local-20261213/S09-C08-run1.txt", "submission-support/member-03-local-20261213/S09-C08-alert.png", "submission-support/member-03-local-20261213/boundary-results.json", "submission-support/screenshots/US04-discrepancy-alert-10L.png", "submission-support/screenshots/US04-within-threshold-5L.png"]
   - id: "US-05"
     implementation: >-
       S09-C22 was exercised on the local stack. A request without a bearer token
@@ -71,32 +71,32 @@ requirements:
       state MQTT messages with the same command_id. The command screen showed
       INLET-01 closed and its simulated effect. The temporary local token was
       rotated after the check.
-    evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml"]
+    evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml", "submission-support/observed-exports/US05-C22-command-state.json"]
   - id: "US-06"
     implementation: >-
       Live F-01 duplicate delivery, F-02 failed SQL write, F-03 invalid numeric
       telemetry, and F-04 database read recovery were exercised from scoped
-      synthetic runs. F-01 produced one raw and one typed row for the duplicate
-      event. F-02 produced a raw-present/SQL-absent failed event and a fresh
-      event with one raw and one typed row. F-03 rejected s09-failure-03, then
-      accepted corrected event s09-failure-03-corrected. F-04 returned a safe
-      HTTP 503 with PostgreSQL stopped; the dashboard displayed a safe
-      read-failure message without internal details. After recovery, the same
-      C20 event (s09-trace-01, 900 L, inlet_closed) and C08 alert were visible
-      again, with one raw and one typed C20 row in SQL.
-    evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml", "evidence/debugging.yml", "s09/contracts.py", "tests/test_s09_contracts.py"]
+      synthetic run g07-s09-demo-20261213-1700. F-01 produced two observed
+      deliveries but one raw and one typed row on each recorded run. F-02
+      preserved the failed event in raw storage without a typed row; a fresh
+      event processed once, and the failed event remained missed without replay.
+      F-03 rejected the invalid numeric value before raw or typed storage. F-04
+      injected one read-boundary failure while PostgreSQL remained running; the
+      API returned a safe HTTP 503, then returned the same stored event after
+      recovery. The supplied F-01 to F-04 exports do not record service status
+      for every case, and the F-04 export does not show a PostgreSQL shutdown or
+      a dashboard error screenshot.
+    evidence_refs: ["SCENARIO.md", "fixtures/scenario-cases.yml", "evidence/debugging.yml", "submission-support/observed-exports/F01-C23-run1.json", "submission-support/observed-exports/F02-C24-run1.json", "submission-support/observed-exports/F03-C25-run1.json", "submission-support/observed-exports/F04-C26-run1.json", "submission-support/observed-exports/US06-C21-missing-value.json"]
   - id: "US-07"
     implementation: >-
       The 100 L registered and 90 L metered values are task volumes, not elapsed
-      times. Phone Myat Htut reported full-task stopwatch observations on local
-      candidate commit 0616f29f6885af8420536c598508d636345d37e9: manual baseline
-      0.4 s, prototype 0.6 s, difference +0.2 s (prototype slower). The shared
-      dashboard screenshot confirms the 10 L prototype alert, but stopwatch
-      evidence and trial order are not yet in the repository; the measurements
-      remain user-reported pending supporting evidence. The candidate is not
-      merged to main. Annual benefit, net benefit and payback remain null because
-      sourced frequency and cost inputs were not supplied.
-    evidence_refs: ["SCENARIO.md", "evidence/cost-benefit.yml"]
+      times. The supplied S09-C30 time-study export records a manual baseline of
+      5.22 s and prototype time of 3.34 s, a prototype-minus-baseline difference
+      of -1.88 s. The export does not identify the operator or establish that
+      the task and timing method were identical, so comparability remains
+      unverified. Annual benefit, net benefit and payback remain null because
+      supported frequency and cost inputs were not supplied.
+    evidence_refs: ["SCENARIO.md", "evidence/cost-benefit.yml", "submission-support/s09-time-study.json"]
 baseline_differences: >-
   Reuses and extends the Lesson 11 connected-home starter (simulated devices,
   gateway, MQTT flow, ingestion/raw-event and trace patterns, PostgreSQL,
@@ -124,10 +124,12 @@ limitations: >-
   After the C09 fix, source compilation and all 178 Python tests passed
   (15 skipped); authored evidence and examples validation passed. Two earlier
   repeatable local checks each passed the 13 frontend tests; no frontend code
-  has changed since. These are not GitHub Actions run records. The latest
-  public C20 retry did not receive an MQTT QoS 1 acknowledgement; the
-  independent observer and database recorded zero events for run
-  s09-public-final-20261213, so public-broker verification remains outstanding.
+  has changed since. These are not GitHub Actions run records. An earlier public run s09-public-final-20261213 did not receive an MQTT QoS 1
+  acknowledgement and recorded zero events. A later terminal retry to
+  test.mosquitto.org reported one successful publication for run
+  g07-s09-demo-20261213-1700, but no independent observer capture or matching
+  database/API evidence was supplied for that public-broker run, so public
+  end-to-end verification remains outstanding.
   Two further isolated disposable local runtime checks passed using the current
   working tree (Compose projects s09-900013091-1 and s09-900013092-1). Each
   passed service readiness, local MQTT-to-SQL/dashboard API, simulated-device
@@ -135,10 +137,8 @@ limitations: >-
   These are local results, not GitHub Actions records or checks of a committed
   revision. A subsequent public-broker handshake probe could open TCP but
   received no MQTT CONNACK; no C20 publish was made during that probe.
-  Phone Myat Htut reported full-task C30 timings on local candidate commit
-  0616f29f6885af8420536c598508d636345d37e9: 0.4 s manual, 0.6 s prototype,
-  +0.2 s difference (prototype slower). The dashboard screenshot confirms the
-  prototype alert, but stopwatch evidence and trial order remain to be added;
-  these values are user-reported, not independently verified. The candidate is
-  not merged to main. Genuine run.yml, runtime.yml, tests.yml and the
-  exact-commit ZIP require a successful GitHub Actions run on the merged commit.
+  The supplied S09-C30 time-study JSON has no operator identity or method
+  notes, so the 5.22 s and 3.34 s measurements remain provisional until the
+  team confirms the trials were comparable. Genuine run.yml, runtime.yml,
+  tests.yml and the exact-commit ZIP require a successful GitHub Actions
+  run on the merged commit.

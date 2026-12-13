@@ -16,12 +16,13 @@ reflections:
       reports command-correlated device state. I ran Python compilation checks
       and the S09 unit tests; the 22 contract, rules and simulator tests passed.
       I opened pull request #4, "Sai Thit Swan Thu 6804860018 - S09 device
-      contracts simulator and tests". It remains open, so I am not describing
-      the work as merged or the overall project as complete. I also completed
-      the live US-01 MQTT publishing check described below. The remaining steps
-      in my device work, including the full actuator mapping review, live
-      command/state scenarios, duplicate-delivery check, persistent evidence
-      updates and final integration/PR follow-up, are still in progress.
+      contracts simulator and tests". It has since merged. That confirms my
+      initial contribution was integrated; it does not mean every later
+      acceptance check is complete. I also completed the live US-01 MQTT
+      publishing check described below. My remaining individual review includes
+      the full actuator mapping and the final integrated evidence; the shared
+      C22/C23 results are recorded separately and are not claimed here as work I
+      personally performed.
     evidence_refs:
       - "SCENARIO.md"
       - "s09/contracts.py"
@@ -62,4 +63,5 @@ ai_entry_ids:
   - "AI-S09-SAI-02"
   - "AI-S09-SAI-03"
   - "AI-S09-SAI-04"
+  - "AI-S09-SAI-05"
 integrity_confirmation: true

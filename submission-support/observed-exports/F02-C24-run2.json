@@ -1,0 +1,206 @@
+{
+  "case_id": "S09-C24",
+  "broker": "public-broker:1883",
+  "sent": {
+    "fixture_id": "S09-X24",
+    "event_id": "s09-failure-02",
+    "topic": "128-354/s09/g07-s09-demo-20261213-1700/telemetry/TANK-01",
+    "payload": {
+      "event_id": "s09-failure-02",
+      "run_id": "g07-s09-demo-20261213-1700",
+      "device_id": "TANK-01",
+      "timestamp": "2026-12-13T15:23:21.903660+00:00",
+      "failure": "failed database write",
+      "value": 900,
+      "unit": "L",
+      "sensor_field": "tank_level",
+      "write_fault": "single_injected_sql_write_error",
+      "fresh_event_id": "s09-failure-02-fresh",
+      "fresh_timestamp": "2026-11-25T12:24:01Z"
+    }
+  },
+  "evidence": {
+    "run_id": "g07-s09-demo-20261213-1700",
+    "event_id": "s09-failure-02",
+    "observations": [
+      {
+        "topic": "128-354/s09/g07-s09-demo-20261213-1700/telemetry/TANK-01",
+        "observed_at": "2026-12-13T15:23:21.905975+00:00",
+        "payload": {
+          "event_id": "s09-failure-02",
+          "run_id": "g07-s09-demo-20261213-1700",
+          "device_id": "TANK-01",
+          "timestamp": "2026-12-13T15:23:21.903660+00:00",
+          "failure": "failed database write",
+          "value": 900,
+          "unit": "L",
+          "sensor_field": "tank_level",
+          "write_fault": "single_injected_sql_write_error",
+          "fresh_event_id": "s09-failure-02-fresh",
+          "fresh_timestamp": "2026-11-25T12:24:01Z"
+        }
+      }
+    ],
+    "raw": {
+      "run_id": "g07-s09-demo-20261213-1700",
+      "event_id": "s09-failure-02",
+      "device_id": "TANK-01",
+      "observed_at": "2026-12-13T15:23:21.903660+00:00",
+      "received_at": "2026-12-13T15:23:21.918132+00:00",
+      "raw_payload": {
+        "unit": "L",
+        "value": 900,
+        "run_id": "g07-s09-demo-20261213-1700",
+        "failure": "failed database write",
+        "event_id": "s09-failure-02",
+        "device_id": "TANK-01",
+        "timestamp": "2026-12-13T15:23:21.903660+00:00",
+        "write_fault": "single_injected_sql_write_error",
+        "sensor_field": "tank_level",
+        "fresh_event_id": "s09-failure-02-fresh",
+        "fresh_timestamp": "2026-11-25T12:24:01Z"
+      }
+    },
+    "sql": [],
+    "movements": {
+      "transactions": [],
+      "discrepancies": []
+    },
+    "trace": [
+      {
+        "stage": "persistence",
+        "outcome": "failed",
+        "occurred_at": "2026-12-13T15:23:21.948825+00:00",
+        "error_type": "RuntimeError",
+        "safe_message": "telemetry persistence failed"
+      }
+    ]
+  },
+  "fresh": {
+    "run_id": "g07-s09-demo-20261213-1700",
+    "event_id": "s09-failure-02-fresh",
+    "observations": [
+      {
+        "topic": "128-354/s09/g07-s09-demo-20261213-1700/telemetry/TANK-01",
+        "observed_at": "2026-12-13T15:23:22.186971+00:00",
+        "payload": {
+          "event_id": "s09-failure-02-fresh",
+          "run_id": "g07-s09-demo-20261213-1700",
+          "device_id": "TANK-01",
+          "timestamp": "2026-12-13T15:23:22.185379+00:00",
+          "failure": "failed database write",
+          "value": 900,
+          "unit": "L",
+          "sensor_field": "tank_level",
+          "write_fault": "single_injected_sql_write_error",
+          "fresh_event_id": "s09-failure-02-fresh",
+          "fresh_timestamp": "2026-11-25T12:24:01Z"
+        }
+      }
+    ],
+    "raw": {
+      "run_id": "g07-s09-demo-20261213-1700",
+      "event_id": "s09-failure-02-fresh",
+      "device_id": "TANK-01",
+      "observed_at": "2026-12-13T15:23:22.185379+00:00",
+      "received_at": "2026-12-13T15:23:22.193500+00:00",
+      "raw_payload": {
+        "unit": "L",
+        "value": 900,
+        "run_id": "g07-s09-demo-20261213-1700",
+        "failure": "failed database write",
+        "event_id": "s09-failure-02-fresh",
+        "device_id": "TANK-01",
+        "timestamp": "2026-12-13T15:23:22.185379+00:00",
+        "write_fault": "single_injected_sql_write_error",
+        "sensor_field": "tank_level",
+        "fresh_event_id": "s09-failure-02-fresh",
+        "fresh_timestamp": "2026-11-25T12:24:01Z"
+      }
+    },
+    "sql": [
+      {
+        "run_id": "g07-s09-demo-20261213-1700",
+        "event_id": "s09-failure-02-fresh",
+        "tank_id": "TANK-01",
+        "metric": "tank_level",
+        "numeric_value": 900,
+        "unit": "L",
+        "status": "inlet_closed",
+        "inlet_closed": true,
+        "observed_at": "2026-12-13T15:23:22.185379+00:00"
+      }
+    ],
+    "movements": {
+      "transactions": [],
+      "discrepancies": []
+    },
+    "trace": [
+      {
+        "stage": "persistence",
+        "outcome": "succeeded",
+        "occurred_at": "2026-12-13T15:23:22.213591+00:00",
+        "error_type": null,
+        "safe_message": null
+      }
+    ]
+  },
+  "failed_after_recovery": {
+    "run_id": "g07-s09-demo-20261213-1700",
+    "event_id": "s09-failure-02",
+    "observations": [
+      {
+        "topic": "128-354/s09/g07-s09-demo-20261213-1700/telemetry/TANK-01",
+        "observed_at": "2026-12-13T15:23:21.905975+00:00",
+        "payload": {
+          "event_id": "s09-failure-02",
+          "run_id": "g07-s09-demo-20261213-1700",
+          "device_id": "TANK-01",
+          "timestamp": "2026-12-13T15:23:21.903660+00:00",
+          "failure": "failed database write",
+          "value": 900,
+          "unit": "L",
+          "sensor_field": "tank_level",
+          "write_fault": "single_injected_sql_write_error",
+          "fresh_event_id": "s09-failure-02-fresh",
+          "fresh_timestamp": "2026-11-25T12:24:01Z"
+        }
+      }
+    ],
+    "raw": {
+      "run_id": "g07-s09-demo-20261213-1700",
+      "event_id": "s09-failure-02",
+      "device_id": "TANK-01",
+      "observed_at": "2026-12-13T15:23:21.903660+00:00",
+      "received_at": "2026-12-13T15:23:21.918132+00:00",
+      "raw_payload": {
+        "unit": "L",
+        "value": 900,
+        "run_id": "g07-s09-demo-20261213-1700",
+        "failure": "failed database write",
+        "event_id": "s09-failure-02",
+        "device_id": "TANK-01",
+        "timestamp": "2026-12-13T15:23:21.903660+00:00",
+        "write_fault": "single_injected_sql_write_error",
+        "sensor_field": "tank_level",
+        "fresh_event_id": "s09-failure-02-fresh",
+        "fresh_timestamp": "2026-11-25T12:24:01Z"
+      }
+    },
+    "sql": [],
+    "movements": {
+      "transactions": [],
+      "discrepancies": []
+    },
+    "trace": [
+      {
+        "stage": "persistence",
+        "outcome": "failed",
+        "occurred_at": "2026-12-13T15:23:21.948825+00:00",
+        "error_type": "RuntimeError",
+        "safe_message": "telemetry persistence failed"
+      }
+    ]
+  },
+  "recovery": "One-shot write fault consumed. Original event remains missed; no replay was performed."
+}

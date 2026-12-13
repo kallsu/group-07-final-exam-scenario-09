@@ -1,0 +1,83 @@
+{
+  "sent": {
+    "fixture_id": "S09-X04",
+    "event_id": "s09-boundary-b65e55c6-ea8b-4e4b-828b-845606acc0f6",
+    "topic": "128-354/s09/g07-s09-demo-20261213-1700/telemetry/TANK-01",
+    "payload": {
+      "event_id": "s09-boundary-b65e55c6-ea8b-4e4b-828b-845606acc0f6",
+      "run_id": "g07-s09-demo-20261213-1700",
+      "device_id": "TANK-01",
+      "timestamp": "2026-12-13T15:13:18.635139+00:00",
+      "sensor_type": "pressure kPa",
+      "value": 301,
+      "unit": "kPa",
+      "command": "close safety valve",
+      "sensor_field": "pressure"
+    }
+  },
+  "evidence": {
+    "run_id": "g07-s09-demo-20261213-1700",
+    "event_id": "s09-boundary-b65e55c6-ea8b-4e4b-828b-845606acc0f6",
+    "observations": [
+      {
+        "topic": "128-354/s09/g07-s09-demo-20261213-1700/telemetry/TANK-01",
+        "observed_at": "2026-12-13T15:13:18.639101+00:00",
+        "payload": {
+          "event_id": "s09-boundary-b65e55c6-ea8b-4e4b-828b-845606acc0f6",
+          "run_id": "g07-s09-demo-20261213-1700",
+          "device_id": "TANK-01",
+          "timestamp": "2026-12-13T15:13:18.635139+00:00",
+          "sensor_type": "pressure kPa",
+          "value": 301,
+          "unit": "kPa",
+          "command": "close safety valve",
+          "sensor_field": "pressure"
+        }
+      }
+    ],
+    "raw": {
+      "run_id": "g07-s09-demo-20261213-1700",
+      "event_id": "s09-boundary-b65e55c6-ea8b-4e4b-828b-845606acc0f6",
+      "device_id": "TANK-01",
+      "observed_at": "2026-12-13T15:13:18.635139+00:00",
+      "received_at": "2026-12-13T15:13:18.665903+00:00",
+      "raw_payload": {
+        "unit": "kPa",
+        "value": 301,
+        "run_id": "g07-s09-demo-20261213-1700",
+        "command": "close safety valve",
+        "event_id": "s09-boundary-b65e55c6-ea8b-4e4b-828b-845606acc0f6",
+        "device_id": "TANK-01",
+        "timestamp": "2026-12-13T15:13:18.635139+00:00",
+        "sensor_type": "pressure kPa",
+        "sensor_field": "pressure"
+      }
+    },
+    "sql": [
+      {
+        "run_id": "g07-s09-demo-20261213-1700",
+        "event_id": "s09-boundary-b65e55c6-ea8b-4e4b-828b-845606acc0f6",
+        "tank_id": "TANK-01",
+        "metric": "pressure",
+        "numeric_value": 301,
+        "unit": "kPa",
+        "status": "safety_valve_close_required",
+        "inlet_closed": false,
+        "observed_at": "2026-12-13T15:13:18.635139+00:00"
+      }
+    ],
+    "movements": {
+      "transactions": [],
+      "discrepancies": []
+    },
+    "trace": [
+      {
+        "stage": "persistence",
+        "outcome": "succeeded",
+        "occurred_at": "2026-12-13T15:13:18.701854+00:00",
+        "error_type": null,
+        "safe_message": null
+      }
+    ]
+  }
+}

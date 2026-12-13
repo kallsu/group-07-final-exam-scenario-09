@@ -1,0 +1,192 @@
+{
+  "case_id": "S09-C09",
+  "broker": "public-broker:1883",
+  "sent": {
+    "fixture_id": "S09-X09",
+    "event_id": "s09-rule-09",
+    "topic": "128-354/s09/g07-s09-demo-20261213-1700/telemetry/TANK-01",
+    "payload": {
+      "event_id": "s09-rule-09",
+      "run_id": "g07-s09-demo-20261213-1700",
+      "device_id": "TANK-01",
+      "timestamp": "2026-12-13T15:05:21.398512+00:00",
+      "pressure_kpa": 310,
+      "tank_level_l": 900
+    }
+  },
+  "evidence": {
+    "run_id": "g07-s09-demo-20261213-1700",
+    "event_id": "s09-rule-09",
+    "observations": [
+      {
+        "topic": "128-354/s09/g07-s09-demo-20261213-1700/telemetry/TANK-01",
+        "observed_at": "2026-12-13T15:05:21.398853+00:00",
+        "payload": {
+          "event_id": "s09-rule-09",
+          "run_id": "g07-s09-demo-20261213-1700",
+          "device_id": "TANK-01",
+          "timestamp": "2026-12-13T15:05:21.398512+00:00",
+          "pressure_kpa": 310,
+          "tank_level_l": 900
+        }
+      }
+    ],
+    "raw": {
+      "run_id": "g07-s09-demo-20261213-1700",
+      "event_id": "s09-rule-09",
+      "device_id": "TANK-01",
+      "observed_at": "2026-12-13T15:05:21.398512+00:00",
+      "received_at": "2026-12-13T15:05:21.405750+00:00",
+      "raw_payload": {
+        "run_id": "g07-s09-demo-20261213-1700",
+        "event_id": "s09-rule-09",
+        "device_id": "TANK-01",
+        "timestamp": "2026-12-13T15:05:21.398512+00:00",
+        "pressure_kpa": 310,
+        "tank_level_l": 900
+      }
+    },
+    "sql": [
+      {
+        "run_id": "g07-s09-demo-20261213-1700",
+        "event_id": "s09-rule-09",
+        "tank_id": "TANK-01",
+        "metric": "pressure",
+        "numeric_value": 310,
+        "unit": "kPa",
+        "status": "safety_valve_close_required",
+        "inlet_closed": false,
+        "observed_at": "2026-12-13T15:05:21.398512+00:00"
+      },
+      {
+        "run_id": "g07-s09-demo-20261213-1700",
+        "event_id": "s09-rule-09",
+        "tank_id": "TANK-01",
+        "metric": "tank_level",
+        "numeric_value": 900,
+        "unit": "L",
+        "status": "inlet_closed",
+        "inlet_closed": true,
+        "observed_at": "2026-12-13T15:05:21.398512+00:00"
+      }
+    ],
+    "movements": {
+      "transactions": [],
+      "discrepancies": []
+    },
+    "trace": [
+      {
+        "stage": "persistence",
+        "outcome": "succeeded",
+        "occurred_at": "2026-12-13T15:05:21.423894+00:00",
+        "error_type": null,
+        "safe_message": null
+      }
+    ]
+  },
+  "commands": [
+    {
+      "state": {
+        "run_id": "g07-s09-demo-20261213-1700",
+        "command_id": "750cd29e-396f-41f5-911d-8ae7db633230",
+        "device_id": "INLET-01",
+        "actuator_id": "INLET-01",
+        "command": "close inlet",
+        "state": "confirmed",
+        "reported_state": "closed",
+        "simulated_effect": "tank level cannot increase",
+        "requested_at": "2026-12-13T15:05:21.680776+00:00",
+        "reported_at": "2026-12-13T15:05:21.728347+00:00"
+      },
+      "broker": [
+        {
+          "topic": "128-354/s09/g07-s09-demo-20261213-1700/command/INLET-01",
+          "observed_at": "2026-12-13T15:05:21.683838+00:00",
+          "payload": {
+            "run_id": "g07-s09-demo-20261213-1700",
+            "command_id": "750cd29e-396f-41f5-911d-8ae7db633230",
+            "device_id": "INLET-01",
+            "command": "close inlet",
+            "timestamp": "2026-12-13T15:05:21.683237Z"
+          }
+        },
+        {
+          "topic": "128-354/s09/g07-s09-demo-20261213-1700/state/INLET-01",
+          "observed_at": "2026-12-13T15:05:21.686926+00:00",
+          "payload": {
+            "run_id": "g07-s09-demo-20261213-1700",
+            "command_id": "750cd29e-396f-41f5-911d-8ae7db633230",
+            "device_id": "INLET-01",
+            "actuator_id": "INLET-01",
+            "reported_state": "closed",
+            "simulated_effect": "tank level cannot increase",
+            "process_values": {
+              "tank_level": "900.0",
+              "oil_temperature": "40.0",
+              "flow_rate": "0.0",
+              "pressure": "310.0"
+            },
+            "timestamp": "2026-12-13T15:05:21.685729Z"
+          }
+        }
+      ]
+    },
+    {
+      "state": {
+        "run_id": "g07-s09-demo-20261213-1700",
+        "command_id": "b4f6cb38-5944-48fd-b1c0-3fac676727d2",
+        "device_id": "SAFETY-01",
+        "actuator_id": "SAFETY-01",
+        "command": "close safety valve",
+        "state": "confirmed",
+        "reported_state": "closed",
+        "simulated_effect": "transfer flow becomes 0 L/min",
+        "requested_at": "2026-12-13T15:05:22.268620+00:00",
+        "reported_at": "2026-12-13T15:05:22.313906+00:00"
+      },
+      "broker": [
+        {
+          "topic": "128-354/s09/g07-s09-demo-20261213-1700/command/SAFETY-01",
+          "observed_at": "2026-12-13T15:05:22.271006+00:00",
+          "payload": {
+            "run_id": "g07-s09-demo-20261213-1700",
+            "command_id": "b4f6cb38-5944-48fd-b1c0-3fac676727d2",
+            "device_id": "SAFETY-01",
+            "command": "close safety valve",
+            "timestamp": "2026-12-13T15:05:22.269619Z"
+          }
+        },
+        {
+          "topic": "128-354/s09/g07-s09-demo-20261213-1700/state/SAFETY-01",
+          "observed_at": "2026-12-13T15:05:22.271153+00:00",
+          "payload": {
+            "run_id": "g07-s09-demo-20261213-1700",
+            "command_id": "b4f6cb38-5944-48fd-b1c0-3fac676727d2",
+            "device_id": "SAFETY-01",
+            "actuator_id": "SAFETY-01",
+            "reported_state": "closed",
+            "simulated_effect": "transfer flow becomes 0 L/min",
+            "process_values": {
+              "tank_level": "900.0",
+              "oil_temperature": "40.0",
+              "flow_rate": "0",
+              "pressure": "310.0"
+            },
+            "timestamp": "2026-12-13T15:05:22.269922Z"
+          }
+        }
+      ]
+    }
+  ],
+  "updated_reading": {
+    "run_id": "g07-s09-demo-20261213-1700",
+    "event_id": "ce5a58f1-b9f2-4d3c-bd44-026094d602b1",
+    "tank_id": "TANK-01",
+    "metric": "flow_rate",
+    "numeric_value": 0,
+    "unit": "L/min",
+    "status": "safety_shutdown",
+    "inlet_closed": false,
+    "observed_at": "2026-12-13T15:05:22.269988+00:00"
+  }
+}

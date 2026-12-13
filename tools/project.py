@@ -5,7 +5,7 @@ import hashlib
 from io import BytesIO
 import json
 import os
-from pathlib import Path, PurePosixPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from tempfile import TemporaryDirectory
 import re
 import subprocess
@@ -23,7 +23,7 @@ from validate import GENERATED, load, require, validate, validate_group, validat
 ROOT = Path(__file__).resolve().parents[1]
 COMPOSE_TIMEOUT = 600
 SOURCE_SUFFIXES = {".css", ".conf", ".html", ".js", ".json", ".md", ".mjs", ".py",
-                   ".sh", ".sql", ".toml", ".txt", ".yaml", ".yml"}
+                   ".jsonl", ".sh", ".sql", ".toml", ".txt", ".yaml", ".yml"}
 SOURCE_NAMES = {"Dockerfile", ".dockerignore", ".gitignore", ".gitattributes"}
 PRIVATE = {"internals", "staff", "approval", "submission-resources", "evidence-private",
            "peer-review", "secrets", "private", "node_modules", "vendor", "dist", "build"}
@@ -209,7 +209,7 @@ def run_runtime(group):
             print("Compose cleanup issue:", cleanup["output"], file=sys.stderr)
 
 
-def includable(name):
+def includable(name, referenced_names=()):
     parts = PurePosixPath(name).parts
     filename = parts[-1].lower()
     if parts[0] == "evidence":
@@ -217,15 +217,37 @@ def includable(name):
             return filename in {"group-answer.yml", "cost-benefit.yml", "debugging.yml"}
         return (len(parts) == 3 and parts[1] in {"ai-use", "individual-reflections"}
                 and re.fullmatch(r"[0-9]{4,20}\.yml", filename) is not None)
-    return (
+    safe = (
         not any(part.lower() in PRIVATE or (part.startswith(".") and part not in SOURCE_NAMES)
                 or part == "__pycache__" for part in parts)
         and not filename.startswith((".env", "credential", "secrets", "peer-review", "viva"))
-        and (parts[-1] in SOURCE_NAMES or PurePosixPath(filename).suffix in SOURCE_SUFFIXES)
     )
+    return safe and (parts[0] == "submission-support" or parts[-1] in SOURCE_NAMES
+                     or PurePosixPath(filename).suffix in SOURCE_SUFFIXES
+                     or name in referenced_names)
 
 
-def frozen_files(sha, root=ROOT):
+def evidence_references(root):
+    """Collect committed evidence paths that must remain available in the ZIP."""
+    references = set()
+
+    def visit(value):
+        if isinstance(value, dict):
+            for key, item in value.items():
+                if key in ("evidence_refs", "startup_refs"):
+                    references.update(item)
+                else:
+                    visit(item)
+        elif isinstance(value, list):
+            for item in value:
+                visit(item)
+
+    for path in sorted((root / "evidence").rglob("*.yml")):
+        visit(load(path))
+    return references
+
+
+def frozen_files(sha, root=ROOT, referenced_names=()):
     """Read the exact blob bytes, independently of working-tree or export filters."""
     tree = subprocess.run(["git", "ls-tree", "-rz", sha], cwd=root,
                           stdout=subprocess.PIPE, check=True).stdout
@@ -235,7 +257,7 @@ def frozen_files(sha, root=ROOT):
             continue
         metadata, raw_name = entry.split(b"\t", 1)
         name = raw_name.decode("utf-8")
-        if includable(name):
+        if includable(name, referenced_names):
             mode, kind, object_id = metadata.split()
             require(kind == b"blob" and mode in (b"100644", b"100755"),
                     f"Expected a regular file in the frozen revision: {name}")
@@ -266,13 +288,21 @@ def package(group, destination):
     require(runtime["compose_config"]["status"] == runtime["compose_up"]["status"] == "pass"
             and runtime["probes"] and all(p["status"] == "pass" for p in runtime["probes"])
             and all(r["status"] == "pass" for r in tests["runs"]), "Completed runtime and checks are required")
+    referenced_names = evidence_references(ROOT)
+    for name in referenced_names:
+        path = PurePosixPath(name)
+        require(not path.is_absolute() and not PureWindowsPath(name).drive and "\\" not in name
+                and all(part not in ("", ".", "..") for part in name.split("/")),
+                f"Invalid submission evidence path: {name!r}")
+        require(includable(name, referenced_names),
+                f"Referenced file is excluded from the submission ZIP: {name}")
     package_name = "128-354-final-exam-" + group["group_id"]
     destination.mkdir(parents=True, exist_ok=True)
     archive = destination / (package_name + ".zip")
     generated = {f"evidence/{stem}.yml" for stem in GENERATED}
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as target:
         names = set()
-        for name, data in frozen_files(sha):
+        for name, data in frozen_files(sha, referenced_names=referenced_names):
             target.writestr(f"{package_name}/{name}", data)
             names.add(name)
         for name in sorted(generated):

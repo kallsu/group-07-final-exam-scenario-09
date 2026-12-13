@@ -1,0 +1,103 @@
+{
+  "case_id": "S09-C23",
+  "broker": "public-broker:1883",
+  "sent": {
+    "fixture_id": "S09-X23",
+    "event_id": "s09-failure-01",
+    "topic": "128-354/s09/g07-s09-demo-20261213-1700/telemetry/TANK-01",
+    "payload": {
+      "event_id": "s09-failure-01",
+      "run_id": "g07-s09-demo-20261213-1700",
+      "device_id": "TANK-01",
+      "timestamp": "2026-12-13T15:23:00.366560+00:00",
+      "failure": "duplicate delivery",
+      "value": 900,
+      "unit": "L",
+      "sensor_field": "tank_level"
+    }
+  },
+  "evidence": {
+    "run_id": "g07-s09-demo-20261213-1700",
+    "event_id": "s09-failure-01",
+    "observations": [
+      {
+        "topic": "128-354/s09/g07-s09-demo-20261213-1700/telemetry/TANK-01",
+        "observed_at": "2026-12-13T15:23:00.368549+00:00",
+        "payload": {
+          "event_id": "s09-failure-01",
+          "run_id": "g07-s09-demo-20261213-1700",
+          "device_id": "TANK-01",
+          "timestamp": "2026-12-13T15:23:00.366560+00:00",
+          "failure": "duplicate delivery",
+          "value": 900,
+          "unit": "L",
+          "sensor_field": "tank_level"
+        }
+      },
+      {
+        "topic": "128-354/s09/g07-s09-demo-20261213-1700/telemetry/TANK-01",
+        "observed_at": "2026-12-13T15:23:00.374839+00:00",
+        "payload": {
+          "event_id": "s09-failure-01",
+          "run_id": "g07-s09-demo-20261213-1700",
+          "device_id": "TANK-01",
+          "timestamp": "2026-12-13T15:23:00.366560+00:00",
+          "failure": "duplicate delivery",
+          "value": 900,
+          "unit": "L",
+          "sensor_field": "tank_level"
+        }
+      }
+    ],
+    "raw": {
+      "run_id": "g07-s09-demo-20261213-1700",
+      "event_id": "s09-failure-01",
+      "device_id": "TANK-01",
+      "observed_at": "2026-12-13T15:23:00.366560+00:00",
+      "received_at": "2026-12-13T15:23:00.401502+00:00",
+      "raw_payload": {
+        "unit": "L",
+        "value": 900,
+        "run_id": "g07-s09-demo-20261213-1700",
+        "failure": "duplicate delivery",
+        "event_id": "s09-failure-01",
+        "device_id": "TANK-01",
+        "timestamp": "2026-12-13T15:23:00.366560+00:00",
+        "sensor_field": "tank_level"
+      }
+    },
+    "sql": [
+      {
+        "run_id": "g07-s09-demo-20261213-1700",
+        "event_id": "s09-failure-01",
+        "tank_id": "TANK-01",
+        "metric": "tank_level",
+        "numeric_value": 900,
+        "unit": "L",
+        "status": "inlet_closed",
+        "inlet_closed": true,
+        "observed_at": "2026-12-13T15:23:00.366560+00:00"
+      }
+    ],
+    "movements": {
+      "transactions": [],
+      "discrepancies": []
+    },
+    "trace": [
+      {
+        "stage": "persistence",
+        "outcome": "succeeded",
+        "occurred_at": "2026-12-13T15:23:00.454318+00:00",
+        "error_type": null,
+        "safe_message": null
+      },
+      {
+        "stage": "persistence",
+        "outcome": "duplicate",
+        "occurred_at": "2026-12-13T15:23:00.481588+00:00",
+        "error_type": null,
+        "safe_message": null
+      }
+    ]
+  }
+}

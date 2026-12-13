@@ -1,0 +1,100 @@
+{
+  "case_id": "S09-C26",
+  "broker": "public-broker:1883",
+  "sent": {
+    "fixture_id": "S09-X26",
+    "event_id": "s09-failure-04",
+    "topic": "128-354/s09/g07-s09-demo-20261213-1700/telemetry/TANK-01",
+    "payload": {
+      "event_id": "s09-failure-04",
+      "run_id": "g07-s09-demo-20261213-1700",
+      "device_id": "TANK-01",
+      "timestamp": "2026-12-13T15:23:46.563890+00:00",
+      "failure": "database read outage",
+      "value": 900,
+      "unit": "L",
+      "sensor_field": "tank_level"
+    }
+  },
+  "evidence": {
+    "run_id": "g07-s09-demo-20261213-1700",
+    "event_id": "s09-failure-04",
+    "observations": [
+      {
+        "topic": "128-354/s09/g07-s09-demo-20261213-1700/telemetry/TANK-01",
+        "observed_at": "2026-12-13T15:23:46.564318+00:00",
+        "payload": {
+          "event_id": "s09-failure-04",
+          "run_id": "g07-s09-demo-20261213-1700",
+          "device_id": "TANK-01",
+          "timestamp": "2026-12-13T15:23:46.563890+00:00",
+          "failure": "database read outage",
+          "value": 900,
+          "unit": "L",
+          "sensor_field": "tank_level"
+        }
+      }
+    ],
+    "raw": {
+      "run_id": "g07-s09-demo-20261213-1700",
+      "event_id": "s09-failure-04",
+      "device_id": "TANK-01",
+      "observed_at": "2026-12-13T15:23:46.563890+00:00",
+      "received_at": "2026-12-13T15:23:46.573643+00:00",
+      "raw_payload": {
+        "unit": "L",
+        "value": 900,
+        "run_id": "g07-s09-demo-20261213-1700",
+        "failure": "database read outage",
+        "event_id": "s09-failure-04",
+        "device_id": "TANK-01",
+        "timestamp": "2026-12-13T15:23:46.563890+00:00",
+        "sensor_field": "tank_level"
+      }
+    },
+    "sql": [
+      {
+        "run_id": "g07-s09-demo-20261213-1700",
+        "event_id": "s09-failure-04",
+        "tank_id": "TANK-01",
+        "metric": "tank_level",
+        "numeric_value": 900,
+        "unit": "L",
+        "status": "inlet_closed",
+        "inlet_closed": true,
+        "observed_at": "2026-12-13T15:23:46.563890+00:00"
+      }
+    ],
+    "movements": {
+      "transactions": [],
+      "discrepancies": []
+    },
+    "trace": [
+      {
+        "stage": "persistence",
+        "outcome": "succeeded",
+        "occurred_at": "2026-12-13T15:23:46.593637+00:00",
+        "error_type": null,
+        "safe_message": null
+      }
+    ]
+  },
+  "read_failure": "503: Oil registration data is temporarily unavailable.",
+  "read_after_recovery": {
+    "event_id": "s09-failure-04",
+    "items": [
+      {
+        "run_id": "g07-s09-demo-20261213-1700",
+        "event_id": "s09-failure-04",
+        "tank_id": "TANK-01",
+        "metric": "tank_level",
+        "numeric_value": 900,
+        "unit": "L",
+        "status": "inlet_closed",
+        "inlet_closed": true,
+        "observed_at": "2026-12-13T15:23:46.563890+00:00"
+      }
+    ]
+  },
+  "recovery": "The read boundary was injected for one request; PostgreSQL was not stopped."
+}

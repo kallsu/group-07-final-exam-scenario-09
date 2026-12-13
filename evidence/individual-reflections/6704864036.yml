@@ -13,7 +13,7 @@ reflections:
       - "tests/test_s09_api.py"
       - "tests/test_s09_frontend.mjs"
   - topic: "Technical decisions, testing and learning"
-    reflection: "For F-04, I chose to return a safe HTTP 503 without database details and show a retrieval error in the dashboard instead of blank or misleading data. The live API/SQL check confirmed the safe 503 during the PostgreSQL outage and that the same stored flow_rate event was readable after recovery. I did not separately verify the dashboard during the outage. I learned to align backend error responses with clear UI states and to distinguish implemented behavior from observed test results."
+    reflection: "For F-04, I chose to return a safe HTTP 503 without database details and show a retrieval error in the dashboard instead of blank or misleading data. The supplied C26 exports show a one-request history-read fault while PostgreSQL remained running: the API returned the safe 503, then the same stored tank_level event was readable after recovery. The exports do not verify the dashboard during the fault. I learned to align backend error responses with clear UI states and to distinguish implemented behavior from observed test results."
     evidence_refs:
       - "s09/api.py"
       - "frontend-web/scripts/s09.js"

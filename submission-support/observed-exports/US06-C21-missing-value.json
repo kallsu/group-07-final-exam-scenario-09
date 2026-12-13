@@ -1,0 +1,50 @@
+{
+  "case_id": "S09-C21",
+  "broker": "public-broker:1883",
+  "sent": {
+    "fixture_id": "S09-X21",
+    "event_id": "s09-bad-01",
+    "topic": "128-354/s09/g07-s09-demo-20261213-1700/telemetry/TANK-01",
+    "payload": {
+      "event_id": "s09-bad-01",
+      "run_id": "g07-s09-demo-20261213-1700",
+      "device_id": "TANK-01",
+      "timestamp": "2026-12-13T15:10:22.761395+00:00",
+      "unit": "L",
+      "sensor_field": "tank_level"
+    }
+  },
+  "evidence": {
+    "run_id": "g07-s09-demo-20261213-1700",
+    "event_id": "s09-bad-01",
+    "observations": [
+      {
+        "topic": "128-354/s09/g07-s09-demo-20261213-1700/telemetry/TANK-01",
+        "observed_at": "2026-12-13T15:10:22.761913+00:00",
+        "payload": {
+          "event_id": "s09-bad-01",
+          "run_id": "g07-s09-demo-20261213-1700",
+          "device_id": "TANK-01",
+          "timestamp": "2026-12-13T15:10:22.761395+00:00",
+          "unit": "L",
+          "sensor_field": "tank_level"
+        }
+      }
+    ],
+    "raw": null,
+    "sql": [],
+    "movements": {
+      "transactions": [],
+      "discrepancies": []
+    },
+    "trace": [
+      {
+        "stage": "validation",
+        "outcome": "rejected",
+        "occurred_at": "2026-12-13T15:10:22.767542+00:00",
+        "error_type": "ContractError",
+        "safe_message": "missing required telemetry field(s): value"
+      }
+    ]
+  }
+}

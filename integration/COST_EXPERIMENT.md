@@ -73,18 +73,18 @@ Report the observed result regardless of whether the prototype demonstrates an i
 | Field | Value |
 |---|---|
 | Execution date | 2026-12-13 |
-| Tested Git commit | 0616f29f6885af8420536c598508d636345d37e9 (local candidate; not merged to main) |
-| Operator identifier | Phone Myat Htut (user-reported) |
-| Stopwatch method | Same browser-based stopwatch for both; full task from presentation to correct answer (user-reported) |
+| Tested Git commit | Not recorded in the supplied S09-C30 export |
+| Operator identifier | Not recorded in the supplied export |
+| Stopwatch method | Not recorded in the supplied export |
 | Trial order | Pending confirmation |
-| Manual elapsed time (s) | 0.4 |
+| Manual elapsed time (s) | 5.22 |
 | Manual observed answer | TX-01 has a 10 L discrepancy alert (user-reported) |
-| Prototype elapsed time (s) | 0.6 |
+| Prototype elapsed time (s) | 3.34 |
 | Prototype observed answer | TX-01 has a 10 L discrepancy alert |
-| Difference (s) | +0.2 (prototype slower) |
-| Evidence paths | Prototype result screenshot shared in chat; stopwatch/manual timing evidence not yet added to repository |
+| Difference (s) | -1.88 (prototype faster) |
+| Evidence paths | submission-support/s09-time-study.json; timing method and operator are not identified in the export |
 | Reviewer | Pending |
-| Final status | User-reported measurements recorded; supporting timing evidence and trial order pending |
+| Final status | Supplied export recorded; comparability and trial order remain unverified |
 
 ## Financial Assessment
 
@@ -113,11 +113,11 @@ Until sufficient sourced inputs are available, annual benefit, annual net benefi
 
 ## Evidence Status
 
-The current cost-benefit schema permits null elapsed times before execution. The values above are the operator's reported full-task measurements, not the earlier preliminary pre-integration timings. The shared dashboard screenshot confirms the prototype alert but does not independently verify either stopwatch value. Add the stopwatch/manual evidence and trial order before treating the results as independently verified.
+The attached submission-support/s09-time-study.json export records 5.22 s manual and 3.34 s prototype. It does not identify the operator or establish the same task and timing method. A separate earlier local-candidate report recorded 0.4 s and 0.6 s; do not mix that report with this S09-C30 export. Confirm the trial order and comparability before treating the difference as a verified improvement.
 
 ## Current Status
 
-Phone Myat Htut reported a 0.4 s manual baseline and 0.6 s prototype time on the local candidate commit listed above. The observed difference is +0.2 s, so the prototype was slower in these reported trials. The candidate is not yet merged to main, and stopwatch evidence and trial order remain pending. No annual savings or financial payback is claimed.
+The supplied S09-C30 export records 5.22 s manual and 3.34 s prototype, for prototype minus baseline of -1.88 s. The export lacks operator, method and trial-order details, so comparability remains unverified. The distinct earlier local-candidate report of 0.4 s and 0.6 s is not the current S09-C30 result. No annual savings or financial payback is claimed.
 
 ## References
 

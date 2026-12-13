@@ -1,24 +1,24 @@
-# User-reported full-task timings from the local integrated candidate are recorded below.
-# Stopwatch evidence and trial order still need to be added for independent verification.
+# The supplied S09-C30 export records these timings; comparable-method details remain unverified.
 # Unsupported annual cost, benefit and payback values remain null.
 # Keep annual benefit, net benefit and payback null unless supported by sourced inputs.
 requirement_id: "S09-R30"
 intended_user: "Oil distribution operator"
 activity: "Identify the transfer discrepancy for TANK-01 dispatch TX-01."
-procedure: "On 2026-12-13, Phone Myat Htut reported full-task observations using the same browser-based stopwatch, from task presentation to correct answer. The local candidate tested was commit 0616f29f6885af8420536c598508d636345d37e9. The reported difference is prototype minus baseline; preserve stopwatch evidence and trial order before treating the result as independently verified."
+procedure: "The supplied S09-C30 export records full-task times from task presentation to correct answer. Use prototype minus baseline for the difference. The export does not identify the operator or establish that both trials used the same task and timing method, so the comparison is provisional pending confirmation."
 evidence_refs:
   - "SCENARIO.md"
   - "fixtures/scenario-cases.yml"
   - "integration/COST_EXPERIMENT.md"
+  - "submission-support/s09-time-study.json"
 baseline:
-  value: 0.4
+  value: 5.22
   unit: "s"
-  source: "User-reported full-task manual stopwatch observation by Phone Myat Htut on 2026-12-13, using the same browser-based stopwatch as the prototype trial; tested local candidate commit 0616f29f6885af8420536c598508d636345d37e9. Supporting stopwatch evidence is pending."
+  source: "The supplied submission-support/s09-time-study.json export records a manual baseline of 5.22 s. The export does not identify the operator or confirm that the same task and timing method were used for both trials."
   kind: "measured"
 prototype:
-  value: 0.6
+  value: 3.34
   unit: "s"
-  source: "User-reported full-task prototype stopwatch observation by Phone Myat Htut on 2026-12-13, using the same browser-based stopwatch; tested local candidate commit 0616f29f6885af8420536c598508d636345d37e9. The shared dashboard screenshot confirms the 10 L alert, but does not show the timing. Supporting stopwatch evidence is pending."
+  source: "The supplied submission-support/s09-time-study.json export records a prototype time of 3.34 s. The export does not identify the operator or confirm that the same task and timing method were used for both trials."
   kind: "measured"
 one_time_cost:
   value: null
@@ -31,11 +31,11 @@ annual_operating_cost:
 assumptions:
   - "The correct answer is TX-01 with a 10 L discrepancy alert."
   - "Use the same operator role, task presentation and stopwatch start/stop conditions for both measurements."
-difference: 0.2
+difference: -1.88
 annual_benefit: null
 annual_net_benefit: null
 simple_payback_years: null
 missing_inputs:
-  - "Stopwatch evidence, trial order and reviewer confirmation for the reported timings."
+  - "Confirmation of the same operator, task and timing method, plus trial order and reviewer confirmation."
   - "Actual task frequency if an annual projection is attempted."
   - "Sourced labour-cost basis and any supported one-time/operating cost inputs."

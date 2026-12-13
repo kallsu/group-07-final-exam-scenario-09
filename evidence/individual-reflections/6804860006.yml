@@ -11,8 +11,8 @@ reflections:
       - "s09/service.py"
       - "tests/test_s09_schema_contract.py"
       - "tests/test_s09_service.py"
-      - "evidence/member-03-local-20261213/S09-C06-run1.txt"
-      - "evidence/member-03-local-20261213/boundary-results.json"
+      - "submission-support/member-03-local-20261213/S09-C06-run1.txt"
+      - "submission-support/member-03-local-20261213/boundary-results.json"
   - topic: "Technical decisions, testing and learning"
     reflection: "For US-04, I used the absolute registered-versus-metered volume difference and the strict rule that an alert is raised only when the difference exceeds the threshold; the service tests cover both a 10 L difference over a 5 L threshold and the equal-threshold no-alert boundary. For F-03/US-06, the contract tests reject non-numeric values, and the schema test confirms the typed numeric column. This work highlighted the importance of checking boundary conditions as well as invalid input. I did not perform a live SQL check for absence of raw/typed rows, a corrected-event retry, or live MQTT, API, or browser acceptance during that earlier work. In a later isolated local run, the AI assistant observed two F-03 rejections and a fresh corrected event; this does not establish that I performed those checks."
     evidence_refs:
@@ -20,8 +20,8 @@ reflections:
       - "tests/test_s09_service.py"
       - "tests/test_s09_contracts.py"
       - "tests/test_s09_schema_contract.py"
-      - "evidence/member-03-local-20261213/S09-C25-run1.txt"
-      - "evidence/member-03-local-20261213/boundary-results.json"
+      - "submission-support/member-03-local-20261213/S09-C25-run1.txt"
+      - "submission-support/member-03-local-20261213/boundary-results.json"
 ai_entry_ids:
   - "AI-S09-MEMBER03-EVIDENCE-01"
   - "AI-S09-MEMBER03-BALANCE-02"

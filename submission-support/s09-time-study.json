@@ -1,0 +1,9 @@
+{
+  "case_id": "S09-C30",
+  "baseline_s": 5.22,
+  "prototype_s": 3.34,
+  "prototype_minus_baseline_s": -1.88,
+  "annual_net": null,
+  "payback": null,
+  "note": "Confirm same operator, task and method; transfer measured values to the cost evidence record."
+}

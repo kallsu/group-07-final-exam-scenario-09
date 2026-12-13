@@ -9,14 +9,17 @@ cases:
       s09-failure-01 twice at QoS 1 through python -m s09.run_case S09-C23.
       The independent observer captured both identical MQTT deliveries. SQL
       lookup returned one row in s09_raw_events and one row in s09_telemetry
-      for run_id s09-live-c6e89cfe3ffd and event_id s09-failure-01.
+      for run_id s09-live-c6e89cfe3ffd and event_id s09-failure-01. Two supplied
+      exports from run g07-s09-demo-20261213-1700 also each show two MQTT
+      observations, one raw row, one typed row and a duplicate persistence trace.
     diagnosis: >-
       Duplicate MQTT delivery preserved exactly one raw record and exactly one
       typed record, and did not create a second SQL effect.
     rerun_outcome: >-
-      The reset and rerun were performed once successfully. The scoped reset
-      removed prior records before the duplicate fixture was published.
-    evidence_refs: ["fixtures/scenario-cases.yml", "s09/run_case.py", "s09/ingestor.py"]
+      The older recorded reset/rerun succeeded. The two supplied exports are
+      consistent with that result. They contain MQTT, raw, typed and trace data;
+      they do not include service status or a safe API response.
+    evidence_refs: ["fixtures/scenario-cases.yml", "s09/run_case.py", "s09/ingestor.py", "submission-support/observed-exports/F01-C23-run1.json", "submission-support/observed-exports/F01-C23-run2.json"]
   - id: "F-02"
     student_id: "6804860016"
     trigger: "S09-C24 / S09-X24: Inject an SQL write failure for event A, restore writes, then publish a fresh event B."
@@ -24,7 +27,10 @@ cases:
       For run s09-live-c6e89cfe3ffd, fault injection enabled event
       s09-failure-02 to fail its SQL write. Raw SQL lookup found one
       s09_raw_events row for s09-failure-02 and zero s09_telemetry rows.
-      Fresh event s09-failure-02-fresh had one raw row and one typed row.
+      Fresh event s09-failure-02-fresh had one raw row and one typed row. Two
+      supplied exports from run g07-s09-demo-20261213-1700 repeat those counts;
+      each shows a failed persistence trace and the original still absent from
+      typed storage after recovery, with no replay.
     diagnosis: >-
       The documented SQL-write fault left the accepted payload in raw storage
       without a typed SQL record. No explicit replay was invoked, so
@@ -32,8 +38,9 @@ cases:
     rerun_outcome: >-
       Writes were restored by recreating s09-api with
       S09_ENABLE_FAULT_INJECTION=false. The fresh-event query passed; the failed
-      event was not implicitly replayed.
-    evidence_refs: ["fixtures/scenario-cases.yml", "s09/run_case.py", "s09/ingestor.py"]
+      event was not implicitly replayed. The supplied exports do not include
+      service status or a safe API response.
+    evidence_refs: ["fixtures/scenario-cases.yml", "s09/run_case.py", "s09/ingestor.py", "submission-support/observed-exports/F02-C24-run1.json", "submission-support/observed-exports/F02-C24-run2.json"]
   - id: "F-03"
     student_id: "6804860006"
     trigger: "S09-C25 / S09-X25: Publish a string where a numeric telemetry field is required."
@@ -42,6 +49,8 @@ cases:
       s09-failure-03 through python -m s09.run_case S09-C25. SQL lookup returned
       zero raw and zero typed rows. Publishing corrected event
       s09-failure-03-corrected produced one raw row and one typed row.
+      Two supplied exports from run g07-s09-demo-20261213-1700 also show the
+      invalid string rejected during validation, with raw null and no typed row.
       On 2026-12-13 the AI assistant separately ran the browser case twice on
       isolated local run s09-member03-evidence-feedbdbfdc4b. Both showed the
       string not-a-number, a validation rejection, null raw and zero typed rows.
@@ -55,25 +64,28 @@ cases:
       event had one row in each store.
       In the later assistant-run local check, a fresh 850 L boundary event was
       observed and stored in raw and typed SQL; the invalid event remained
-      absent. These are local results, not public-broker verification.
-    evidence_refs: ["s09/contracts.py", "tests/test_s09_contracts.py", "fixtures/scenario-cases.yml", "evidence/member-03-local-20261213/S09-C25-run1.txt", "evidence/member-03-local-20261213/S09-C25-run2.txt", "evidence/member-03-local-20261213/boundary-results.json"]
+      absent. The supplied exports do not include service status or a safe API
+      response. They identify the broker as public-broker:1883, the local
+      Compose service, not test.mosquitto.org.
+    evidence_refs: ["s09/contracts.py", "tests/test_s09_contracts.py", "fixtures/scenario-cases.yml", "submission-support/member-03-local-20261213/S09-C25-run1.txt", "submission-support/member-03-local-20261213/S09-C25-run2.txt", "submission-support/member-03-local-20261213/boundary-results.json", "submission-support/observed-exports/F03-C25-run1.json", "submission-support/observed-exports/F03-C25-run2.json"]
   - id: "F-04"
     student_id: "6704864036"
     trigger: "S09-C26 / S09-X26: Interrupt SQL history reads while a known event is stored."
     observed: >-
-      With PostgreSQL stopped, the telemetry API returned HTTP 503 with
-      error code database_unavailable and the safe message "Oil registration
-      data is temporarily unavailable." The dashboard showed a friendly
-      read-failure message and did not expose SQL details. After PostgreSQL
-      recovery, the same stored C20 event s09-trace-01 (900 L,
-      inlet_closed) and the C08 discrepancy alert appeared again without
-      republishing. SQL contained one raw and one typed row for the C20 event.
+      In run g07-s09-demo-20261213-1700, C26 stored event s09-failure-04 as one
+      raw row and one typed tank_level row (900 L, inlet_closed). The read
+      boundary was injected for one request while PostgreSQL remained running.
+      The API returned HTTP 503 with the safe message "Oil registration data is
+      temporarily unavailable." After recovery, the same event ID was readable
+      with the same row. The second supplied export repeats this result. No
+      dashboard error screenshot or PostgreSQL shutdown is recorded.
     diagnosis: >-
-      Stopping PostgreSQL made the API telemetry read unavailable. The API
-      and dashboard returned safe read-failure behavior instead of exposing
-      internal database details. Recovery restored reads of existing data.
+      The one-request read-boundary injection made the API telemetry read
+      unavailable. The API returned a safe response without internal details;
+      recovery restored reads of existing data. The database itself was not
+      stopped, which is one of the permitted S09-C26 failure methods.
     rerun_outcome: >-
-      The recovered API and dashboard returned the previously stored C20
-      event and C08 alert. No republish was performed; raw and typed SQL each
-      contained exactly one C20 row.
-    evidence_refs: ["fixtures/scenario-cases.yml", "s09/api.py", "s09/repository.py"]
+      Both supplied C26 exports show HTTP 503 during the injected read failure
+      and the same stored s09-failure-04 event after recovery. PostgreSQL stayed
+      running. Service status and the dashboard error state were not captured.
+    evidence_refs: ["fixtures/scenario-cases.yml", "s09/api.py", "s09/repository.py", "submission-support/observed-exports/F04-C26-run1.json", "submission-support/observed-exports/F04-C26-run2.json"]
