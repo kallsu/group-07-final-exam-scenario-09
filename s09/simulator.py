@@ -26,10 +26,14 @@ class TankSimulator:
         self.client.on_connect = self.on_connect
         self.client.on_message = self.on_message
         self.lock = threading.RLock()
-        self.readings = {"tank_level": 850.0, "oil_temperature": 35.0,
-                         "flow_rate": 15.0, "pressure": 250.0,
-                         "inlet_closed": False, "safety_valve_closed": False}
+        self.readings = self.initial_readings()
         self.last_reports = []
+
+    @staticmethod
+    def initial_readings():
+        return {"tank_level": 850.0, "oil_temperature": 35.0,
+                "flow_rate": 15.0, "pressure": 250.0,
+                "inlet_closed": False, "safety_valve_closed": False}
 
     def on_connect(self, client, userdata, flags, reason_code, properties):
         if reason_code.is_failure:
@@ -63,6 +67,19 @@ class TankSimulator:
     def on_message(self, client, userdata, message):
         try:
             payload = json.loads(message.payload.decode("utf-8"))
+            if (os.getenv("S09_ENABLE_BROWSER_DEMO", "false").lower() == "true"
+                    and message.topic == make_command_topic("TANK-01", self.run_id)
+                    and payload.get("run_id") == self.run_id
+                    and payload.get("device_id") == "TANK-01"
+                    and payload.get("demo_action") == "reset"
+                    and isinstance(payload.get("command_id"), str)):
+                with self.lock:
+                    self.readings = self.initial_readings()
+                    self.last_reports.clear()
+                    self.client.publish(make_state_topic("TANK-01", self.run_id),
+                                        json.dumps({**payload, "demo_action": "reset_complete"}),
+                                        qos=QOS, retain=False)
+                return
             if message.topic.startswith(f"128-354/s09/{self.run_id}/telemetry/"):
                 # The simulator mirrors injected fixture values so a later
                 # command changes the exact process value under test.

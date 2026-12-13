@@ -234,6 +234,33 @@ class S09Repository:
                 (run_id, event_id),
             ).fetchone()
 
+    def event_trace(self, run_id: str, event_id: str):
+        with self.connection() as conn:
+            return conn.execute(
+                """
+                SELECT stage, outcome, occurred_at, error_type, safe_message
+                FROM s09_ingestion_trace
+                WHERE run_id = %s AND event_id = %s
+                ORDER BY trace_id
+                """,
+                (run_id, event_id),
+            ).fetchall()
+
+    def event_movements(self, run_id: str, event_id: str):
+        with self.connection() as conn:
+            transactions = conn.execute(
+                """SELECT transaction_id, event_id, tank_id, kind, volume_l, status, created_at
+                   FROM s09_transactions WHERE run_id = %s AND event_id = %s ORDER BY created_at""",
+                (run_id, event_id),
+            ).fetchall()
+            discrepancies = conn.execute(
+                """SELECT transaction_id, event_id, registered_volume_l, metered_volume_l,
+                          threshold_l, difference_l, alert, status, created_at
+                   FROM s09_discrepancies WHERE run_id = %s AND event_id = %s""",
+                (run_id, event_id),
+            ).fetchall()
+        return {"transactions": transactions, "discrepancies": discrepancies}
+
     @staticmethod
     def _volume(value: object, field: str) -> Decimal:
         if type(value) not in (int, float, Decimal):

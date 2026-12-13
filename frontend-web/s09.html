@@ -4,35 +4,71 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Scenario 09 · Oil Registration</title>
   <style>
-    :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#172033;background:#f4f6fa}
-    *{box-sizing:border-box}body{margin:0}header{background:#13233d;color:#fff;padding:16px 20px}
-    header a{color:#fff;text-decoration:none;font-weight:700}main{max-width:1100px;margin:auto;padding:18px}
-    h1{font-size:1.6rem;margin:.2rem 0}.muted{color:#64748b;font-size:.9rem}
-    section{background:#fff;border:1px solid #dbe2ec;border-radius:12px;padding:16px;margin:14px 0}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:#f7f9fc;border:1px solid #e1e7ef;border-radius:10px;padding:12px;min-width:0}
-    .value{font-size:1.35rem;font-weight:700;overflow-wrap:anywhere}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
-    label{display:block;font-weight:600;margin:8px 0 4px}input,select{width:100%;min-width:0;padding:10px;border:1px solid #b9c4d3;border-radius:7px;font:inherit}
-    .field{flex:1 1 160px;min-width:0}button{background:#1759a6;color:#fff;border:0;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer;margin-top:8px}
-    button.secondary{background:#475569}.message{min-height:1.3em;color:#334155}.error{color:#b42318}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;border-bottom:1px solid #e5eaf1;padding:8px;overflow-wrap:anywhere}
-    .table-wrap{overflow-x:auto}.status{font-weight:700}.pill{background:#e6f0ff;color:#124a86;padding:3px 7px;border-radius:20px;font-size:.8rem}
-    @media(max-width:600px){main{padding:10px}.grid{grid-template-columns:1fr}section{padding:12px}header{padding:14px}}
+    :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#192e3d;background:#f3f6f5}
+    *{box-sizing:border-box}body{margin:0}header{background:#112e35;color:#fff;padding:18px 24px}
+    header a{color:#b9e8d3;text-decoration:none;font-weight:700}main{max-width:1200px;margin:auto;padding:24px}
+    h1{font-size:clamp(1.7rem,4vw,2.6rem);margin:.2rem 0}h2{font-size:1.2rem;margin:0 0 10px}.muted{color:#5d7180;font-size:.9rem;line-height:1.5}
+    section{background:#fff;border:1px solid #dce7e3;border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 6px 25px #18352d08}
+    .hero{background:#e3f2eb;border-color:#c3e3d3}.eyebrow{font-size:.75rem;letter-spacing:.13em;font-weight:800;text-transform:uppercase;color:#23795c}
+    nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}nav a{border:1px solid #cfe0d9;background:#fff;color:#245a49;border-radius:30px;text-decoration:none;padding:8px 13px;font-size:.85rem;font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:#f6faf8;border:1px solid #deebe4;border-radius:12px;padding:16px;min-width:0}
+    .value{font-size:1.5rem;font-weight:700;overflow-wrap:anywhere}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+    label{display:block;font-weight:700;margin:8px 0 4px;font-size:.9rem}input,select{width:100%;min-width:0;padding:11px;border:1px solid #b8ccc2;border-radius:8px;font:inherit;background:#fff}
+    .field{flex:1 1 160px;min-width:0}button{background:#176b50;color:#fff;border:0;border-radius:8px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer;margin-top:8px}button:hover{background:#10533e}button:disabled{opacity:.55;cursor:wait}
+    button.secondary{background:#506b65}button.danger{background:#9e3b2e}.message{min-height:1.3em;color:#334e47;overflow-wrap:anywhere}.error{color:#b42318}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;border-bottom:1px solid #e5eee9;padding:10px;overflow-wrap:anywhere}
+    .table-wrap{overflow-x:auto}.status{font-weight:700}.pill{background:#dff3e8;color:#185d42;padding:3px 7px;border-radius:20px;font-size:.8rem}
+    pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#102d32;color:#d4ede2;border-radius:10px;padding:15px;max-height:420px;overflow:auto;font-size:.8rem}
+    details summary{cursor:pointer;font-weight:700;color:#245a49}code{overflow-wrap:anywhere}.notice{border-left:4px solid #d3a135;padding-left:12px}
+    @media(max-width:600px){main{padding:12px}.grid{grid-template-columns:1fr}section{padding:16px}header{padding:14px}nav a{flex:1 1 auto;text-align:center}}
   </style>
 </head>
 <body>
-<header><a href="/">IoT Lab</a> / Scenario 09 — Oil Registration</header>
+<header><a href="/">IoT Lab</a> / Scenario 09 <span style="float:right">SYNTHETIC DEMO</span></header>
 <main>
-  <h1>Oil Registration</h1><p class="muted">Synthetic TANK-01 prototype. Current run: <code id="run-id">configured in service</code></p>
-  <section>
+  <div class="eyebrow">Group 07 / Operations workspace</div>
+  <h1>Oil Registration</h1><p class="muted">Monitor the tank, reconcile transfers and demonstrate recovery in one place. Current run: <code id="run-id">connect operator access</code></p>
+  <nav aria-label="Page sections"><a href="#demo">Demonstration</a><a href="#monitor">Live tank</a><a href="#movements">Movements</a><a href="#controls">Controls</a><a href="#timing">Time study</a></nav>
+  <section id="access">
     <h2>Operator access</h2>
     <p class="muted">Read-only views do not require a token. Registering transactions and issuing device commands require the operator token from your local .env file.</p>
     <label for="operator-token">Local operator bearer token</label>
     <input id="operator-token" type="password" autocomplete="off" placeholder="Paste local operator token (kept in this page only)">
     <p id="auth-message" class="message" aria-live="polite"></p>
   </section>
-  <section><div class="row"><div><h2>Current tank readings</h2><p class="muted">Latest processed value by metric, scoped to the current run.</p></div><button id="refresh" type="button">Refresh</button></div>
+  <section id="demo" class="hero">
+    <div class="eyebrow">Guided demonstration / US-01–US-06</div><h2>Run a scenario</h2>
+    <p class="muted">Select a case to publish its real synthetic fixture, exercise the service and inspect the observed evidence. Use a clean run for fixed IDs; reset clears only the configured run.</p>
+    <div class="row"><div class="field"><label for="demo-case">User story or failure</label><select id="demo-case">
+      <option value="S09-C20">US-01 · C20 · Phone reading and trace</option>
+      <option value="S09-C01">US-02 · C01 · High tank level / inlet</option>
+      <option value="S09-C02">US-02 · C02 · High temperature / cooling</option>
+      <option value="S09-C03">US-02 · C03 · Low flow / pump</option>
+      <option value="S09-C04">US-02 · C04 · High pressure / shut-off</option>
+      <option value="S09-C09">US-02 · C09 · Combined safety interlock</option>
+      <option value="S09-C05">US-03 · C05 · Receipt</option>
+      <option value="S09-C06">US-03 · C06 · Storage balance</option>
+      <option value="S09-C07">US-03 · C07 · Dispatch</option>
+      <option value="S09-C08">US-04 · C08 · Discrepancy alert</option>
+      <option value="S09-C22">US-05 · C22 · Command confirmation</option>
+      <option value="S09-C21">US-06 · C21 · Missing value</option>
+      <option value="S09-C23">F-01 · C23 · Duplicate delivery</option>
+      <option value="S09-C24">F-02 · C24 · SQL write failure and recovery</option>
+      <option value="S09-C25">F-03 · C25 · Invalid numeric value</option>
+      <option value="S09-C26">F-04 · C26 · SQL read failure and recovery</option>
+    </select></div><button id="demo-run" type="button">Run selected case</button><button id="demo-reset" type="button" class="danger">Reset this run</button></div>
+    <p class="notice muted">Reset removes this run’s S09 records and resets its synthetic simulator. Never use a shared or production run. Browser demo and write fault injection must be enabled at startup.</p>
+    <p id="demo-status" class="message" role="status">Enter your operator token, then select a case.</p>
+    <details open><summary>Observed evidence</summary><pre id="demo-evidence">No case has been run in this page.</pre><button id="demo-download" class="secondary" type="button">Download evidence</button></details>
+    <details><summary>Test an adjacent boundary</summary>
+      <p class="muted">Publish a custom synthetic reading (for example 899/900 L, 40/41 °C, 19/20 L/min or 300/301 kPa). Reset between tests when actuator state matters, then use the equipment controls below.</p>
+      <form id="boundary-form" class="row"><div class="field"><label for="boundary-metric">Reading</label><select id="boundary-metric"><option value="S09-X01">Tank level (L)</option><option value="S09-X02">Oil temperature (deg C)</option><option value="S09-X03">Flow (L/min)</option><option value="S09-X04">Pressure (kPa)</option></select></div>
+      <div class="field"><label for="boundary-value">Value</label><input id="boundary-value" type="number" min="0" step="any" value="899" required></div><button type="submit">Publish boundary reading</button></form>
+    </details>
+  </section>
+  <section id="monitor"><div class="row"><div><h2>Current tank readings</h2><p class="muted">Latest processed value by metric, scoped to the current run.</p></div><button id="refresh" type="button">Refresh</button></div>
     <div id="readings" class="grid"><div class="card">Loading readings…</div></div><p id="readings-status" class="message" role="status"></p>
   </section>
-  <section><h2>Tank balance</h2><div id="balance" class="card">Loading balance…</div></section>
+  <section id="movements"><h2>Tank balance</h2><div id="balance" class="card">Loading balance…</div></section>
   <section><h2>Register a receipt</h2><form id="receipt-form" class="row">
     <div class="field"><label for="receipt-id">Transaction ID</label><input id="receipt-id" required value="TX-RECEIPT-01"></div>
     <div class="field"><label for="receipt-volume">Volume (L)</label><input id="receipt-volume" required type="number" min="0.01" step="0.01" value="100"></div>
@@ -50,13 +86,21 @@
     <div><button type="submit">Calculate discrepancy</button></div></form><p id="discrepancy-status" class="message" role="status"></p>
   </section>
   <section><h2>Discrepancy alerts</h2><div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Registered</th><th>Metered</th><th>Difference</th><th>Alert</th><th>Source event</th></tr></thead><tbody id="discrepancies"><tr><td colspan="6">Loading…</td></tr></tbody></table></div></section>
-  <section><h2>Remote equipment controls</h2><p class="muted">A successful POST means the command was published. The separate MQTT state report is what confirms the actuator response.</p>
+  <section id="controls"><h2>Remote equipment controls</h2><p class="muted">A successful POST means the command was published. The separate MQTT state report is what confirms the actuator response.</p>
     <div class="grid">
       <div class="card"><strong>Inlet valve</strong><p>Close inlet at 900 L</p><button data-command="close inlet" data-device="INLET-01">Close inlet</button></div>
       <div class="card"><strong>Cooling system</strong><p>Activate cooling above 40°C</p><button data-command="cool" data-device="COOL-01">Cool</button></div>
       <div class="card"><strong>Pump</strong><p>Increase pump speed below 20 L/min</p><button data-command="increase pump speed" data-device="PUMP-01">Increase pump speed</button></div>
       <div class="card"><strong>Safety shut-off valve</strong><p>Close above 300 kPa</p><button data-command="close safety valve" data-device="SAFETY-01">Close safety valve</button></div>
     </div><p id="command-status" class="message" role="status"></p><div id="command-history"></div>
+  </section>
+  <section id="timing"><div class="eyebrow">US-07 / S09-C30</div><h2>Time the routine check</h2>
+    <p class="muted">Use the same operator and procedure for both trials. Start reveals the same task and starts the clock; stop only when the operator answers correctly.</p>
+    <p id="timing-task" class="card" hidden>TANK-01: TX-01 registered dispatch is 100 L, metered dispatch is 90 L, threshold is 5 L. Identify the discrepancy.</p>
+    <div class="grid"><div class="card"><strong>1. Manual baseline</strong><p id="baseline-time">Not measured</p><button type="button" data-timer="baseline">Start baseline</button><button type="button" class="secondary" data-stop="baseline">Stop after correct answer</button></div>
+    <div class="card"><strong>2. Prototype</strong><p id="prototype-time">Not measured</p><button type="button" data-timer="prototype">Start prototype</button><button type="button" class="secondary" data-stop="prototype">Stop after correct answer</button></div></div>
+    <p id="timing-status" class="message">Start a trial when the task is presented. No projections are calculated.</p>
+    <button id="timing-download" type="button" class="secondary">Download measured results</button>
   </section>
 </main>
 <script type="module" src="/scripts/s09.js"></script>
