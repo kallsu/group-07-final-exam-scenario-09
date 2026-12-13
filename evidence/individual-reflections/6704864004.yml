@@ -14,7 +14,7 @@
     },
     {
       "topic": "Team coordination and communication",
-      "reflection": "Through this project, I learned how important coordination is when working in a team. Each member has different responsibilities, but all components must work together. I learned how to use a separate Git branch, track my contributions and inspect other members' implementations without changing their files. I also learned that agreeing on shared MQTT topics, payload formats and identifier requirements is important before integration.",
+      "reflection": "Through this project, I learned how important coordination is when working in a team. Each member has different responsibilities, but all components must work together. I learned how to use a separate Git branch, track my contributions and merge updates from teammates. I also learned that agreeing on shared MQTT topics, payload formats and identifier requirements is important before integration. After merging the updated implementations, I tested the integrated system and collected evidence to verify that the components worked together.",
       "evidence_refs": [
         "integration/TEST_PLAN.md",
         "integration/FIXTURE_RUNNER.md"
@@ -22,11 +22,13 @@
     },
     {
       "topic": "MQTT and technical learning",
-      "reflection": "I gained a better understanding of MQTT communication, including publishers, subscribers, brokers, topics and QoS. I learned how telemetry, commands and state messages can be separated using a run ID. I also learned how matching command IDs can help track a command and its corresponding state response. My local tests demonstrated message capture and correlation, but actual actuator execution still requires integrated testing.",
+      "reflection": "I gained a better understanding of MQTT communication, including publishers, subscribers, brokers, topics and QoS. I learned how telemetry, commands and state messages can be separated using a run ID. I also learned how matching command IDs can help track a command and its corresponding state response. During integrated local testing, I verified simulated actuator responses for inlet closure, cooling, pump speed and safety valve closure. This helped me understand the difference between accepting a command and confirming its execution through a separate device state report.",
       "evidence_refs": [
         "integration/mqtt_observer.py",
         "integration/logs/g07-observer-20261210-211330.jsonl",
-        "integration/logs/g07-command-test-20261212-131140.jsonl"
+        "integration/logs/g07-command-test-20261212-131140.jsonl",
+        "integration/logs/g07-demo-6180e9ad3447-C01-evidence.json",
+        "integration/logs/g07-demo-6180e9ad3447-C09-evidence.json"
       ]
     },
     {
@@ -40,11 +42,17 @@
     },
     {
       "topic": "Testing and reproducibility",
-      "reflection": "I learned that running a program without errors is not enough to prove that it works correctly. I used automated unit tests and independent MQTT observations to check the results. All 16 fixture runner unit tests passed, including identifier length validation and payload generation tests. I saved the actual test output as evidence. However, these local tests do not prove that the entire integrated IoT system works correctly.",
+      "reflection": "I learned that running a program without errors is not enough to prove that it works correctly. All 16 fixture runner unit tests passed, including identifier length validation and payload generation tests. Before the dashboard redesign, I also executed 170 Python tests, with 156 passed and 14 skipped, and all 13 frontend tests passed. After the redesign, I personally tested C01, C02, C03, C04, C09 and C20 using the local Docker environment. I collected the observed MQTT, SQL and command confirmation evidence. I learned how scoped resets, run IDs and matching event identifiers support reproducible testing. These local results do not establish public MQTT acceptance.",
       "evidence_refs": [
         "integration/test_fixture_runner.py",
         "integration/logs/fixture-unit-tests.txt",
-        "integration/FIXTURE_RUNNER.md"
+        "integration/FIXTURE_RUNNER.md","integration/logs/g07-demo-6180e9ad3447-C01-evidence.json",
+        "integration/logs/g07-demo-6180e9ad3447-C02-evidence.json",
+        "integration/logs/g07-demo-6180e9ad3447-C03-evidence.json",
+        "integration/logs/g07-demo-6180e9ad3447-C04-evidence.json",
+        "integration/logs/g07-demo-6180e9ad3447-C09-evidence.json",
+        "integration/logs/g07-demo-6180e9ad3447-C20-evidence.json"
+
       ]
     },
     {
@@ -89,7 +97,13 @@
     "AI-17",
     "AI-18",
     "AI-19",
-    "AI-PHONE-REFLECTION-20261212"
+    "AI-PHONE-REFLECTION-20261212",
+    "AI-20",
+    "AI-21",
+    "AI-22",
+    "AI-23",
+    "AI-24",
+    "AI-25"
   ],
   "integrity_confirmation": true
 }

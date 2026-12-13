@@ -383,6 +383,126 @@
         "evidence/debugging.yml",
         "evidence/cost-benefit.yml"
       ]
+    },
+    {
+      "id": "AI-20",
+      "date_utc": "2026-12-13T15:19:35Z",
+      "task_ref": "Docker and Nginx troubleshooting",
+      "tool": "ChatGPT",
+      "purpose": "Diagnose startup and proxy failures",
+      "prompt_excerpt": "[Summary] Nginx host not found in upstream s09-api; later HTTP 502.",
+      "response_excerpt": "[Summary] Check service configuration and API health, then restart frontend.",
+      "decision": "adapted",
+      "reason": "Used the guidance to support verification and documentation while retaining observed results and limitations.",
+      "output_used": "Docker diagnostics and restart instructions",
+      "verification_method": "Check Compose services and API health before and after restart.",
+      "verification_result": "After merging the service fix and restarting frontend, API health and telemetry requests succeeded.",
+      "evidence_refs": [
+        "compose.yaml",
+        "frontend-web/nginx.conf"
+      ],
+      "limitations": "The team supplied the service fix; the precise cause of the later 502 was not independently established. Timestamp is an approximate documentation-session reference, not the original interaction time."
+    },
+    {
+      "id": "AI-21",
+      "date_utc": "2026-12-13T15:19:35Z",
+      "task_ref": "MQTT ingestion and SQL integration",
+      "tool": "ChatGPT",
+      "purpose": "Trace missing telemetry and verify command authorization",
+      "prompt_excerpt": "[Summary] MQTT observer received data but SQL returned zero rows.",
+      "response_excerpt": "[Summary] Start the restored ingestor and correlate MQTT, SQL and API results.",
+      "decision": "adapted",
+      "reason": "Used the guidance to support verification and documentation while retaining observed results and limitations.",
+      "output_used": "Ingestor startup, SQL queries and API checks",
+      "verification_method": "Run fixtures and query raw, typed and trace tables; test command API with different roles.",
+      "verification_result": "Local C20 persisted 900 L; C21 was rejected; duplicate delivery produced one stored record; unauthenticated and viewer commands returned 401 and 403, and an operator command was confirmed.",
+      "evidence_refs": [
+        "s09/ingestor.py",
+        "integration/fixture_runner.py",
+        "integration/logs/g07-demo-6180e9ad3447-C20-evidence.json"
+      ],
+      "limitations": "These CLI checks preceded the redesign; the referenced C20 export is from the later browser run. Timestamp is an approximate documentation-session reference, not the original interaction time."
+    },
+    {
+      "id": "AI-22",
+      "date_utc": "2026-12-13T15:19:35Z",
+      "task_ref": "Integrated acceptance and recovery testing",
+      "tool": "GitHub Copilot in VS Code",
+      "purpose": "Assist with broader local integration testing",
+      "prompt_excerpt": "[Summary] Requested a prompt for Copilot to test the integrated project.",
+      "response_excerpt": "[Summary] Use scoped runs and collect observed acceptance and recovery evidence.",
+      "decision": "adapted",
+      "reason": "Used the guidance to support verification and documentation while retaining observed results and limitations.",
+      "output_used": "AI-assisted test execution and evidence collection",
+      "verification_method": "Inspect generated log filenames and distinguish AI-assisted execution from my manual checks.",
+      "verification_result": "Local files were generated for C20-C26 and C30 preparation; individual outcomes require review of the actual logs.",
+      "evidence_refs": [
+        "integration/TEST_PLAN.md",
+        "integration/FAILURE_RUNBOOK.md"
+      ],
+      "limitations": "Exact Copilot transcript and complete results were not independently reviewed here. Timestamp is an approximate documentation-session reference, not the original interaction time."
+    },
+    {
+      "id": "AI-23",
+      "date_utc": "2026-12-13T15:19:35Z",
+      "task_ref": "External MQTT investigation",
+      "tool": "ChatGPT",
+      "purpose": "Diagnose public broker connectivity",
+      "prompt_excerpt": "[Summary] TCP succeeds but public MQTT publish loses connection.",
+      "response_excerpt": "[Summary] Compare independent MQTT clients and retain failure evidence.",
+      "decision": "adapted",
+      "reason": "Used the guidance to support verification and documentation while retaining observed results and limitations.",
+      "output_used": "Connectivity and MQTT diagnostic commands",
+      "verification_method": "Test TCP from Windows and Docker; attempt MQTT subscription and publication.",
+      "verification_result": "TCP succeeded; a subscription eventually received CONNACK and SUBACK but timed out without telemetry, and publication lost connection.",
+      "evidence_refs": [
+        "integration/README.md",
+        "integration/FAILURE_RUNBOOK.md"
+      ],
+      "limitations": "Public broker acceptance and root cause remain unconfirmed. Timestamp is an approximate documentation-session reference, not the original interaction time."
+    },
+    {
+      "id": "AI-24",
+      "date_utc": "2026-12-13T15:19:35Z",
+      "task_ref": "Automated regression testing",
+      "tool": "ChatGPT",
+      "purpose": "Run tests despite missing Windows dependencies",
+      "prompt_excerpt": "[Summary] Python dependency errors and Node unavailable.",
+      "response_excerpt": "[Summary] Use Python 3.12 and Node 22 containers with project dependencies.",
+      "decision": "adapted",
+      "reason": "Used the guidance to support verification and documentation while retaining observed results and limitations.",
+      "output_used": "Docker test commands",
+      "verification_method": "Execute full Python and frontend test commands and inspect final summaries.",
+      "verification_result": "Before redesign, 170 Python tests ran with 156 passed and 14 skipped, and 13 frontend tests passed. Initial AI commands omitted dependencies and required correction.",
+      "evidence_refs": [
+        "integration/test_fixture_runner.py",
+        "compose.yaml"
+      ],
+      "limitations": "Results precede redesign commit 25fc55f; skipped tests and final revision results remain to be checked. Timestamp is an approximate documentation-session reference, not the original interaction time."
+    },
+
+    {
+      "id": "AI-25",
+      "date_utc": "2026-12-13T15:19:35Z",
+      "task_ref": "Browser acceptance verification",
+      "tool": "ChatGPT",
+      "purpose": "Review actual local dashboard evidence",
+      "prompt_excerpt": "ok great now how do i test the dashborad features?",
+      "response_excerpt": "[Summary] Run cases, inspect actual MQTT and SQL evidence and save exports.",
+      "decision": "adapted",
+      "reason": "Used the guidance to support verification and documentation while retaining observed results and limitations.",
+      "output_used": "Case-by-case instructions and evidence review",
+      "verification_method": "Personally execute six cases and compare exported observations, SQL and command states.",
+      "verification_result": "C20 stored 900 L; C01 confirmed inlet closure and clamped 900 L; C02 cooled 42 to 40 C; C03 increased flow 15 to 20 L/min; C04 stopped flow; C09 confirmed both valves closed and zero flow.",
+      "evidence_refs": [
+        "integration/logs/g07-demo-6180e9ad3447-C01-evidence.json",
+        "integration/logs/g07-demo-6180e9ad3447-C02-evidence.json",
+        "integration/logs/g07-demo-6180e9ad3447-C03-evidence.json",
+        "integration/logs/g07-demo-6180e9ad3447-C04-evidence.json",
+        "integration/logs/g07-demo-6180e9ad3447-C09-evidence.json",
+        "integration/logs/g07-demo-6180e9ad3447-C20-evidence.json"
+      ],
+      "limitations": "Local broker only; C01 export lacks original attempted increase payload. Mobile width, adjacent boundaries and independent repeat runs are not established by these exports. Timestamp is an approximate documentation-session reference, not the original interaction time."
     }
   ]
 }

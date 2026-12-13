@@ -1,0 +1,144 @@
+{
+  "case_id": "S09-C02",
+  "broker": "public-broker:1883",
+  "sent": {
+    "fixture_id": "S09-X02",
+    "event_id": "s09-event-02",
+    "topic": "128-354/s09/g07-demo-6180e9ad3447/telemetry/TANK-01",
+    "payload": {
+      "event_id": "s09-event-02",
+      "run_id": "g07-demo-6180e9ad3447",
+      "device_id": "TANK-01",
+      "timestamp": "2026-12-13T14:36:37.419838+00:00",
+      "sensor_type": "oil temperature deg C",
+      "value": 42,
+      "unit": "deg C",
+      "command": "cool",
+      "sensor_field": "oil_temperature"
+    }
+  },
+  "evidence": {
+    "run_id": "g07-demo-6180e9ad3447",
+    "event_id": "s09-event-02",
+    "observations": [
+      {
+        "topic": "128-354/s09/g07-demo-6180e9ad3447/telemetry/TANK-01",
+        "observed_at": "2026-12-13T14:36:37.420291+00:00",
+        "payload": {
+          "event_id": "s09-event-02",
+          "run_id": "g07-demo-6180e9ad3447",
+          "device_id": "TANK-01",
+          "timestamp": "2026-12-13T14:36:37.419838+00:00",
+          "sensor_type": "oil temperature deg C",
+          "value": 42,
+          "unit": "deg C",
+          "command": "cool",
+          "sensor_field": "oil_temperature"
+        }
+      }
+    ],
+    "raw": {
+      "run_id": "g07-demo-6180e9ad3447",
+      "event_id": "s09-event-02",
+      "device_id": "TANK-01",
+      "observed_at": "2026-12-13T14:36:37.419838+00:00",
+      "received_at": "2026-12-13T14:36:37.428323+00:00",
+      "raw_payload": {
+        "unit": "deg C",
+        "value": 42,
+        "run_id": "g07-demo-6180e9ad3447",
+        "command": "cool",
+        "event_id": "s09-event-02",
+        "device_id": "TANK-01",
+        "timestamp": "2026-12-13T14:36:37.419838+00:00",
+        "sensor_type": "oil temperature deg C",
+        "sensor_field": "oil_temperature"
+      }
+    },
+    "sql": [
+      {
+        "run_id": "g07-demo-6180e9ad3447",
+        "event_id": "s09-event-02",
+        "tank_id": "TANK-01",
+        "metric": "oil_temperature",
+        "numeric_value": 42,
+        "unit": "deg C",
+        "status": "cooling_required",
+        "inlet_closed": false,
+        "observed_at": "2026-12-13T14:36:37.419838+00:00"
+      }
+    ],
+    "movements": {
+      "transactions": [],
+      "discrepancies": []
+    },
+    "trace": [
+      {
+        "stage": "persistence",
+        "outcome": "succeeded",
+        "occurred_at": "2026-12-13T14:36:37.456159+00:00",
+        "error_type": null,
+        "safe_message": null
+      }
+    ]
+  },
+  "commands": [
+    {
+      "state": {
+        "run_id": "g07-demo-6180e9ad3447",
+        "command_id": "f732d66b-8959-48c9-9563-7fe8f68f90c4",
+        "device_id": "COOL-01",
+        "actuator_id": "COOL-01",
+        "command": "cool",
+        "state": "confirmed",
+        "reported_state": "on",
+        "simulated_effect": "oil temperature falls by 2 deg C",
+        "requested_at": "2026-12-13T14:36:37.702743+00:00",
+        "reported_at": "2026-12-13T14:36:37.756735+00:00"
+      },
+      "broker": [
+        {
+          "topic": "128-354/s09/g07-demo-6180e9ad3447/command/COOL-01",
+          "observed_at": "2026-12-13T14:36:37.706020+00:00",
+          "payload": {
+            "run_id": "g07-demo-6180e9ad3447",
+            "command_id": "f732d66b-8959-48c9-9563-7fe8f68f90c4",
+            "device_id": "COOL-01",
+            "command": "cool",
+            "timestamp": "2026-12-13T14:36:37.705476Z"
+          }
+        },
+        {
+          "topic": "128-354/s09/g07-demo-6180e9ad3447/state/COOL-01",
+          "observed_at": "2026-12-13T14:36:37.706774+00:00",
+          "payload": {
+            "run_id": "g07-demo-6180e9ad3447",
+            "command_id": "f732d66b-8959-48c9-9563-7fe8f68f90c4",
+            "device_id": "COOL-01",
+            "actuator_id": "COOL-01",
+            "reported_state": "on",
+            "simulated_effect": "oil temperature falls by 2 deg C",
+            "process_values": {
+              "tank_level": "850.0",
+              "oil_temperature": "40.0",
+              "flow_rate": "15.0",
+              "pressure": "250.0"
+            },
+            "timestamp": "2026-12-13T14:36:37.705993Z"
+          }
+        }
+      ]
+    }
+  ],
+  "updated_reading": {
+    "run_id": "g07-demo-6180e9ad3447",
+    "event_id": "83eb5d6f-13be-42c8-ab8c-be841ea5afbe",
+    "tank_id": "TANK-01",
+    "metric": "oil_temperature",
+    "numeric_value": 40,
+    "unit": "deg C",
+    "status": "normal",
+    "inlet_closed": false,
+    "observed_at": "2026-12-13T14:36:37.706102+00:00"
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "case_id": "S09-C01",
+  "broker": "public-broker:1883",
+  "sent": {
+    "fixture_id": "S09-X01",
+    "event_id": "s09-event-01",
+    "topic": "128-354/s09/g07-demo-6180e9ad3447/telemetry/TANK-01",
+    "payload": {
+      "event_id": "s09-event-01",
+      "run_id": "g07-demo-6180e9ad3447",
+      "device_id": "TANK-01",
+      "timestamp": "2026-12-13T14:33:43.008475+00:00",
+      "sensor_type": "tank level L",
+      "value": 900,
+      "unit": "L",
+      "command": "close inlet",
+      "sensor_field": "tank_level"
+    }
+  },
+  "evidence": {
+    "run_id": "g07-demo-6180e9ad3447",
+    "event_id": "s09-event-01",
+    "observations": [
+      {
+        "topic": "128-354/s09/g07-demo-6180e9ad3447/telemetry/TANK-01",
+        "observed_at": "2026-12-13T14:33:43.009091+00:00",
+        "payload": {
+          "event_id": "s09-event-01",
+          "run_id": "g07-demo-6180e9ad3447",
+          "device_id": "TANK-01",
+          "timestamp": "2026-12-13T14:33:43.008475+00:00",
+          "sensor_type": "tank level L",
+          "value": 900,
+          "unit": "L",
+          "command": "close inlet",
+          "sensor_field": "tank_level"
+        }
+      }
+    ],
+    "raw": {
+      "run_id": "g07-demo-6180e9ad3447",
+      "event_id": "s09-event-01",
+      "device_id": "TANK-01",
+      "observed_at": "2026-12-13T14:33:43.008475+00:00",
+      "received_at": "2026-12-13T14:33:43.014863+00:00",
+      "raw_payload": {
+        "unit": "L",
+        "value": 900,
+        "run_id": "g07-demo-6180e9ad3447",
+        "command": "close inlet",
+        "event_id": "s09-event-01",
+        "device_id": "TANK-01",
+        "timestamp": "2026-12-13T14:33:43.008475+00:00",
+        "sensor_type": "tank level L",
+        "sensor_field": "tank_level"
+      }
+    },
+    "sql": [
+      {
+        "run_id": "g07-demo-6180e9ad3447",
+        "event_id": "s09-event-01",
+        "tank_id": "TANK-01",
+        "metric": "tank_level",
+        "numeric_value": 900,
+        "unit": "L",
+        "status": "inlet_closed",
+        "inlet_closed": true,
+        "observed_at": "2026-12-13T14:33:43.008475+00:00"
+      }
+    ],
+    "movements": {
+      "transactions": [],
+      "discrepancies": []
+    },
+    "trace": [
+      {
+        "stage": "persistence",
+        "outcome": "succeeded",
+        "occurred_at": "2026-12-13T14:33:43.035979+00:00",
+        "error_type": null,
+        "safe_message": null
+      }
+    ]
+  },
+  "commands": [
+    {
+      "state": {
+        "run_id": "g07-demo-6180e9ad3447",
+        "command_id": "2b269d22-35b2-4624-889b-56a9b7b43e19",
+        "device_id": "INLET-01",
+        "actuator_id": "INLET-01",
+        "command": "close inlet",
+        "state": "confirmed",
+        "reported_state": "closed",
+        "simulated_effect": "tank level cannot increase",
+        "requested_at": "2026-12-13T14:33:43.283851+00:00",
+        "reported_at": "2026-12-13T14:33:43.294130+00:00"
+      },
+      "broker": [
+        {
+          "topic": "128-354/s09/g07-demo-6180e9ad3447/command/INLET-01",
+          "observed_at": "2026-12-13T14:33:43.287220+00:00",
+          "payload": {
+            "run_id": "g07-demo-6180e9ad3447",
+            "command_id": "2b269d22-35b2-4624-889b-56a9b7b43e19",
+            "device_id": "INLET-01",
+            "command": "close inlet",
+            "timestamp": "2026-12-13T14:33:43.286658Z"
+          }
+        },
+        {
+          "topic": "128-354/s09/g07-demo-6180e9ad3447/state/INLET-01",
+          "observed_at": "2026-12-13T14:33:43.287818+00:00",
+          "payload": {
+            "run_id": "g07-demo-6180e9ad3447",
+            "command_id": "2b269d22-35b2-4624-889b-56a9b7b43e19",
+            "device_id": "INLET-01",
+            "actuator_id": "INLET-01",
+            "reported_state": "closed",
+            "simulated_effect": "tank level cannot increase",
+            "process_values": {
+              "tank_level": "900.0",
+              "oil_temperature": "35.0",
+              "flow_rate": "15.0",
+              "pressure": "250.0"
+            },
+            "timestamp": "2026-12-13T14:33:43.287175Z"
+          }
+        }
+      ]
+    }
+  ],
+  "clamped": {
+    "run_id": "g07-demo-6180e9ad3447",
+    "event_id": "s09-event-01-attempt-clamped",
+    "observations": [
+      {
+        "topic": "128-354/s09/g07-demo-6180e9ad3447/telemetry/TANK-01",
+        "observed_at": "2026-12-13T14:33:43.356042+00:00",
+        "payload": {
+          "event_id": "s09-event-01-attempt-clamped",
+          "run_id": "g07-demo-6180e9ad3447",
+          "device_id": "TANK-01",
+          "tank_id": "TANK-01",
+          "timestamp": "2026-12-13T14:33:43.355295Z",
+          "sensor_field": "tank_level",
+          "value": 900,
+          "unit": "L"
+        }
+      }
+    ],
+    "raw": {
+      "run_id": "g07-demo-6180e9ad3447",
+      "event_id": "s09-event-01-attempt-clamped",
+      "device_id": "TANK-01",
+      "observed_at": "2026-12-13T14:33:43.355295+00:00",
+      "received_at": "2026-12-13T14:33:43.394070+00:00",
+      "raw_payload": {
+        "unit": "L",
+        "value": 900,
+        "run_id": "g07-demo-6180e9ad3447",
+        "tank_id": "TANK-01",
+        "event_id": "s09-event-01-attempt-clamped",
+        "device_id": "TANK-01",
+        "timestamp": "2026-12-13T14:33:43.355295Z",
+        "sensor_field": "tank_level"
+      }
+    },
+    "sql": [
+      {
+        "run_id": "g07-demo-6180e9ad3447",
+        "event_id": "s09-event-01-attempt-clamped",
+        "tank_id": "TANK-01",
+        "metric": "tank_level",
+        "numeric_value": 900,
+        "unit": "L",
+        "status": "inlet_closed",
+        "inlet_closed": true,
+        "observed_at": "2026-12-13T14:33:43.355295+00:00"
+      }
+    ],
+    "movements": {
+      "transactions": [],
+      "discrepancies": []
+    },
+    "trace": [
+      {
+        "stage": "persistence",
+        "outcome": "succeeded",
+        "occurred_at": "2026-12-13T14:33:43.416251+00:00",
+        "error_type": null,
+        "safe_message": null
+      }
+    ]
+  }
+}

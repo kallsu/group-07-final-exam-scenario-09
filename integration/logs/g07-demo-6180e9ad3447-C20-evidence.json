@@ -1,0 +1,79 @@
+{
+  "case_id": "S09-C20",
+  "broker": "public-broker:1883",
+  "sent": {
+    "fixture_id": "S09-X20",
+    "event_id": "s09-trace-01",
+    "topic": "128-354/s09/g07-demo-6180e9ad3447/telemetry/TANK-01",
+    "payload": {
+      "event_id": "s09-trace-01",
+      "run_id": "g07-demo-6180e9ad3447",
+      "device_id": "TANK-01",
+      "timestamp": "2026-12-13T13:44:39.732273+00:00",
+      "value": 900,
+      "unit": "L",
+      "sensor_field": "tank_level"
+    }
+  },
+  "evidence": {
+    "run_id": "g07-demo-6180e9ad3447",
+    "event_id": "s09-trace-01",
+    "observations": [
+      {
+        "topic": "128-354/s09/g07-demo-6180e9ad3447/telemetry/TANK-01",
+        "observed_at": "2026-12-13T13:44:39.732735+00:00",
+        "payload": {
+          "event_id": "s09-trace-01",
+          "run_id": "g07-demo-6180e9ad3447",
+          "device_id": "TANK-01",
+          "timestamp": "2026-12-13T13:44:39.732273+00:00",
+          "value": 900,
+          "unit": "L",
+          "sensor_field": "tank_level"
+        }
+      }
+    ],
+    "raw": {
+      "run_id": "g07-demo-6180e9ad3447",
+      "event_id": "s09-trace-01",
+      "device_id": "TANK-01",
+      "observed_at": "2026-12-13T13:44:39.732273+00:00",
+      "received_at": "2026-12-13T13:44:39.738282+00:00",
+      "raw_payload": {
+        "unit": "L",
+        "value": 900,
+        "run_id": "g07-demo-6180e9ad3447",
+        "event_id": "s09-trace-01",
+        "device_id": "TANK-01",
+        "timestamp": "2026-12-13T13:44:39.732273+00:00",
+        "sensor_field": "tank_level"
+      }
+    },
+    "sql": [
+      {
+        "run_id": "g07-demo-6180e9ad3447",
+        "event_id": "s09-trace-01",
+        "tank_id": "TANK-01",
+        "metric": "tank_level",
+        "numeric_value": 900,
+        "unit": "L",
+        "status": "inlet_closed",
+        "inlet_closed": true,
+        "observed_at": "2026-12-13T13:44:39.732273+00:00"
+      }
+    ],
+    "movements": {
+      "transactions": [],
+      "discrepancies": []
+    },
+    "trace": [
+      {
+        "stage": "persistence",
+        "outcome": "succeeded",
+        "occurred_at": "2026-12-13T13:44:39.759886+00:00",
+        "error_type": null,
+        "safe_message": null
+      }
+    ]
+  }
+}

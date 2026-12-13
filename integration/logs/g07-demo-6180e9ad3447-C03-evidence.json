@@ -1,0 +1,144 @@
+{
+  "case_id": "S09-C03",
+  "broker": "public-broker:1883",
+  "sent": {
+    "fixture_id": "S09-X03",
+    "event_id": "s09-event-03",
+    "topic": "128-354/s09/g07-demo-6180e9ad3447/telemetry/TANK-01",
+    "payload": {
+      "event_id": "s09-event-03",
+      "run_id": "g07-demo-6180e9ad3447",
+      "device_id": "TANK-01",
+      "timestamp": "2026-12-13T14:42:46.947453+00:00",
+      "sensor_type": "flow rate L/min",
+      "value": 15,
+      "unit": "L/min",
+      "command": "increase pump speed",
+      "sensor_field": "flow_rate"
+    }
+  },
+  "evidence": {
+    "run_id": "g07-demo-6180e9ad3447",
+    "event_id": "s09-event-03",
+    "observations": [
+      {
+        "topic": "128-354/s09/g07-demo-6180e9ad3447/telemetry/TANK-01",
+        "observed_at": "2026-12-13T14:42:46.947928+00:00",
+        "payload": {
+          "event_id": "s09-event-03",
+          "run_id": "g07-demo-6180e9ad3447",
+          "device_id": "TANK-01",
+          "timestamp": "2026-12-13T14:42:46.947453+00:00",
+          "sensor_type": "flow rate L/min",
+          "value": 15,
+          "unit": "L/min",
+          "command": "increase pump speed",
+          "sensor_field": "flow_rate"
+        }
+      }
+    ],
+    "raw": {
+      "run_id": "g07-demo-6180e9ad3447",
+      "event_id": "s09-event-03",
+      "device_id": "TANK-01",
+      "observed_at": "2026-12-13T14:42:46.947453+00:00",
+      "received_at": "2026-12-13T14:42:46.953958+00:00",
+      "raw_payload": {
+        "unit": "L/min",
+        "value": 15,
+        "run_id": "g07-demo-6180e9ad3447",
+        "command": "increase pump speed",
+        "event_id": "s09-event-03",
+        "device_id": "TANK-01",
+        "timestamp": "2026-12-13T14:42:46.947453+00:00",
+        "sensor_type": "flow rate L/min",
+        "sensor_field": "flow_rate"
+      }
+    },
+    "sql": [
+      {
+        "run_id": "g07-demo-6180e9ad3447",
+        "event_id": "s09-event-03",
+        "tank_id": "TANK-01",
+        "metric": "flow_rate",
+        "numeric_value": 15,
+        "unit": "L/min",
+        "status": "pump_increase_required",
+        "inlet_closed": false,
+        "observed_at": "2026-12-13T14:42:46.947453+00:00"
+      }
+    ],
+    "movements": {
+      "transactions": [],
+      "discrepancies": []
+    },
+    "trace": [
+      {
+        "stage": "persistence",
+        "outcome": "succeeded",
+        "occurred_at": "2026-12-13T14:42:46.977047+00:00",
+        "error_type": null,
+        "safe_message": null
+      }
+    ]
+  },
+  "commands": [
+    {
+      "state": {
+        "run_id": "g07-demo-6180e9ad3447",
+        "command_id": "a2f63bcb-4550-4271-96db-70536e148c0f",
+        "device_id": "PUMP-01",
+        "actuator_id": "PUMP-01",
+        "command": "increase pump speed",
+        "state": "confirmed",
+        "reported_state": "high",
+        "simulated_effect": "flow rises to 20 L/min",
+        "requested_at": "2026-12-13T14:42:47.225626+00:00",
+        "reported_at": "2026-12-13T14:42:47.239279+00:00"
+      },
+      "broker": [
+        {
+          "topic": "128-354/s09/g07-demo-6180e9ad3447/command/PUMP-01",
+          "observed_at": "2026-12-13T14:42:47.231103+00:00",
+          "payload": {
+            "run_id": "g07-demo-6180e9ad3447",
+            "command_id": "a2f63bcb-4550-4271-96db-70536e148c0f",
+            "device_id": "PUMP-01",
+            "command": "increase pump speed",
+            "timestamp": "2026-12-13T14:42:47.230650Z"
+          }
+        },
+        {
+          "topic": "128-354/s09/g07-demo-6180e9ad3447/state/PUMP-01",
+          "observed_at": "2026-12-13T14:42:47.232421+00:00",
+          "payload": {
+            "run_id": "g07-demo-6180e9ad3447",
+            "command_id": "a2f63bcb-4550-4271-96db-70536e148c0f",
+            "device_id": "PUMP-01",
+            "actuator_id": "PUMP-01",
+            "reported_state": "high",
+            "simulated_effect": "flow rises to 20 L/min",
+            "process_values": {
+              "tank_level": "850.0",
+              "oil_temperature": "35.0",
+              "flow_rate": "20",
+              "pressure": "250.0"
+            },
+            "timestamp": "2026-12-13T14:42:47.231213Z"
+          }
+        }
+      ]
+    }
+  ],
+  "updated_reading": {
+    "run_id": "g07-demo-6180e9ad3447",
+    "event_id": "b0bb0812-aa95-4c49-81c6-6aa2a1b16fc8",
+    "tank_id": "TANK-01",
+    "metric": "flow_rate",
+    "numeric_value": 20,
+    "unit": "L/min",
+    "status": "normal",
+    "inlet_closed": false,
+    "observed_at": "2026-12-13T14:42:47.231426+00:00"
+  }
+}
