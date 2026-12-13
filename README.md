@@ -1,8 +1,20 @@
 # Scenario S09 · Oil Registration
 
-Draft for Academic Affairs. Follow the assessment instructions published by the Course Leader for the actual submission and controlled exam.
+Group 07 · Scenario S09
+
+This repository implements a synthetic oil-registration prototype for the controlled IoT final exam. The operator-facing prototype records tank readings, receipts, dispatches, discrepancies and authorised actuator commands. All devices, tank values, transaction IDs and run IDs must remain synthetic.
 
 The source baseline is the IoT Lesson 11 practical at course repository commit `c12a023caf30fb917d59215850617c53470d53b1`. It supplies simulated devices, Gateway, ingestion, PostgreSQL, FastAPI and the web dashboard. The Scenario S09 API, tank simulator and MQTT ingestion worker run alongside the baseline services, using the same local broker and PostgreSQL instance. The baseline broker overlay changes only the Lesson 11 application transport; `compose.s09.external.yaml` separately routes S09 clients to the assessed public broker. The [scenario](SCENARIO.md) identifies the prototype work.
+
+## Prerequisites
+
+- Docker Engine with Docker Compose v2
+- Python 3.12
+- Node.js 22
+- Git
+- An MQTT client for manual transport checks (`mosquitto_pub`/`mosquitto_sub`)
+
+The repository is tested on Windows PowerShell and POSIX shells. Run all repository commands from the repository root.
 
 ## Start the stack
 
@@ -26,6 +38,19 @@ The S09 tables are created by Compose on a fresh PostgreSQL volume. If the stack
 ```sh
 docker compose exec -T postgres psql -v ON_ERROR_STOP=1 -U telemetry -d telemetry < database/s09.sql
 ```
+
+## Validate the repository
+
+Install the course validation dependencies and run the same local checks used by the pull-request workflow:
+
+```sh
+python -m pip install -r requirements-ci.txt
+python tools/project.py install
+python tools/validate.py --examples
+python tools/project.py check
+```
+
+The final check verifies evidence schemas and referenced files, compiles Python sources, runs configured Python and frontend tests, and validates the Compose configuration. Full runtime generation requires GitHub Actions environment variables; use `docker compose up --build --wait` for a local stack check.
 
 ## Seed synthetic data
 
@@ -82,6 +107,8 @@ The [fixture runner](s09/run_case.py) publishes the synthetic cases from `fixtur
 
 Copy `.env.s09.example` to `.env.s09`, then edit it with a unique `S09_RUN_ID` and separate random operator and viewer tokens. Keep `.env.s09` private; it is ignored by Git. Leave fault injection disabled except when running F-02.
 
+Do not commit `.env.s09` or reuse a real credential, customer identifier or production token. The supplied operator token and viewer token are for the local synthetic stack only.
+
 Start the local-broker stack:
 
 ```sh
@@ -96,11 +123,23 @@ docker compose --env-file .env.s09 exec s09-api python -m s09.observer
 
 In another terminal, load the same synthetic run and token settings, then run one case:
 
+On Linux or macOS:
+
 ```sh
 set -a
 . ./.env.s09
 set +a
 S09_MQTT_HOST=127.0.0.1 S09_MQTT_PORT=11883 S09_API_BASE=http://127.0.0.1:18080 python -m s09.run_case S09-C20
+```
+
+On Windows PowerShell, set the values from `.env.s09` explicitly, then run the fixture:
+
+```powershell
+$env:S09_RUN_ID = "replace-with-the-same-unique-run-id"
+$env:S09_MQTT_HOST = "127.0.0.1"
+$env:S09_MQTT_PORT = "11883"
+$env:S09_API_BASE = "http://127.0.0.1:18080"
+python -m s09.run_case S09-C20
 ```
 
 For the assessed public-broker run, use a unique `S09_RUN_ID` from `.env.s09` and start with the S09 external overlay:
@@ -126,12 +165,27 @@ FROM s09_telemetry WHERE run_id = :'run_id' AND event_id = :'event_id' ORDER BY 
 SQL
 ```
 
+On Windows PowerShell, a direct SQL probe can use `psql -c` instead of the POSIX here-document form:
+
+```powershell
+docker compose --env-file .env.s09 exec -T postgres psql -U telemetry -d telemetry -c "SELECT event_id, device_id, observed_at, raw_payload FROM s09_raw_events WHERE run_id = 'replace-with-the-same-run-id' AND event_id = 's09-trace-01';"
+docker compose --env-file .env.s09 exec -T postgres psql -U telemetry -d telemetry -c "SELECT event_id, metric, numeric_value, unit, status, observed_at FROM s09_telemetry WHERE run_id = 'replace-with-the-same-run-id' AND event_id = 's09-trace-01' ORDER BY metric;"
+```
+
 Open `/s09.html`, enter the same operator token for write actions, and verify the corresponding event at a 390 CSS-pixel viewport. For command cases, compare the observer's command and separate state report, then check `GET /api/commands/<command_id>` for confirmation.
 
 Reset only the selected run and restart the simulator to restore its in-memory device state:
 
 ```sh
 docker compose --env-file .env.s09 exec -T s09-api python -m s09.reset_run --run-id "$S09_RUN_ID"
+docker compose --env-file .env.s09 restart s09-simulator
+```
+
+In PowerShell, set `$env:S09_RUN_ID` before the reset command and use it in place of `$S09_RUN_ID`:
+
+```powershell
+$env:S09_RUN_ID = "replace-with-the-same-unique-run-id"
+docker compose --env-file .env.s09 exec -T s09-api python -m s09.reset_run --run-id $env:S09_RUN_ID
 docker compose --env-file .env.s09 restart s09-simulator
 ```
 
