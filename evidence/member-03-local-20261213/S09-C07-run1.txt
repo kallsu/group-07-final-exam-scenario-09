@@ -1,0 +1,52 @@
+{
+  "case_id": "S09-C07",
+  "result": {
+    "run_id": "s09-member03-evidence-feedbdbfdc4b",
+    "transaction_id": "TX-DISPATCH-01",
+    "event_id": "s09-rule-07",
+    "tank_id": "TANK-01",
+    "kind": "dispatch",
+    "volume_l": 50,
+    "status": "registered",
+    "created_at": "2026-12-13T15:03:43.870136+00:00"
+  },
+  "evidence": {
+    "run_id": "s09-member03-evidence-feedbdbfdc4b",
+    "event_id": "s09-rule-07",
+    "observations": [],
+    "raw": {
+      "run_id": "s09-member03-evidence-feedbdbfdc4b",
+      "event_id": "s09-rule-07",
+      "device_id": "TANK-01",
+      "observed_at": "2026-12-13T15:03:43.866416+00:00",
+      "received_at": "2026-12-13T15:03:43.870136+00:00",
+      "raw_payload": {
+        "kind": "dispatch",
+        "run_id": "s09-member03-evidence-feedbdbfdc4b",
+        "status": "registered",
+        "tank_id": "TANK-01",
+        "event_id": "s09-rule-07",
+        "volume_l": 50,
+        "timestamp": "2026-12-13T15:03:43.866397Z",
+        "transaction_id": "TX-DISPATCH-01"
+      }
+    },
+    "sql": [],
+    "movements": {
+      "transactions": [
+        {
+          "transaction_id": "TX-DISPATCH-01",
+          "event_id": "s09-rule-07",
+          "tank_id": "TANK-01",
+          "kind": "dispatch",
+          "volume_l": 50,
+          "status": "registered",
+          "created_at": "2026-12-13T15:03:43.870136+00:00"
+        }
+      ],
+      "discrepancies": []
+    },
+    "trace": []
+  },
+  "note": "Movements are registered through the API, not MQTT telemetry. SQL transaction and discrepancy rows appear in the dashboard."
+}

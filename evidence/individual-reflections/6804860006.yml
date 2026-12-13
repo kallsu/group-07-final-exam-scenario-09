@@ -4,20 +4,24 @@
 student_id: "6804860006"
 reflections:
   - topic: "My implementation contribution"
-    reflection: "I contributed to the US-03 transaction persistence work: the additive S09 schema and TANK-01 seed, receipt and dispatch registration in the repository/service, and the locked tank-balance calculation. The implementation uses the shared tank_balance rule and rejects dispatches above the available balance. The service and schema tests cover transaction constraints, the 100 L receipt, the 550 L balance example, and over-balance rejection. Recorded automated results were 18 focused S09 tests passed and 135 full Python tests passed with 9 skipped. I did not run a live PostgreSQL acceptance flow."
+    reflection: "I contributed to the US-03 transaction persistence work: the additive S09 schema and TANK-01 seed, receipt and dispatch registration in the repository/service, and the locked tank-balance calculation. The implementation uses the shared tank_balance rule and rejects dispatches above the available balance. The service and schema tests cover transaction constraints, the 100 L receipt, the 550 L balance example, and over-balance rejection. Recorded automated results were 18 focused S09 tests passed and 135 full Python tests passed with 9 skipped. I did not run a live PostgreSQL acceptance flow during that earlier work. A later AI-assistant-run local browser check observed the receipt, 550 L balance, dispatch and transaction limits; it does not establish my personal participation."
     evidence_refs:
       - "database/s09.sql"
       - "s09/repository.py"
       - "s09/service.py"
       - "tests/test_s09_schema_contract.py"
       - "tests/test_s09_service.py"
+      - "evidence/member-03-local-20261213/S09-C06-run1.txt"
+      - "evidence/member-03-local-20261213/boundary-results.json"
   - topic: "Technical decisions, testing and learning"
-    reflection: "For US-04, I used the absolute registered-versus-metered volume difference and the strict rule that an alert is raised only when the difference exceeds the threshold; the service tests cover both a 10 L difference over a 5 L threshold and the equal-threshold no-alert boundary. For F-03/US-06, the contract tests reject non-numeric values, and the schema test confirms the typed numeric column. This work highlighted the importance of checking boundary conditions as well as invalid input. I did not perform a live SQL check for absence of raw/typed rows, a corrected-event retry, or live MQTT, API, or browser acceptance."
+    reflection: "For US-04, I used the absolute registered-versus-metered volume difference and the strict rule that an alert is raised only when the difference exceeds the threshold; the service tests cover both a 10 L difference over a 5 L threshold and the equal-threshold no-alert boundary. For F-03/US-06, the contract tests reject non-numeric values, and the schema test confirms the typed numeric column. This work highlighted the importance of checking boundary conditions as well as invalid input. I did not perform a live SQL check for absence of raw/typed rows, a corrected-event retry, or live MQTT, API, or browser acceptance during that earlier work. In a later isolated local run, the AI assistant observed two F-03 rejections and a fresh corrected event; this does not establish that I performed those checks."
     evidence_refs:
       - "s09/service.py"
       - "tests/test_s09_service.py"
       - "tests/test_s09_contracts.py"
       - "tests/test_s09_schema_contract.py"
+      - "evidence/member-03-local-20261213/S09-C25-run1.txt"
+      - "evidence/member-03-local-20261213/boundary-results.json"
 ai_entry_ids:
   - "AI-S09-MEMBER03-EVIDENCE-01"
   - "AI-S09-MEMBER03-BALANCE-02"
@@ -31,4 +35,5 @@ ai_entry_ids:
   - "AI-S09-MEMBER03-GUIDE-STEPS-10"
   - "AI-S09-MEMBER03-MEMBER-GUIDES-11"
   - "AI-S09-MEMBER03-REVIEW-12"
+  - "AI-S09-MEMBER03-LOCAL-EVIDENCE-13"
 integrity_confirmation: true

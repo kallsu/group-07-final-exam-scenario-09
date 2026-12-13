@@ -1,0 +1,15 @@
+TAP version 13
+# Subtest: capture Member 03 boundaries and corrected-event recovery
+ok 1 - capture Member 03 boundaries and corrected-event recovery
+  ---
+  duration_ms: 4039.11025
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4280.880833

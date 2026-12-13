@@ -1,0 +1,418 @@
+{
+  "performer": "AI assistant using Playwright",
+  "broker": "isolated local Docker MQTT broker",
+  "started_utc": "2026-12-13T15:04:53.453Z",
+  "flow_boundaries": [
+    {
+      "sent": {
+        "fixture_id": "S09-X03",
+        "event_id": "s09-boundary-b6460c35-5b74-4f49-ac6f-446f1851fb00",
+        "topic": "128-354/s09/s09-member03-evidence-feedbdbfdc4b/telemetry/TANK-01",
+        "payload": {
+          "event_id": "s09-boundary-b6460c35-5b74-4f49-ac6f-446f1851fb00",
+          "run_id": "s09-member03-evidence-feedbdbfdc4b",
+          "device_id": "TANK-01",
+          "timestamp": "2026-12-13T15:04:54.257179+00:00",
+          "sensor_type": "flow rate L/min",
+          "value": 19,
+          "unit": "L/min",
+          "command": "increase pump speed",
+          "sensor_field": "flow_rate"
+        }
+      },
+      "evidence": {
+        "run_id": "s09-member03-evidence-feedbdbfdc4b",
+        "event_id": "s09-boundary-b6460c35-5b74-4f49-ac6f-446f1851fb00",
+        "observations": [
+          {
+            "topic": "128-354/s09/s09-member03-evidence-feedbdbfdc4b/telemetry/TANK-01",
+            "observed_at": "2026-12-13T15:04:54.257595+00:00",
+            "payload": {
+              "event_id": "s09-boundary-b6460c35-5b74-4f49-ac6f-446f1851fb00",
+              "run_id": "s09-member03-evidence-feedbdbfdc4b",
+              "device_id": "TANK-01",
+              "timestamp": "2026-12-13T15:04:54.257179+00:00",
+              "sensor_type": "flow rate L/min",
+              "value": 19,
+              "unit": "L/min",
+              "command": "increase pump speed",
+              "sensor_field": "flow_rate"
+            }
+          }
+        ],
+        "raw": {
+          "run_id": "s09-member03-evidence-feedbdbfdc4b",
+          "event_id": "s09-boundary-b6460c35-5b74-4f49-ac6f-446f1851fb00",
+          "device_id": "TANK-01",
+          "observed_at": "2026-12-13T15:04:54.257179+00:00",
+          "received_at": "2026-12-13T15:04:54.263225+00:00",
+          "raw_payload": {
+            "unit": "L/min",
+            "value": 19,
+            "run_id": "s09-member03-evidence-feedbdbfdc4b",
+            "command": "increase pump speed",
+            "event_id": "s09-boundary-b6460c35-5b74-4f49-ac6f-446f1851fb00",
+            "device_id": "TANK-01",
+            "timestamp": "2026-12-13T15:04:54.257179+00:00",
+            "sensor_type": "flow rate L/min",
+            "sensor_field": "flow_rate"
+          }
+        },
+        "sql": [
+          {
+            "run_id": "s09-member03-evidence-feedbdbfdc4b",
+            "event_id": "s09-boundary-b6460c35-5b74-4f49-ac6f-446f1851fb00",
+            "tank_id": "TANK-01",
+            "metric": "flow_rate",
+            "numeric_value": 19,
+            "unit": "L/min",
+            "status": "pump_increase_required",
+            "inlet_closed": false,
+            "observed_at": "2026-12-13T15:04:54.257179+00:00"
+          }
+        ],
+        "movements": {
+          "transactions": [],
+          "discrepancies": []
+        },
+        "trace": [
+          {
+            "stage": "persistence",
+            "outcome": "succeeded",
+            "occurred_at": "2026-12-13T15:04:54.279605+00:00",
+            "error_type": null,
+            "safe_message": null
+          }
+        ]
+      }
+    },
+    {
+      "sent": {
+        "fixture_id": "S09-X03",
+        "event_id": "s09-boundary-c7f5459c-d696-49ee-9455-a195ab28ad66",
+        "topic": "128-354/s09/s09-member03-evidence-feedbdbfdc4b/telemetry/TANK-01",
+        "payload": {
+          "event_id": "s09-boundary-c7f5459c-d696-49ee-9455-a195ab28ad66",
+          "run_id": "s09-member03-evidence-feedbdbfdc4b",
+          "device_id": "TANK-01",
+          "timestamp": "2026-12-13T15:04:54.790762+00:00",
+          "sensor_type": "flow rate L/min",
+          "value": 20,
+          "unit": "L/min",
+          "command": "increase pump speed",
+          "sensor_field": "flow_rate"
+        }
+      },
+      "evidence": {
+        "run_id": "s09-member03-evidence-feedbdbfdc4b",
+        "event_id": "s09-boundary-c7f5459c-d696-49ee-9455-a195ab28ad66",
+        "observations": [
+          {
+            "topic": "128-354/s09/s09-member03-evidence-feedbdbfdc4b/telemetry/TANK-01",
+            "observed_at": "2026-12-13T15:04:54.791338+00:00",
+            "payload": {
+              "event_id": "s09-boundary-c7f5459c-d696-49ee-9455-a195ab28ad66",
+              "run_id": "s09-member03-evidence-feedbdbfdc4b",
+              "device_id": "TANK-01",
+              "timestamp": "2026-12-13T15:04:54.790762+00:00",
+              "sensor_type": "flow rate L/min",
+              "value": 20,
+              "unit": "L/min",
+              "command": "increase pump speed",
+              "sensor_field": "flow_rate"
+            }
+          }
+        ],
+        "raw": {
+          "run_id": "s09-member03-evidence-feedbdbfdc4b",
+          "event_id": "s09-boundary-c7f5459c-d696-49ee-9455-a195ab28ad66",
+          "device_id": "TANK-01",
+          "observed_at": "2026-12-13T15:04:54.790762+00:00",
+          "received_at": "2026-12-13T15:04:54.797716+00:00",
+          "raw_payload": {
+            "unit": "L/min",
+            "value": 20,
+            "run_id": "s09-member03-evidence-feedbdbfdc4b",
+            "command": "increase pump speed",
+            "event_id": "s09-boundary-c7f5459c-d696-49ee-9455-a195ab28ad66",
+            "device_id": "TANK-01",
+            "timestamp": "2026-12-13T15:04:54.790762+00:00",
+            "sensor_type": "flow rate L/min",
+            "sensor_field": "flow_rate"
+          }
+        },
+        "sql": [
+          {
+            "run_id": "s09-member03-evidence-feedbdbfdc4b",
+            "event_id": "s09-boundary-c7f5459c-d696-49ee-9455-a195ab28ad66",
+            "tank_id": "TANK-01",
+            "metric": "flow_rate",
+            "numeric_value": 20,
+            "unit": "L/min",
+            "status": "normal",
+            "inlet_closed": false,
+            "observed_at": "2026-12-13T15:04:54.790762+00:00"
+          }
+        ],
+        "movements": {
+          "transactions": [],
+          "discrepancies": []
+        },
+        "trace": [
+          {
+            "stage": "persistence",
+            "outcome": "succeeded",
+            "occurred_at": "2026-12-13T15:04:54.817331+00:00",
+            "error_type": null,
+            "safe_message": null
+          }
+        ]
+      }
+    }
+  ],
+  "transaction_boundaries": [
+    {
+      "transaction": "TX-LIMIT-DISPATCH-500",
+      "volume_l": 500,
+      "http_status": 201,
+      "response": {
+        "run_id": "s09-member03-evidence-feedbdbfdc4b",
+        "transaction_id": "TX-LIMIT-DISPATCH-500",
+        "event_id": "d4a7836d-76d3-4784-8ea4-5df8a7e27933",
+        "tank_id": "TANK-01",
+        "kind": "dispatch",
+        "volume_l": 500,
+        "status": "registered",
+        "created_at": "2026-12-13T15:04:55.781175+00:00"
+      },
+      "saved": true
+    },
+    {
+      "transaction": "TX-LIMIT-DISPATCH-501",
+      "volume_l": 501,
+      "http_status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_input",
+          "message": "dispatch volume exceeds available tank balance"
+        }
+      },
+      "saved": false
+    },
+    {
+      "transaction": "TX-LIMIT-RECEIPT-500",
+      "volume_l": 500,
+      "http_status": 201,
+      "response": {
+        "run_id": "s09-member03-evidence-feedbdbfdc4b",
+        "transaction_id": "TX-LIMIT-RECEIPT-500",
+        "event_id": "9298f501-d7b7-4879-be82-e1be442b7740",
+        "tank_id": "TANK-01",
+        "kind": "receipt",
+        "volume_l": 500,
+        "status": "registered",
+        "created_at": "2026-12-13T15:04:56.395566+00:00"
+      },
+      "saved": true
+    },
+    {
+      "transaction": "TX-LIMIT-RECEIPT-501",
+      "volume_l": 501,
+      "http_status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_input",
+          "message": "receipt volume exceeds tank capacity"
+        }
+      },
+      "saved": false
+    }
+  ],
+  "equal_threshold": {
+    "run_id": "s09-member03-evidence-feedbdbfdc4b",
+    "transaction_id": "TX-01",
+    "event_id": "1f4cb701-27f1-40c4-881d-8a5c67c1b506",
+    "registered_volume_l": 100,
+    "metered_volume_l": 95,
+    "threshold_l": 5,
+    "difference_l": 5,
+    "alert": false,
+    "status": "checked",
+    "created_at": "2026-12-13T15:04:55.431816+00:00"
+  },
+  "corrected_recovery": {
+    "invalid_before": {
+      "case_id": "S09-C25",
+      "broker": "public-broker:1883",
+      "sent": {
+        "fixture_id": "S09-X25",
+        "event_id": "s09-failure-03",
+        "topic": "128-354/s09/s09-member03-evidence-feedbdbfdc4b/telemetry/TANK-01",
+        "payload": {
+          "event_id": "s09-failure-03",
+          "run_id": "s09-member03-evidence-feedbdbfdc4b",
+          "device_id": "TANK-01",
+          "timestamp": "2026-12-13T15:04:57.061579+00:00",
+          "failure": "invalid telemetry",
+          "value": "not-a-number",
+          "unit": "L",
+          "sensor_field": "tank_level"
+        }
+      },
+      "evidence": {
+        "run_id": "s09-member03-evidence-feedbdbfdc4b",
+        "event_id": "s09-failure-03",
+        "observations": [
+          {
+            "topic": "128-354/s09/s09-member03-evidence-feedbdbfdc4b/telemetry/TANK-01",
+            "observed_at": "2026-12-13T15:04:57.061828+00:00",
+            "payload": {
+              "event_id": "s09-failure-03",
+              "run_id": "s09-member03-evidence-feedbdbfdc4b",
+              "device_id": "TANK-01",
+              "timestamp": "2026-12-13T15:04:57.061579+00:00",
+              "failure": "invalid telemetry",
+              "value": "not-a-number",
+              "unit": "L",
+              "sensor_field": "tank_level"
+            }
+          }
+        ],
+        "raw": null,
+        "sql": [],
+        "movements": {
+          "transactions": [],
+          "discrepancies": []
+        },
+        "trace": [
+          {
+            "stage": "validation",
+            "outcome": "rejected",
+            "occurred_at": "2026-12-13T15:04:57.066296+00:00",
+            "error_type": "ContractError",
+            "safe_message": "value must be a finite JSON number"
+          }
+        ]
+      }
+    },
+    "corrected": {
+      "sent": {
+        "fixture_id": "S09-X01",
+        "event_id": "s09-boundary-457734dc-7f13-439d-82bc-ea0cf1777ffc",
+        "topic": "128-354/s09/s09-member03-evidence-feedbdbfdc4b/telemetry/TANK-01",
+        "payload": {
+          "event_id": "s09-boundary-457734dc-7f13-439d-82bc-ea0cf1777ffc",
+          "run_id": "s09-member03-evidence-feedbdbfdc4b",
+          "device_id": "TANK-01",
+          "timestamp": "2026-12-13T15:04:57.155840+00:00",
+          "sensor_type": "tank level L",
+          "value": 850,
+          "unit": "L",
+          "command": "close inlet",
+          "sensor_field": "tank_level"
+        }
+      },
+      "evidence": {
+        "run_id": "s09-member03-evidence-feedbdbfdc4b",
+        "event_id": "s09-boundary-457734dc-7f13-439d-82bc-ea0cf1777ffc",
+        "observations": [
+          {
+            "topic": "128-354/s09/s09-member03-evidence-feedbdbfdc4b/telemetry/TANK-01",
+            "observed_at": "2026-12-13T15:04:57.156186+00:00",
+            "payload": {
+              "event_id": "s09-boundary-457734dc-7f13-439d-82bc-ea0cf1777ffc",
+              "run_id": "s09-member03-evidence-feedbdbfdc4b",
+              "device_id": "TANK-01",
+              "timestamp": "2026-12-13T15:04:57.155840+00:00",
+              "sensor_type": "tank level L",
+              "value": 850,
+              "unit": "L",
+              "command": "close inlet",
+              "sensor_field": "tank_level"
+            }
+          }
+        ],
+        "raw": {
+          "run_id": "s09-member03-evidence-feedbdbfdc4b",
+          "event_id": "s09-boundary-457734dc-7f13-439d-82bc-ea0cf1777ffc",
+          "device_id": "TANK-01",
+          "observed_at": "2026-12-13T15:04:57.155840+00:00",
+          "received_at": "2026-12-13T15:04:57.160370+00:00",
+          "raw_payload": {
+            "unit": "L",
+            "value": 850,
+            "run_id": "s09-member03-evidence-feedbdbfdc4b",
+            "command": "close inlet",
+            "event_id": "s09-boundary-457734dc-7f13-439d-82bc-ea0cf1777ffc",
+            "device_id": "TANK-01",
+            "timestamp": "2026-12-13T15:04:57.155840+00:00",
+            "sensor_type": "tank level L",
+            "sensor_field": "tank_level"
+          }
+        },
+        "sql": [
+          {
+            "run_id": "s09-member03-evidence-feedbdbfdc4b",
+            "event_id": "s09-boundary-457734dc-7f13-439d-82bc-ea0cf1777ffc",
+            "tank_id": "TANK-01",
+            "metric": "tank_level",
+            "numeric_value": 850,
+            "unit": "L",
+            "status": "normal",
+            "inlet_closed": false,
+            "observed_at": "2026-12-13T15:04:57.155840+00:00"
+          }
+        ],
+        "movements": {
+          "transactions": [],
+          "discrepancies": []
+        },
+        "trace": [
+          {
+            "stage": "persistence",
+            "outcome": "succeeded",
+            "occurred_at": "2026-12-13T15:04:57.174266+00:00",
+            "error_type": null,
+            "safe_message": null
+          }
+        ]
+      }
+    },
+    "invalid_after": {
+      "run_id": "s09-member03-evidence-feedbdbfdc4b",
+      "event_id": "s09-failure-03",
+      "observations": [
+        {
+          "topic": "128-354/s09/s09-member03-evidence-feedbdbfdc4b/telemetry/TANK-01",
+          "observed_at": "2026-12-13T15:04:57.061828+00:00",
+          "payload": {
+            "event_id": "s09-failure-03",
+            "run_id": "s09-member03-evidence-feedbdbfdc4b",
+            "device_id": "TANK-01",
+            "timestamp": "2026-12-13T15:04:57.061579+00:00",
+            "failure": "invalid telemetry",
+            "value": "not-a-number",
+            "unit": "L",
+            "sensor_field": "tank_level"
+          }
+        }
+      ],
+      "raw": null,
+      "sql": [],
+      "movements": {
+        "transactions": [],
+        "discrepancies": []
+      },
+      "trace": [
+        {
+          "stage": "validation",
+          "outcome": "rejected",
+          "occurred_at": "2026-12-13T15:04:57.066296+00:00",
+          "error_type": "ContractError",
+          "safe_message": "value must be a finite JSON number"
+        }
+      ]
+    }
+  },
+  "completed_utc": "2026-12-13T15:04:57.491Z"
+}

@@ -1,0 +1,315 @@
+test_900_l_event_has_inlet_closed_status (test_09_ingestion.S09IngestionTests.test_900_l_event_has_inlet_closed_status) ... ok
+test_bad_string_value_is_rejected_without_save (test_09_ingestion.S09IngestionTests.test_bad_string_value_is_rejected_without_save) ... ok
+test_c09_compound_fixture_is_saved_as_two_metrics_under_one_event_id (test_09_ingestion.S09IngestionTests.test_c09_compound_fixture_is_saved_as_two_metrics_under_one_event_id) ... ok
+test_corrected_data_with_fresh_id_is_saved (test_09_ingestion.S09IngestionTests.test_corrected_data_with_fresh_id_is_saved) ... ok
+test_infinite_and_malformed_json_values_are_rejected (test_09_ingestion.S09IngestionTests.test_infinite_and_malformed_json_values_are_rejected) ... ok
+test_invalid_unit_wrong_run_and_timestamp_are_rejected (test_09_ingestion.S09IngestionTests.test_invalid_unit_wrong_run_and_timestamp_are_rejected) ... ok
+test_missing_value_is_rejected_before_save (test_09_ingestion.S09IngestionTests.test_missing_value_is_rejected_before_save) ... ok
+test_observer_captures_telemetry_command_and_state_topics (test_09_ingestion.S09IngestionTests.test_observer_captures_telemetry_command_and_state_topics) ... ok
+test_same_event_id_twice_is_duplicate_and_has_one_effect (test_09_ingestion.S09IngestionTests.test_same_event_id_twice_is_duplicate_and_has_one_effect) ... ok
+test_topic_device_mismatch_is_rejected (test_09_ingestion.S09IngestionTests.test_topic_device_mismatch_is_rejected) ... ok
+test_typed_write_failure_keeps_raw_and_rejects_typed_row (test_09_ingestion.S09IngestionTests.test_typed_write_failure_keeps_raw_and_rejects_typed_row) ... 2026-12-13 22:06:52,541 - ERROR - s09.ingestor - S09 telemetry persistence failed (RuntimeError)
+ok
+test_typed_write_failure_then_fresh_id_is_saved_after_restore (test_09_ingestion.S09IngestionTests.test_typed_write_failure_then_fresh_id_is_saved_after_restore) ... 2026-12-13 22:06:52,541 - ERROR - s09.ingestor - S09 telemetry persistence failed (RuntimeError)
+ok
+test_valid_event_is_normalised_and_saved (test_09_ingestion.S09IngestionTests.test_valid_event_is_normalised_and_saved) ... ok
+test_activation_required_and_db_failure_is_not_success (test_actuator_api.ActuatorApiTests.test_activation_required_and_db_failure_is_not_success) ... 2026-12-13 22:06:52,552 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 503 Service Unavailable"
+2026-12-13 22:06:52,553 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 503 Service Unavailable"
+2026-12-13 22:06:52,554 - ERROR - root - Database request failed: OperationalError
+2026-12-13 22:06:52,554 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 503 Service Unavailable"
+ok
+test_disconnect_reconnect_needs_new_live_report_and_restart_is_unknown (test_actuator_api.ActuatorApiTests.test_disconnect_reconnect_needs_new_live_report_and_restart_is_unknown) ... ok
+test_duplicates_and_old_sequence_do_not_refresh_observed_or_confirm (test_actuator_api.ActuatorApiTests.test_duplicates_and_old_sequence_do_not_refresh_observed_or_confirm) ... ok
+test_http_exact_bool_validation_unknown_sensor_and_unregistered (test_actuator_api.ActuatorApiTests.test_http_exact_bool_validation_unknown_sensor_and_unregistered) ... 2026-12-13 22:06:52,572 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 400 Bad Request"
+2026-12-13 22:06:52,573 - WARNING - root - Invalid request: Invalid value for set_power: expected a JSON boolean
+2026-12-13 22:06:52,573 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 400 Bad Request"
+2026-12-13 22:06:52,574 - WARNING - root - Invalid request: Invalid value for set_power: expected a JSON boolean
+2026-12-13 22:06:52,574 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 400 Bad Request"
+2026-12-13 22:06:52,575 - WARNING - root - Invalid request: Unsupported command for ac1: other
+2026-12-13 22:06:52,575 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 400 Bad Request"
+2026-12-13 22:06:52,576 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 400 Bad Request"
+2026-12-13 22:06:52,577 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/missing/commands "HTTP/1.1 404 Not Found"
+2026-12-13 22:06:52,577 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/t1/commands "HTTP/1.1 400 Bad Request"
+2026-12-13 22:06:52,578 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac2/commands "HTTP/1.1 409 Conflict"
+ok
+test_http_publication_pending_then_correlated_false_observed (test_actuator_api.ActuatorApiTests.test_http_publication_pending_then_correlated_false_observed) ... 2026-12-13 22:06:52,584 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 202 Accepted"
+2026-12-13 22:06:52,585 - INFO - httpx - HTTP Request: GET http://testserver/api/v1/actuators "HTTP/1.1 200 OK"
+ok
+test_invalid_status_and_unregistered_status_have_no_effect (test_actuator_api.ActuatorApiTests.test_invalid_status_and_unregistered_status_have_no_effect) ... ok
+test_lifespan_starts_and_stops_transport (test_actuator_api.ActuatorApiTests.test_lifespan_starts_and_stops_transport) ... ok
+test_live_confirmation_survives_later_publication_ack_failure (test_actuator_api.ActuatorApiTests.test_live_confirmation_survives_later_publication_ack_failure) ... 2026-12-13 22:06:52,605 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 202 Accepted"
+ok
+test_one_inflight_request_even_while_publish_waits (test_actuator_api.ActuatorApiTests.test_one_inflight_request_even_while_publish_waits) ... ok
+test_pending_ten_seconds_then_timeout_late_status_cannot_confirm (test_actuator_api.ActuatorApiTests.test_pending_ten_seconds_then_timeout_late_status_cannot_confirm) ... ok
+test_publication_failure_is_503_and_visible_and_retryable (test_actuator_api.ActuatorApiTests.test_publication_failure_is_503_and_visible_and_retryable) ... 2026-12-13 22:06:52,621 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 503 Service Unavailable"
+ok
+test_report_history_is_bounded_and_recent_duplicates_stay_rejected (test_actuator_api.ActuatorApiTests.test_report_history_is_bounded_and_recent_duplicates_stay_rejected) ... ok
+test_retired_session_cannot_restore_freshness_or_confirm_command (test_actuator_api.ActuatorApiTests.test_retired_session_cannot_restore_freshness_or_confirm_command) ... ok
+test_same_value_heartbeat_wrong_id_wrong_value_never_confirm (test_actuator_api.ActuatorApiTests.test_same_value_heartbeat_wrong_id_wrong_value_never_confirm) ... ok
+test_status_can_win_race_with_publication_ack (test_actuator_api.ActuatorApiTests.test_status_can_win_race_with_publication_ack) ... ok
+test_public_only_lifecycle_and_resubscription (test_actuator_api.ActuatorMqttTests.test_public_only_lifecycle_and_resubscription) ... ok
+test_publish_wait_is_bounded_and_rc_timeout_disconnect_visible (test_actuator_api.ActuatorMqttTests.test_publish_wait_is_bounded_and_rc_timeout_disconnect_visible) ... ok
+test_retained_snapshot_control_telemetry_wrong_topic_are_ignored (test_actuator_api.ActuatorMqttTests.test_retained_snapshot_control_telemetry_wrong_topic_are_ignored) ... ok
+test_connect_and_reconnect_report_off_with_same_session (test_actuators.ActuatorTests.test_connect_and_reconnect_report_off_with_same_session) ... ok
+test_invalid_wrong_topic_and_retained_commands_do_not_apply_or_report (test_actuators.ActuatorTests.test_invalid_wrong_topic_and_retained_commands_do_not_apply_or_report) ... 2026-12-13 22:06:52,648 - WARNING - devices.actuator - Invalid command for ac1
+2026-12-13 22:06:52,648 - WARNING - devices.actuator - Invalid command for ac1
+2026-12-13 22:06:52,648 - WARNING - devices.actuator - Invalid command for ac1
+2026-12-13 22:06:52,648 - WARNING - devices.actuator - Invalid command for ac1
+2026-12-13 22:06:52,648 - WARNING - devices.actuator - Invalid command for ac1
+2026-12-13 22:06:52,648 - WARNING - devices.actuator - Invalid command for ac1
+2026-12-13 22:06:52,648 - WARNING - devices.actuator - Invalid command for ac1
+2026-12-13 22:06:52,648 - WARNING - devices.actuator - Invalid command for ac1
+2026-12-13 22:06:52,648 - WARNING - devices.actuator - Invalid command for ac1
+2026-12-13 22:06:52,648 - WARNING - devices.actuator - Invalid command for ac1
+ok
+test_own_and_shared_registration_lifecycle (test_actuators.ActuatorTests.test_own_and_shared_registration_lifecycle) ... ok
+test_periodic_recovery_and_disconnect (test_actuators.ActuatorTests.test_periodic_recovery_and_disconnect) ... ok
+test_registration_order_and_expiry_gate_commands (test_actuators.ActuatorTests.test_registration_order_and_expiry_gate_commands) ... ok
+test_repeat_commands_false_and_environment_hook (test_actuators.ActuatorTests.test_repeat_commands_false_and_environment_hook) ... ok
+test_runner_stops_all_clients_and_read_only_lease (test_actuators.ActuatorTests.test_runner_stops_all_clients_and_read_only_lease) ... 2026-12-13 22:06:52,650 - INFO - actuators.main - Actuators started: ac1, f1
+ok
+test_six_clients_and_supported_own_types (test_actuators.ActuatorTests.test_six_clients_and_supported_own_types) ... ok
+test_commands_only_enter_via_public_client_and_publish_privately (test_broker_pipeline.BrokerPipelineTests.test_commands_only_enter_via_public_client_and_publish_privately) ... 2026-12-13 22:06:52,651 - INFO - gateway.gateway - Sent command ac1 set_power=True
+ok
+test_distinct_connections_and_subscriptions (test_broker_pipeline.BrokerPipelineTests.test_distinct_connections_and_subscriptions) ... ok
+test_false_telemetry_is_stored_and_malformed_envelope_is_rejected (test_broker_pipeline.BrokerPipelineTests.test_false_telemetry_is_stored_and_malformed_envelope_is_rejected) ... 2026-12-13 22:06:52,652 - INFO - gateway.gateway - Queued telemetry publication event_id=8533f47a-e7e4-4e40-b8d0-3903f3df4d29 device_id=sm1
+ok
+test_invalid_command_is_reported_publicly_without_private_publication (test_broker_pipeline.BrokerPipelineTests.test_invalid_command_is_reported_publicly_without_private_publication) ... ok
+test_invalid_sensor_messages_do_not_cross_broker_boundary (test_broker_pipeline.BrokerPipelineTests.test_invalid_sensor_messages_do_not_cross_broker_boundary) ... 2026-12-13 22:06:52,653 - WARNING - gateway.gateway - Invalid sensor data on my-house/gw/t1/temperature: None
+2026-12-13 22:06:52,653 - WARNING - gateway.gateway - Invalid sensor data on my-house/gw/t1/temperature: []
+2026-12-13 22:06:52,653 - WARNING - gateway.gateway - Invalid sensor data on my-house/gw/t1/temperature: {'sensor_id': 't1', 'value': True, 'unit': 'C', 'timestamp': 1793635200}
+2026-12-13 22:06:52,653 - WARNING - gateway.gateway - Invalid sensor data on my-house/gw/t1/temperature: {'sensor_id': 't2', 'value': 25, 'unit': 'C', 'timestamp': 1793635200}
+2026-12-13 22:06:52,653 - WARNING - gateway.gateway - Invalid sensor data on my-house/gw/t1/temperature: {'sensor_id': 't1', 'value': 25, 'unit': 'C', 'timestamp': 1793635200, 'extra': 1}
+2026-12-13 22:06:52,653 - WARNING - gateway.gateway - Invalid JSON on my-house/gw/t1/temperature
+ok
+test_new_message_has_new_id_but_republishing_envelope_keeps_id (test_broker_pipeline.BrokerPipelineTests.test_new_message_has_new_id_but_republishing_envelope_keeps_id) ... 2026-12-13 22:06:52,654 - INFO - gateway.gateway - Queued telemetry publication event_id=840941ac-16c7-4fa6-8692-9c5aa7417910 device_id=t1
+2026-12-13 22:06:52,654 - INFO - gateway.gateway - Queued telemetry publication event_id=22a486bc-e3c5-45c1-b2ab-6cdd4d5007fd device_id=t1
+2026-12-13 22:06:52,654 - INFO - gateway.gateway - Queued telemetry publication event_id=840941ac-16c7-4fa6-8692-9c5aa7417910 device_id=t1
+ok
+test_public_envelope_flows_through_ingestion_and_duplicate_storage_boundary (test_broker_pipeline.BrokerPipelineTests.test_public_envelope_flows_through_ingestion_and_duplicate_storage_boundary) ... 2026-12-13 22:06:52,654 - INFO - gateway.gateway - Queued telemetry publication event_id=8dda9fd6-90b5-487f-a38f-88ce45f54f31 device_id=t1
+ok
+test_status_and_retained_snapshot_publish_publicly (test_broker_pipeline.BrokerPipelineTests.test_status_and_retained_snapshot_publish_publicly) ... ok
+test_valid_reading_publishes_once_on_public_broker (test_broker_pipeline.BrokerPipelineTests.test_valid_reading_publishes_once_on_public_broker) ... 2026-12-13 22:06:52,655 - INFO - gateway.gateway - Queued telemetry publication event_id=aa91a9cd-c757-47d3-bc3c-95647dac3f43 device_id=t1
+ok
+test_environment_and_actuator_restart_reconciliation (test_environment_feedback.EnvironmentDeliveryTests.test_environment_and_actuator_restart_reconciliation) ... ok
+test_expired_registration_stops_delivery_and_late_success_is_pending (test_environment_feedback.EnvironmentDeliveryTests.test_expired_registration_stops_delivery_and_late_success_is_pending) ... ok
+test_failure_retry_latest_state_and_success_failure_transitions (test_environment_feedback.EnvironmentDeliveryTests.test_failure_retry_latest_state_and_success_failure_transitions) ... 2026-12-13 22:06:52,657 - WARNING - actuators.environment_delivery - Environment delivery failed for ac1: offline
+ok
+test_late_response_cannot_ack_aba_or_newer_value (test_environment_feedback.EnvironmentDeliveryTests.test_late_response_cannot_ack_aba_or_newer_value) ... ok
+test_real_http_adapter_exact_body_and_boundary_validation (test_environment_feedback.EnvironmentDeliveryTests.test_real_http_adapter_exact_body_and_boundary_validation) ... 2026-12-13 22:06:52,689 - INFO - environment.main - HTTP "PUT /actuators/ac1 HTTP/1.1" 200 -
+2026-12-13 22:06:52,690 - INFO - environment.main - HTTP "PUT /actuators/ac1 HTTP/1.1" 400 -
+2026-12-13 22:06:52,691 - INFO - environment.main - HTTP "PUT /actuators/ac1 HTTP/1.1" 400 -
+ok
+test_worker_period_and_bounded_stop (test_environment_feedback.EnvironmentDeliveryTests.test_worker_period_and_bounded_stop) ... ok
+test_ac_room_isolation_elapsed_old_state_and_off_recovery (test_environment_feedback.EnvironmentProfilesTests.test_ac_room_isolation_elapsed_old_state_and_off_recovery) ... ok
+test_duplicates_preserve_partial_ticks_and_ac_limits (test_environment_feedback.EnvironmentProfilesTests.test_duplicates_preserve_partial_ticks_and_ac_limits) ... ok
+test_each_actuator_changes_only_its_assigned_room (test_environment_feedback.EnvironmentProfilesTests.test_each_actuator_changes_only_its_assigned_room) ... ok
+test_fixed_startup_layout_and_idempotent_compatible_post (test_environment_feedback.EnvironmentProfilesTests.test_fixed_startup_layout_and_idempotent_compatible_post) ... ok
+test_two_fans_profiles_limits_fixed_booleans_and_recovery (test_environment_feedback.EnvironmentProfilesTests.test_two_fans_profiles_limits_fixed_booleans_and_recovery) ... ok
+test_failed_disconnect_still_stops_other_subscribers (test_ingestion_shutdown.IngestionShutdownTests.test_failed_disconnect_still_stops_other_subscribers) ... 2026-12-13 22:06:53,199 - WARNING - root - MQTT_HOST missing; using public-broker
+2026-12-13 22:06:53,200 - WARNING - root - Subscriber disconnect failed: OSError
+ok
+test_interrupt_disconnects_and_joins_before_pool_close (test_ingestion_shutdown.IngestionShutdownTests.test_interrupt_disconnects_and_joins_before_pool_close) ... 2026-12-13 22:06:53,205 - WARNING - root - MQTT_HOST missing; using public-broker
+ok
+test_normal_exit_disconnects_and_joins_before_pool_close (test_ingestion_shutdown.IngestionShutdownTests.test_normal_exit_disconnects_and_joins_before_pool_close) ... 2026-12-13 22:06:53,206 - WARNING - root - MQTT_HOST missing; using public-broker
+ok
+test_asgi_response_bytes_are_held_until_audit_commit (test_personal_access_api.PersonalAccessApiTests.test_asgi_response_bytes_are_held_until_audit_commit) ... ok
+test_audit_commit_failure_discards_success_and_all_errors (test_personal_access_api.PersonalAccessApiTests.test_audit_commit_failure_discards_success_and_all_errors) ... ok
+test_duplicate_authorization_header_fails_closed (test_personal_access_api.PersonalAccessApiTests.test_duplicate_authorization_header_fails_closed) ... ok
+test_every_exception_path_is_safe_and_audited_once (test_personal_access_api.PersonalAccessApiTests.test_every_exception_path_is_safe_and_audited_once) ... ok
+test_framework_validation_errors_and_audits_never_echo_values (test_personal_access_api.PersonalAccessApiTests.test_framework_validation_errors_and_audits_never_echo_values) ... ok
+test_full_access_matrix_and_non_enumerating_denials (test_personal_access_api.PersonalAccessApiTests.test_full_access_matrix_and_non_enumerating_denials) ... ok
+test_identity_is_required_before_query_or_request_validation (test_personal_access_api.PersonalAccessApiTests.test_identity_is_required_before_query_or_request_validation) ... ok
+test_pagination_and_server_generated_unique_correlation (test_personal_access_api.PersonalAccessApiTests.test_pagination_and_server_generated_unique_correlation) ... ok
+test_personal_migration_failure_prevents_readiness (test_personal_access_api.PersonalAccessApiTests.test_personal_migration_failure_prevents_readiness) ... ok
+test_public_routes_and_injected_lifecycle_remain_compatible (test_personal_access_api.PersonalAccessApiTests.test_public_routes_and_injected_lifecycle_remain_compatible) ... ok
+test_request_bodies_methods_and_unknown_protected_paths_safe (test_personal_access_api.PersonalAccessApiTests.test_request_bodies_methods_and_unknown_protected_paths_safe) ... ok
+test_revoked_grant_and_scope_effective_on_next_request (test_personal_access_api.PersonalAccessApiTests.test_revoked_grant_and_scope_effective_on_next_request) ... ok
+test_serialization_failure_is_safe_before_any_data_release (test_personal_access_api.PersonalAccessApiTests.test_serialization_failure_is_safe_before_any_data_release) ... ok
+test_unknown_query_spoofing_and_invalid_shapes_are_audited (test_personal_access_api.PersonalAccessApiTests.test_unknown_query_spoofing_and_invalid_shapes_are_audited) ... ok
+test_existing_schema_upgrade_preserves_data_and_revocation (test_personal_access_integration.PersonalAccessIntegrationTests.test_existing_schema_upgrade_preserves_data_and_revocation) ... skipped 'isolated PostgreSQL opt-in'
+test_real_audit_write_failure_discards_fetched_data (test_personal_access_integration.PersonalAccessIntegrationTests.test_real_audit_write_failure_discards_fetched_data) ... skipped 'isolated PostgreSQL opt-in'
+test_real_scoped_http_matrix_and_committed_metadata_audit (test_personal_access_integration.PersonalAccessIntegrationTests.test_real_scoped_http_matrix_and_committed_metadata_audit) ... skipped 'isolated PostgreSQL opt-in'
+test_audit_rejects_values_outside_metadata_allowlists (test_personal_access_policy.PolicyTests.test_audit_rejects_values_outside_metadata_allowlists) ... ok
+test_collections_are_immutable_and_personal_dto_has_no_note (test_personal_access_policy.PolicyTests.test_collections_are_immutable_and_personal_dto_has_no_note) ... ok
+test_grant_alone_does_not_grant_scope (test_personal_access_policy.PolicyTests.test_grant_alone_does_not_grant_scope) ... ok
+test_shared_scope_separate_sensitive_grant (test_personal_access_policy.PolicyTests.test_shared_scope_separate_sensitive_grant) ... ok
+test_failed_seed_rolls_back_ddl_and_version (test_personal_access_repository.PostgreSQLTests.test_failed_seed_rolls_back_ddl_and_version) ... skipped 'isolated PostgreSQL opt-in'
+test_rerun_preserves_revocation_existing_data_and_scopes (test_personal_access_repository.PostgreSQLTests.test_rerun_preserves_revocation_existing_data_and_scopes) ... skipped 'isolated PostgreSQL opt-in'
+test_audit_metadata_and_commit_failure_are_safe (test_personal_access_repository.RepositoryTests.test_audit_metadata_and_commit_failure_are_safe) ... ok
+test_count_and_page_are_scoped_bound_and_minimal (test_personal_access_repository.RepositoryTests.test_count_and_page_are_scoped_bound_and_minimal) ... ok
+test_database_failures_are_safe_and_operations_bounded (test_personal_access_repository.RepositoryTests.test_database_failures_are_safe_and_operations_bounded) ... ok
+test_detail_and_sensitive_scope_both_identifiers_and_grant (test_personal_access_repository.RepositoryTests.test_detail_and_sensitive_scope_both_identifiers_and_grant) ... ok
+test_identity_digest_is_bound_and_does_not_fallback (test_personal_access_repository.RepositoryTests.test_identity_digest_is_bound_and_does_not_fallback) ... ok
+test_invalid_pagination_never_queries (test_personal_access_repository.RepositoryTests.test_invalid_pagination_never_queries) ... ok
+test_fresh_existing_schema_repeated_upgrade_rollback_and_concurrent_insert (test_registration.PostgreSQLRegistrationTests.test_fresh_existing_schema_repeated_upgrade_rollback_and_concurrent_insert) ... skipped 'requires isolated PostgreSQL test URL'
+test_fresh_init_and_upgrade (test_registration.PostgreSQLRegistrationTests.test_fresh_init_and_upgrade) ... skipped 'requires isolated PostgreSQL test URL'
+test_acknowledgement_holds_repository_snapshot_until_state_recorded (test_registration.RegistrationTests.test_acknowledgement_holds_repository_snapshot_until_state_recorded) ... ok
+test_activation_matching_expiry_new_registration_and_restart (test_registration.RegistrationTests.test_activation_matching_expiry_new_registration_and_restart) ... ok
+test_activation_validates_ids_revision_order_and_exact_fields (test_registration.RegistrationTests.test_activation_validates_ids_revision_order_and_exact_fields) ... 2026-12-13 22:06:53,404 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/gateway/activation "HTTP/1.1 400 Bad Request"
+2026-12-13 22:06:53,405 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/gateway/activation "HTTP/1.1 400 Bad Request"
+2026-12-13 22:06:53,406 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/gateway/activation "HTTP/1.1 400 Bad Request"
+2026-12-13 22:06:53,407 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/gateway/activation "HTTP/1.1 400 Bad Request"
+2026-12-13 22:06:53,408 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/gateway/activation "HTTP/1.1 400 Bad Request"
+2026-12-13 22:06:53,409 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/gateway/activation "HTTP/1.1 400 Bad Request"
+2026-12-13 22:06:53,409 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/gateway/activation "HTTP/1.1 404 Not Found"
+2026-12-13 22:06:53,410 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/gateway/activation "HTTP/1.1 409 Conflict"
+ok
+test_concurrent_duplicates_create_one_registration (test_registration.RegistrationTests.test_concurrent_duplicates_create_one_registration) ... ok
+test_db_failure_never_returns_fabricated_empty_snapshot (test_registration.RegistrationTests.test_db_failure_never_returns_fabricated_empty_snapshot) ... 2026-12-13 22:06:53,422 - ERROR - root - Database request failed: OperationalError
+2026-12-13 22:06:53,422 - INFO - httpx - HTTP Request: GET http://testserver/api/v1/registrations/snapshot "HTTP/1.1 503 Service Unavailable"
+ok
+test_duplicate_preserves_timestamp_and_registration_survives_service_restart (test_registration.RegistrationTests.test_duplicate_preserves_timestamp_and_registration_survives_service_restart) ... 2026-12-13 22:06:53,429 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/registrations "HTTP/1.1 201 Created"
+2026-12-13 22:06:53,429 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/registrations "HTTP/1.1 200 OK"
+ok
+test_failed_snapshot_transaction_does_not_extend_activation (test_registration.RegistrationTests.test_failed_snapshot_transaction_does_not_extend_activation) ... ok
+test_fresh_catalogue_and_layout_are_independent_of_registration (test_registration.RegistrationTests.test_fresh_catalogue_and_layout_are_independent_of_registration) ... 2026-12-13 22:06:53,441 - INFO - httpx - HTTP Request: GET http://testserver/api/v1/devices/catalogue "HTTP/1.1 200 OK"
+2026-12-13 22:06:53,441 - INFO - httpx - HTTP Request: GET http://testserver/api/v1/registrations "HTTP/1.1 200 OK"
+2026-12-13 22:06:53,442 - INFO - httpx - HTTP Request: GET http://testserver/api/v1/registrations/snapshot "HTTP/1.1 200 OK"
+ok
+test_invalid_writes_do_not_change_store (test_registration.RegistrationTests.test_invalid_writes_do_not_change_store) ... 2026-12-13 22:06:53,448 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/registrations "HTTP/1.1 400 Bad Request"
+2026-12-13 22:06:53,451 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/registrations "HTTP/1.1 400 Bad Request"
+2026-12-13 22:06:53,452 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/registrations "HTTP/1.1 400 Bad Request"
+2026-12-13 22:06:53,453 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/registrations "HTTP/1.1 400 Bad Request"
+2026-12-13 22:06:53,453 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/registrations "HTTP/1.1 400 Bad Request"
+2026-12-13 22:06:53,454 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/registrations "HTTP/1.1 404 Not Found"
+2026-12-13 22:06:53,455 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/registrations "HTTP/1.1 404 Not Found"
+2026-12-13 22:06:53,455 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/registrations "HTTP/1.1 404 Not Found"
+ok
+test_schema_adapter_uses_transaction_and_additive_sql (test_registration.RegistrationTests.test_schema_adapter_uses_transaction_and_additive_sql) ... ok
+test_startup_upgrade_and_injected_telemetry_remain_usable (test_registration.RegistrationTests.test_startup_upgrade_and_injected_telemetry_remain_usable) ... 2026-12-13 22:06:53,515 - INFO - httpx - HTTP Request: GET http://testserver/api/v1/health "HTTP/1.1 200 OK"
+2026-12-13 22:06:53,516 - INFO - httpx - HTTP Request: GET http://testserver/api/v1/telemetry/latest "HTTP/1.1 200 OK"
+ok
+test_upgrade_retries_are_bounded_and_startup_fails_closed (test_registration.RegistrationTests.test_upgrade_retries_are_bounded_and_startup_fails_closed) ... ok
+test_command_parsers_preserve_legacy_returns_and_exact_types (test_registration_sync.RegistrationSyncTests.test_command_parsers_preserve_legacy_returns_and_exact_types) ... ok
+test_gateway_denies_all_three_paths_before_sync_and_after_expiry (test_registration_sync.RegistrationSyncTests.test_gateway_denies_all_three_paths_before_sync_and_after_expiry) ... 2026-12-13 22:06:53,524 - INFO - gateway.gateway - Queued telemetry publication event_id=2eb36471-9568-4532-85c2-4c77cd166964 device_id=t1
+2026-12-13 22:06:53,524 - INFO - gateway.gateway - Sent command ac1 set_power=False
+ok
+test_invalid_snapshot_cannot_open_gate_and_read_only_never_acks (test_registration_sync.RegistrationSyncTests.test_invalid_snapshot_cannot_open_gate_and_read_only_never_acks) ... 2026-12-13 22:06:53,524 - WARNING - registration_client - Registration synchronisation failed: Invalid registration IDs
+2026-12-13 22:06:53,524 - WARNING - registration_client - Registration synchronisation failed: Invalid registration revision
+2026-12-13 22:06:53,524 - WARNING - registration_client - Registration synchronisation failed: Invalid registration IDs
+2026-12-13 22:06:53,524 - WARNING - registration_client - Registration synchronisation failed: Invalid registration IDs
+2026-12-13 22:06:53,524 - WARNING - registration_client - Registration synchronisation failed: Invalid registration snapshot
+ok
+test_outage_and_failed_ack_never_extend_a_snapshot_lease (test_registration_sync.RegistrationSyncTests.test_outage_and_failed_ack_never_extend_a_snapshot_lease) ... 2026-12-13 22:06:53,524 - WARNING - registration_client - Registration synchronisation failed: backend unavailable
+2026-12-13 22:06:53,524 - WARNING - registration_client - Registration synchronisation failed: ack unavailable
+ok
+test_snapshot_replacement_and_stop_clear_membership (test_registration_sync.RegistrationSyncTests.test_snapshot_replacement_and_stop_clear_membership) ... ok
+test_start_closed_then_snapshot_before_ack_with_fixed_timeouts (test_registration_sync.RegistrationSyncTests.test_start_closed_then_snapshot_before_ack_with_fixed_timeouts) ... ok
+test_status_schema_rejects_invalid_evidence (test_registration_sync.RegistrationSyncTests.test_status_schema_rejects_invalid_evidence) ... ok
+test_boundary_injection_validates_values_and_publishes_fixture (test_s09_api.S09ApiTests.test_boundary_injection_validates_values_and_publishes_fixture) ... 2026-12-13 22:06:53,532 - INFO - httpx - HTTP Request: POST http://testserver/api/testing/fixtures/S09-X01 "HTTP/1.1 200 OK"
+2026-12-13 22:06:53,532 - INFO - httpx - HTTP Request: POST http://testserver/api/testing/fixtures/S09-X01 "HTTP/1.1 400 Bad Request"
+ok
+test_browser_demo_is_operator_only_and_opt_in (test_s09_api.S09ApiTests.test_browser_demo_is_operator_only_and_opt_in) ... 2026-12-13 22:06:53,539 - INFO - httpx - HTTP Request: GET http://testserver/api/testing/demo "HTTP/1.1 404 Not Found"
+2026-12-13 22:06:53,540 - INFO - httpx - HTTP Request: GET http://testserver/api/testing/demo "HTTP/1.1 401 Unauthorized"
+2026-12-13 22:06:53,540 - INFO - httpx - HTTP Request: GET http://testserver/api/testing/demo "HTTP/1.1 403 Forbidden"
+2026-12-13 22:06:53,540 - INFO - httpx - HTTP Request: GET http://testserver/api/testing/demo "HTTP/1.1 200 OK"
+ok
+test_command_returns_accepted_and_is_not_yet_confirmed (test_s09_api.S09ApiTests.test_command_returns_accepted_and_is_not_yet_confirmed) ... 2026-12-13 22:06:53,547 - INFO - httpx - HTTP Request: POST http://testserver/api/devices/INLET-01/commands "HTTP/1.1 202 Accepted"
+ok
+test_dispatch_rejects_invalid_volume_without_persisting (test_s09_api.S09ApiTests.test_dispatch_rejects_invalid_volume_without_persisting) ... 2026-12-13 22:06:53,554 - INFO - httpx - HTTP Request: POST http://testserver/api/transactions/dispatches "HTTP/1.1 400 Bad Request"
+ok
+test_health_and_read_routes (test_s09_api.S09ApiTests.test_health_and_read_routes) ... 2026-12-13 22:06:53,563 - INFO - httpx - HTTP Request: GET http://testserver/api/health "HTTP/1.1 200 OK"
+2026-12-13 22:06:53,563 - INFO - httpx - HTTP Request: GET http://testserver/api/tanks "HTTP/1.1 200 OK"
+2026-12-13 22:06:53,563 - INFO - httpx - HTTP Request: GET http://testserver/api/tanks/TANK-01/telemetry "HTTP/1.1 200 OK"
+2026-12-13 22:06:53,564 - INFO - httpx - HTTP Request: GET http://testserver/api/tanks/TANK-01/balance "HTTP/1.1 200 OK"
+ok
+test_operator_authorisation_for_receipt (test_s09_api.S09ApiTests.test_operator_authorisation_for_receipt) ... 2026-12-13 22:06:53,570 - INFO - httpx - HTTP Request: POST http://testserver/api/transactions/receipts "HTTP/1.1 401 Unauthorized"
+2026-12-13 22:06:53,571 - INFO - httpx - HTTP Request: POST http://testserver/api/transactions/receipts "HTTP/1.1 403 Forbidden"
+2026-12-13 22:06:53,571 - INFO - httpx - HTTP Request: POST http://testserver/api/transactions/receipts "HTTP/1.1 201 Created"
+ok
+test_operator_only_discrepancy_and_command_writes (test_s09_api.S09ApiTests.test_operator_only_discrepancy_and_command_writes) ... 2026-12-13 22:06:53,578 - INFO - httpx - HTTP Request: POST http://testserver/api/transactions/dispatches "HTTP/1.1 201 Created"
+2026-12-13 22:06:53,578 - INFO - httpx - HTTP Request: POST http://testserver/api/discrepancies/compare "HTTP/1.1 403 Forbidden"
+2026-12-13 22:06:53,579 - INFO - httpx - HTTP Request: POST http://testserver/api/devices/INLET-01/commands "HTTP/1.1 403 Forbidden"
+2026-12-13 22:06:53,579 - INFO - httpx - HTTP Request: POST http://testserver/api/discrepancies/compare "HTTP/1.1 201 Created"
+2026-12-13 22:06:53,580 - INFO - httpx - HTTP Request: POST http://testserver/api/discrepancies/compare "HTTP/1.1 201 Created"
+ok
+test_read_failure_is_safe_and_does_not_prevent_recovery (test_s09_api.S09ApiTests.test_read_failure_is_safe_and_does_not_prevent_recovery) ... 2026-12-13 22:06:53,587 - INFO - httpx - HTTP Request: GET http://testserver/api/testing/read-probe/event-1?fail=true "HTTP/1.1 503 Service Unavailable"
+2026-12-13 22:06:53,588 - INFO - httpx - HTTP Request: GET http://testserver/api/testing/read-probe/event-1 "HTTP/1.1 200 OK"
+ok
+test_reset_waits_for_simulator_and_scopes_database (test_s09_api.S09ApiTests.test_reset_waits_for_simulator_and_scopes_database) ... 2026-12-13 22:06:53,595 - INFO - httpx - HTTP Request: POST http://testserver/api/testing/reset "HTTP/1.1 503 Service Unavailable"
+2026-12-13 22:06:53,595 - INFO - httpx - HTTP Request: POST http://testserver/api/testing/reset "HTTP/1.1 200 OK"
+ok
+test_sql_read_error_is_safe_503 (test_s09_api.S09ApiTests.test_sql_read_error_is_safe_503) ... 2026-12-13 22:06:53,602 - INFO - httpx - HTTP Request: GET http://testserver/api/health "HTTP/1.1 503 Service Unavailable"
+ok
+test_compound_fixture_retains_one_source_id_for_both_metrics (test_s09_contracts.S09ContractTests.test_compound_fixture_retains_one_source_id_for_both_metrics) ... ok
+test_invalid_units_and_run_scope_are_rejected (test_s09_contracts.S09ContractTests.test_invalid_units_and_run_scope_are_rejected) ... ok
+test_missing_invalid_and_non_finite_values_are_rejected (test_s09_contracts.S09ContractTests.test_missing_invalid_and_non_finite_values_are_rejected) ... ok
+test_valid_fixture_preserves_text_event_id_and_utc_timestamp (test_s09_contracts.S09ContractTests.test_valid_fixture_preserves_text_event_id_and_utc_timestamp) ... ok
+test_inlet_attempt_is_explicit_and_scoped (test_s09_demo.FixturePayloadTests.test_inlet_attempt_is_explicit_and_scoped) ... ok
+test_invalid_variants_preserve_identity (test_s09_demo.FixturePayloadTests.test_invalid_variants_preserve_identity) ... ok
+test_duplicate_delivery_is_traced_without_rewriting (test_s09_ingestion.S09IngestionTests.test_duplicate_delivery_is_traced_without_rewriting) ... ok
+test_invalid_numeric_event_is_rejected_before_persistence_with_safe_reason (test_s09_ingestion.S09IngestionTests.test_invalid_numeric_event_is_rejected_before_persistence_with_safe_reason) ... ok
+test_mismatched_topic_is_rejected_before_persistence (test_s09_ingestion.S09IngestionTests.test_mismatched_topic_is_rejected_before_persistence) ... ok
+test_valid_event_is_persisted_and_traced (test_s09_ingestion.S09IngestionTests.test_valid_event_is_persisted_and_traced) ... ok
+test_low_flow_under_safety_pressure_does_not_request_pump_increase (test_s09_repository.TelemetryStatusTests.test_low_flow_under_safety_pressure_does_not_request_pump_increase) ... ok
+test_low_flow_without_safety_pressure_still_requests_pump_increase (test_s09_repository.TelemetryStatusTests.test_low_flow_without_safety_pressure_still_requests_pump_increase) ... ok
+test_all_four_commands_return_expected_state_and_effect (test_s09_rules.S09RuleTests.test_all_four_commands_return_expected_state_and_effect) ... ok
+test_balance_example_is_550_l (test_s09_rules.S09RuleTests.test_balance_example_is_550_l) ... ok
+test_combined_safety_closes_both_valves_and_stops_flow (test_s09_rules.S09RuleTests.test_combined_safety_closes_both_valves_and_stops_flow) ... ok
+test_discrepancy_10_exceeds_5 (test_s09_rules.S09RuleTests.test_discrepancy_10_exceeds_5) ... ok
+test_discrepancy_equal_to_threshold_is_not_alert (test_s09_rules.S09RuleTests.test_discrepancy_equal_to_threshold_is_not_alert) ... ok
+test_flow_boundary_is_strictly_below_20 (test_s09_rules.S09RuleTests.test_flow_boundary_is_strictly_below_20) ... ok
+test_inlet_level_boundary_is_greater_or_equal_900 (test_s09_rules.S09RuleTests.test_inlet_level_boundary_is_greater_or_equal_900) ... ok
+test_negative_balance_is_rejected (test_s09_rules.S09RuleTests.test_negative_balance_is_rejected) ... ok
+test_pressure_boundary_is_strictly_above_300 (test_s09_rules.S09RuleTests.test_pressure_boundary_is_strictly_above_300) ... ok
+test_temperature_boundary_is_strictly_above_40 (test_s09_rules.S09RuleTests.test_temperature_boundary_is_strictly_above_40) ... ok
+test_fixture_is_stamped_with_the_active_run_and_utc_timestamp (test_s09_run_case.S09RunCaseTests.test_fixture_is_stamped_with_the_active_run_and_utc_timestamp) ... ok
+test_unknown_fixture_id_is_reported (test_s09_run_case.S09RunCaseTests.test_unknown_fixture_id_is_reported) ... ok
+test_event_ids_are_text_and_source_ids_are_preserved (test_s09_schema_contract.S09SchemaContractTests.test_event_ids_are_text_and_source_ids_are_preserved) ... ok
+test_initial_tank_is_synthetic_and_seeded_once (test_s09_schema_contract.S09SchemaContractTests.test_initial_tank_is_synthetic_and_seeded_once) ... ok
+test_metric_units_and_transaction_idempotency_are_constrained (test_s09_schema_contract.S09SchemaContractTests.test_metric_units_and_transaction_idempotency_are_constrained) ... ok
+test_s09_tables_are_additive (test_s09_schema_contract.S09SchemaContractTests.test_s09_tables_are_additive) ... ok
+test_command_acceptance_and_state_confirmation_are_separate (test_s09_service.S09ServiceTests.test_command_acceptance_and_state_confirmation_are_separate) ... ok
+test_discrepancy_alerts_only_when_difference_exceeds_threshold (test_s09_service.S09ServiceTests.test_discrepancy_alerts_only_when_difference_exceeds_threshold) ... ok
+test_discrepancy_rejects_non_numeric_and_negative_values (test_s09_service.S09ServiceTests.test_discrepancy_rejects_non_numeric_and_negative_values) ... ok
+test_discrepancy_requires_matching_dispatch (test_s09_service.S09ServiceTests.test_discrepancy_requires_matching_dispatch) ... ok
+test_duplicate_transaction_and_over_balance_dispatch_are_rejected (test_s09_service.S09ServiceTests.test_duplicate_transaction_and_over_balance_dispatch_are_rejected) ... ok
+test_invalid_transaction_amounts_are_rejected (test_s09_service.S09ServiceTests.test_invalid_transaction_amounts_are_rejected) ... ok
+test_mismatched_state_cannot_confirm_command (test_s09_service.S09ServiceTests.test_mismatched_state_cannot_confirm_command) ... ok
+test_publish_failure_is_not_reported_as_confirmed (test_s09_service.S09ServiceTests.test_publish_failure_is_not_reported_as_confirmed) ... ok
+test_receipt_and_dispatch_balance_is_opening_plus_receipts_minus_dispatches (test_s09_service.S09ServiceTests.test_receipt_and_dispatch_balance_is_opening_plus_receipts_minus_dispatches) ... ok
+test_receipt_cannot_exceed_tank_capacity (test_s09_service.S09ServiceTests.test_receipt_cannot_exceed_tank_capacity) ... ok
+test_c09_compound_input_updates_both_process_values (test_s09_simulator.S09SimulatorTests.test_c09_compound_input_updates_both_process_values) ... ok
+test_close_inlet_reports_correlated_state_and_clamps_later_level (test_s09_simulator.S09SimulatorTests.test_close_inlet_reports_correlated_state_and_clamps_later_level) ... 2026-12-13 22:06:53,645 - INFO - s09.simulator - S09 device command reported command_id=cmd-01 actuator=INLET-01 state=closed
+ok
+test_actual_images_import_shared_modules_and_find_upgrade_sql (test_stack_contract.StackContractTests.test_actual_images_import_shared_modules_and_find_upgrade_sql) ... skipped 'Opt in with STACK_TEST_RUNTIME=1'
+test_actual_stack_health_and_packaged_frontend (test_stack_contract.StackContractTests.test_actual_stack_health_and_packaged_frontend) ... skipped 'Opt in with STACK_TEST_RUNTIME=1'
+test_acyclic_startup_and_registration_independent_health (test_stack_contract.StackContractTests.test_acyclic_startup_and_registration_independent_health) ... ok
+test_network_boundaries_and_build_context (test_stack_contract.StackContractTests.test_network_boundaries_and_build_context) ... ok
+test_protected_sql_and_safe_server_logging_are_packaged (test_stack_contract.StackContractTests.test_protected_sql_and_safe_server_logging_are_packaged) ... ok
+test_s09_api_is_available_to_the_frontend (test_stack_contract.StackContractTests.test_s09_api_is_available_to_the_frontend) ... ok
+test_s09_external_overlay_uses_one_public_broker_and_run_id (test_stack_contract.StackContractTests.test_s09_external_overlay_uses_one_public_broker_and_run_id) ... ok
+test_s09_frontend_upstreams_are_compose_services (test_stack_contract.StackContractTests.test_s09_frontend_upstreams_are_compose_services) ... ok
+test_additional_individual_record_rejected (test_submission_contract.SubmissionContractTests.test_additional_individual_record_rejected) ... ok
+test_cost_difference_uses_prototype_minus_baseline (test_submission_contract.SubmissionContractTests.test_cost_difference_uses_prototype_minus_baseline) ... ok
+test_cross_revision_records_rejected (test_submission_contract.SubmissionContractTests.test_cross_revision_records_rejected) ... ok
+test_duplicate_story_rejected (test_submission_contract.SubmissionContractTests.test_duplicate_story_rejected) ... ok
+test_duplicate_yaml_key_rejected (test_submission_contract.SubmissionContractTests.test_duplicate_yaml_key_rejected) ... ok
+test_escaping_evidence_path_rejected (test_submission_contract.SubmissionContractTests.test_escaping_evidence_path_rejected) ... ok
+test_examples_and_authored_fixture (test_submission_contract.SubmissionContractTests.test_examples_and_authored_fixture) ... ok
+test_unmeasured_cost_timings_and_difference_may_be_null (test_submission_contract.SubmissionContractTests.test_unmeasured_cost_timings_and_difference_may_be_null) ... ok
+test_unquoted_student_id_rejected (test_submission_contract.SubmissionContractTests.test_unquoted_student_id_rejected) ... ok
+test_wrong_cost_requirement_rejected (test_submission_contract.SubmissionContractTests.test_wrong_cost_requirement_rejected) ... ok
+test_wrong_scenario_rejected (test_submission_contract.SubmissionContractTests.test_wrong_scenario_rejected) ... ok
+test_wrong_story_rejected (test_submission_contract.SubmissionContractTests.test_wrong_story_rejected) ... ok
+test_zip_exclusion_policy (test_submission_contract.SubmissionContractTests.test_zip_exclusion_policy) ... ok
+test_zip_uses_committed_blobs_despite_export_and_line_endings (test_submission_contract.SubmissionContractTests.test_zip_uses_committed_blobs_despite_export_and_line_endings) ... hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+warning: in the working copy of '.gitattributes', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'ignored.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'substituted.txt', LF will be replaced by CRLF the next time Git touches it
+ok
+
+----------------------------------------------------------------------
+Ran 184 tests in 2.315s
+
+OK (skipped=9)

@@ -1,0 +1,131 @@
+..........2026-12-13 22:01:55,855 - ERROR - s09.ingestor - S09 telemetry persistence failed (RuntimeError)
+.2026-12-13 22:01:55,855 - ERROR - s09.ingestor - S09 telemetry persistence failed (RuntimeError)
+..2026-12-13 22:01:55,864 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 503 Service Unavailable"
+2026-12-13 22:01:55,865 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 503 Service Unavailable"
+2026-12-13 22:01:55,866 - ERROR - root - Database request failed: OperationalError
+2026-12-13 22:01:55,866 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 503 Service Unavailable"
+...2026-12-13 22:01:55,883 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 400 Bad Request"
+2026-12-13 22:01:55,883 - WARNING - root - Invalid request: Invalid value for set_power: expected a JSON boolean
+2026-12-13 22:01:55,884 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 400 Bad Request"
+2026-12-13 22:01:55,884 - WARNING - root - Invalid request: Invalid value for set_power: expected a JSON boolean
+2026-12-13 22:01:55,884 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 400 Bad Request"
+2026-12-13 22:01:55,885 - WARNING - root - Invalid request: Unsupported command for ac1: other
+2026-12-13 22:01:55,885 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 400 Bad Request"
+2026-12-13 22:01:55,886 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 400 Bad Request"
+2026-12-13 22:01:55,887 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/missing/commands "HTTP/1.1 404 Not Found"
+2026-12-13 22:01:55,887 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/t1/commands "HTTP/1.1 400 Bad Request"
+2026-12-13 22:01:55,888 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac2/commands "HTTP/1.1 409 Conflict"
+.2026-12-13 22:01:55,894 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 202 Accepted"
+2026-12-13 22:01:55,895 - INFO - httpx - HTTP Request: GET http://testserver/api/v1/actuators "HTTP/1.1 200 OK"
+...2026-12-13 22:01:55,911 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 202 Accepted"
+...2026-12-13 22:01:55,927 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/actuators/ac1/commands "HTTP/1.1 503 Service Unavailable"
+.........2026-12-13 22:01:55,951 - WARNING - devices.actuator - Invalid command for ac1
+2026-12-13 22:01:55,951 - WARNING - devices.actuator - Invalid command for ac1
+2026-12-13 22:01:55,951 - WARNING - devices.actuator - Invalid command for ac1
+2026-12-13 22:01:55,951 - WARNING - devices.actuator - Invalid command for ac1
+2026-12-13 22:01:55,951 - WARNING - devices.actuator - Invalid command for ac1
+2026-12-13 22:01:55,951 - WARNING - devices.actuator - Invalid command for ac1
+2026-12-13 22:01:55,951 - WARNING - devices.actuator - Invalid command for ac1
+2026-12-13 22:01:55,951 - WARNING - devices.actuator - Invalid command for ac1
+2026-12-13 22:01:55,951 - WARNING - devices.actuator - Invalid command for ac1
+2026-12-13 22:01:55,951 - WARNING - devices.actuator - Invalid command for ac1
+.....2026-12-13 22:01:55,953 - INFO - actuators.main - Actuators started: ac1, f1
+..2026-12-13 22:01:55,953 - INFO - gateway.gateway - Sent command ac1 set_power=True
+..2026-12-13 22:01:55,954 - INFO - gateway.gateway - Queued telemetry publication event_id=aafdd08f-327f-4f61-95de-08291194450a device_id=sm1
+..2026-12-13 22:01:55,955 - WARNING - gateway.gateway - Invalid sensor data on my-house/gw/t1/temperature: None
+2026-12-13 22:01:55,955 - WARNING - gateway.gateway - Invalid sensor data on my-house/gw/t1/temperature: []
+2026-12-13 22:01:55,955 - WARNING - gateway.gateway - Invalid sensor data on my-house/gw/t1/temperature: {'sensor_id': 't1', 'value': True, 'unit': 'C', 'timestamp': 1793635200}
+2026-12-13 22:01:55,955 - WARNING - gateway.gateway - Invalid sensor data on my-house/gw/t1/temperature: {'sensor_id': 't2', 'value': 25, 'unit': 'C', 'timestamp': 1793635200}
+2026-12-13 22:01:55,955 - WARNING - gateway.gateway - Invalid sensor data on my-house/gw/t1/temperature: {'sensor_id': 't1', 'value': 25, 'unit': 'C', 'timestamp': 1793635200, 'extra': 1}
+2026-12-13 22:01:55,955 - WARNING - gateway.gateway - Invalid JSON on my-house/gw/t1/temperature
+.2026-12-13 22:01:55,956 - INFO - gateway.gateway - Queued telemetry publication event_id=998a3103-c5a2-4ba9-82ac-8c177a02747a device_id=t1
+2026-12-13 22:01:55,956 - INFO - gateway.gateway - Queued telemetry publication event_id=0a754b5f-902f-438e-8abc-37a312fcdf87 device_id=t1
+2026-12-13 22:01:55,956 - INFO - gateway.gateway - Queued telemetry publication event_id=998a3103-c5a2-4ba9-82ac-8c177a02747a device_id=t1
+.2026-12-13 22:01:55,956 - INFO - gateway.gateway - Queued telemetry publication event_id=ef7d28fe-7056-49d4-9c98-280c7473fd5a device_id=t1
+..2026-12-13 22:01:55,957 - INFO - gateway.gateway - Queued telemetry publication event_id=c7651909-fb58-4ff6-b846-d773383b9143 device_id=t1
+...2026-12-13 22:01:55,959 - WARNING - actuators.environment_delivery - Environment delivery failed for ac1: offline
+..2026-12-13 22:01:55,983 - INFO - environment.main - HTTP "PUT /actuators/ac1 HTTP/1.1" 200 -
+2026-12-13 22:01:55,984 - INFO - environment.main - HTTP "PUT /actuators/ac1 HTTP/1.1" 400 -
+2026-12-13 22:01:55,984 - INFO - environment.main - HTTP "PUT /actuators/ac1 HTTP/1.1" 400 -
+.......2026-12-13 22:01:56,491 - WARNING - root - MQTT_HOST missing; using public-broker
+2026-12-13 22:01:56,492 - WARNING - root - Subscriber disconnect failed: OSError
+.2026-12-13 22:01:56,497 - WARNING - root - MQTT_HOST missing; using public-broker
+.2026-12-13 22:01:56,499 - WARNING - root - MQTT_HOST missing; using public-broker
+...............sss....ss......ss..2026-12-13 22:01:56,690 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/gateway/activation "HTTP/1.1 400 Bad Request"
+2026-12-13 22:01:56,690 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/gateway/activation "HTTP/1.1 400 Bad Request"
+2026-12-13 22:01:56,691 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/gateway/activation "HTTP/1.1 400 Bad Request"
+2026-12-13 22:01:56,692 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/gateway/activation "HTTP/1.1 400 Bad Request"
+2026-12-13 22:01:56,693 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/gateway/activation "HTTP/1.1 400 Bad Request"
+2026-12-13 22:01:56,694 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/gateway/activation "HTTP/1.1 400 Bad Request"
+2026-12-13 22:01:56,694 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/gateway/activation "HTTP/1.1 404 Not Found"
+2026-12-13 22:01:56,695 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/gateway/activation "HTTP/1.1 409 Conflict"
+..2026-12-13 22:01:56,707 - ERROR - root - Database request failed: OperationalError
+2026-12-13 22:01:56,708 - INFO - httpx - HTTP Request: GET http://testserver/api/v1/registrations/snapshot "HTTP/1.1 503 Service Unavailable"
+.2026-12-13 22:01:56,713 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/registrations "HTTP/1.1 201 Created"
+2026-12-13 22:01:56,714 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/registrations "HTTP/1.1 200 OK"
+..2026-12-13 22:01:56,725 - INFO - httpx - HTTP Request: GET http://testserver/api/v1/devices/catalogue "HTTP/1.1 200 OK"
+2026-12-13 22:01:56,726 - INFO - httpx - HTTP Request: GET http://testserver/api/v1/registrations "HTTP/1.1 200 OK"
+2026-12-13 22:01:56,727 - INFO - httpx - HTTP Request: GET http://testserver/api/v1/registrations/snapshot "HTTP/1.1 200 OK"
+.2026-12-13 22:01:56,733 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/registrations "HTTP/1.1 400 Bad Request"
+2026-12-13 22:01:56,735 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/registrations "HTTP/1.1 400 Bad Request"
+2026-12-13 22:01:56,736 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/registrations "HTTP/1.1 400 Bad Request"
+2026-12-13 22:01:56,737 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/registrations "HTTP/1.1 400 Bad Request"
+2026-12-13 22:01:56,738 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/registrations "HTTP/1.1 400 Bad Request"
+2026-12-13 22:01:56,738 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/registrations "HTTP/1.1 404 Not Found"
+2026-12-13 22:01:56,739 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/registrations "HTTP/1.1 404 Not Found"
+2026-12-13 22:01:56,740 - INFO - httpx - HTTP Request: POST http://testserver/api/v1/registrations "HTTP/1.1 404 Not Found"
+..2026-12-13 22:01:56,792 - INFO - httpx - HTTP Request: GET http://testserver/api/v1/health "HTTP/1.1 200 OK"
+2026-12-13 22:01:56,793 - INFO - httpx - HTTP Request: GET http://testserver/api/v1/telemetry/latest "HTTP/1.1 200 OK"
+...2026-12-13 22:01:56,800 - INFO - gateway.gateway - Queued telemetry publication event_id=f7fa3e59-6df4-4563-bee7-f552e23cc4b8 device_id=t1
+2026-12-13 22:01:56,800 - INFO - gateway.gateway - Sent command ac1 set_power=False
+.2026-12-13 22:01:56,800 - WARNING - registration_client - Registration synchronisation failed: Invalid registration IDs
+2026-12-13 22:01:56,800 - WARNING - registration_client - Registration synchronisation failed: Invalid registration revision
+2026-12-13 22:01:56,800 - WARNING - registration_client - Registration synchronisation failed: Invalid registration IDs
+2026-12-13 22:01:56,800 - WARNING - registration_client - Registration synchronisation failed: Invalid registration IDs
+2026-12-13 22:01:56,800 - WARNING - registration_client - Registration synchronisation failed: Invalid registration snapshot
+.2026-12-13 22:01:56,801 - WARNING - registration_client - Registration synchronisation failed: backend unavailable
+2026-12-13 22:01:56,801 - WARNING - registration_client - Registration synchronisation failed: ack unavailable
+....2026-12-13 22:01:56,808 - INFO - httpx - HTTP Request: POST http://testserver/api/testing/fixtures/S09-X01 "HTTP/1.1 200 OK"
+2026-12-13 22:01:56,809 - INFO - httpx - HTTP Request: POST http://testserver/api/testing/fixtures/S09-X01 "HTTP/1.1 400 Bad Request"
+.2026-12-13 22:01:56,816 - INFO - httpx - HTTP Request: GET http://testserver/api/testing/demo "HTTP/1.1 404 Not Found"
+2026-12-13 22:01:56,816 - INFO - httpx - HTTP Request: GET http://testserver/api/testing/demo "HTTP/1.1 401 Unauthorized"
+2026-12-13 22:01:56,817 - INFO - httpx - HTTP Request: GET http://testserver/api/testing/demo "HTTP/1.1 403 Forbidden"
+2026-12-13 22:01:56,817 - INFO - httpx - HTTP Request: GET http://testserver/api/testing/demo "HTTP/1.1 200 OK"
+.2026-12-13 22:01:56,824 - INFO - httpx - HTTP Request: POST http://testserver/api/devices/INLET-01/commands "HTTP/1.1 202 Accepted"
+.2026-12-13 22:01:56,830 - INFO - httpx - HTTP Request: POST http://testserver/api/transactions/dispatches "HTTP/1.1 400 Bad Request"
+.2026-12-13 22:01:56,839 - INFO - httpx - HTTP Request: GET http://testserver/api/health "HTTP/1.1 200 OK"
+2026-12-13 22:01:56,839 - INFO - httpx - HTTP Request: GET http://testserver/api/tanks "HTTP/1.1 200 OK"
+2026-12-13 22:01:56,840 - INFO - httpx - HTTP Request: GET http://testserver/api/tanks/TANK-01/telemetry "HTTP/1.1 200 OK"
+2026-12-13 22:01:56,840 - INFO - httpx - HTTP Request: GET http://testserver/api/tanks/TANK-01/balance "HTTP/1.1 200 OK"
+.2026-12-13 22:01:56,847 - INFO - httpx - HTTP Request: POST http://testserver/api/transactions/receipts "HTTP/1.1 401 Unauthorized"
+2026-12-13 22:01:56,847 - INFO - httpx - HTTP Request: POST http://testserver/api/transactions/receipts "HTTP/1.1 403 Forbidden"
+2026-12-13 22:01:56,848 - INFO - httpx - HTTP Request: POST http://testserver/api/transactions/receipts "HTTP/1.1 201 Created"
+.2026-12-13 22:01:56,854 - INFO - httpx - HTTP Request: POST http://testserver/api/transactions/dispatches "HTTP/1.1 201 Created"
+2026-12-13 22:01:56,855 - INFO - httpx - HTTP Request: POST http://testserver/api/discrepancies/compare "HTTP/1.1 403 Forbidden"
+2026-12-13 22:01:56,855 - INFO - httpx - HTTP Request: POST http://testserver/api/devices/INLET-01/commands "HTTP/1.1 403 Forbidden"
+2026-12-13 22:01:56,856 - INFO - httpx - HTTP Request: POST http://testserver/api/discrepancies/compare "HTTP/1.1 201 Created"
+2026-12-13 22:01:56,856 - INFO - httpx - HTTP Request: POST http://testserver/api/discrepancies/compare "HTTP/1.1 201 Created"
+.2026-12-13 22:01:56,863 - INFO - httpx - HTTP Request: GET http://testserver/api/testing/read-probe/event-1?fail=true "HTTP/1.1 503 Service Unavailable"
+2026-12-13 22:01:56,863 - INFO - httpx - HTTP Request: GET http://testserver/api/testing/read-probe/event-1 "HTTP/1.1 200 OK"
+.2026-12-13 22:01:56,870 - INFO - httpx - HTTP Request: POST http://testserver/api/testing/reset "HTTP/1.1 503 Service Unavailable"
+2026-12-13 22:01:56,871 - INFO - httpx - HTTP Request: POST http://testserver/api/testing/reset "HTTP/1.1 200 OK"
+.2026-12-13 22:01:56,878 - INFO - httpx - HTTP Request: GET http://testserver/api/health "HTTP/1.1 503 Service Unavailable"
+........................................2026-12-13 22:01:56,920 - INFO - s09.simulator - S09 device command reported command_id=cmd-01 actuator=INLET-01 state=closed
+.ss...................hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+warning: in the working copy of '.gitattributes', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'ignored.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'substituted.txt', LF will be replaced by CRLF the next time Git touches it
+.
+----------------------------------------------------------------------
+Ran 184 tests in 2.039s
+
+OK (skipped=9)

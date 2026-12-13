@@ -42,6 +42,9 @@ cases:
       s09-failure-03 through python -m s09.run_case S09-C25. SQL lookup returned
       zero raw and zero typed rows. Publishing corrected event
       s09-failure-03-corrected produced one raw row and one typed row.
+      On 2026-12-13 the AI assistant separately ran the browser case twice on
+      isolated local run s09-member03-evidence-feedbdbfdc4b. Both showed the
+      string not-a-number, a validation rejection, null raw and zero typed rows.
     diagnosis: >-
       normalise_telemetry rejects a string numeric field before raw or typed
       storage. The live corrected event confirmed that the write path recovered
@@ -50,7 +53,10 @@ cases:
       The live invalid publish was followed by a fresh corrected event. The
       invalid event remained absent from raw and typed SQL, while the corrected
       event had one row in each store.
-    evidence_refs: ["s09/contracts.py", "tests/test_s09_contracts.py", "fixtures/scenario-cases.yml"]
+      In the later assistant-run local check, a fresh 850 L boundary event was
+      observed and stored in raw and typed SQL; the invalid event remained
+      absent. These are local results, not public-broker verification.
+    evidence_refs: ["s09/contracts.py", "tests/test_s09_contracts.py", "fixtures/scenario-cases.yml", "evidence/member-03-local-20261213/S09-C25-run1.txt", "evidence/member-03-local-20261213/S09-C25-run2.txt", "evidence/member-03-local-20261213/boundary-results.json"]
   - id: "F-04"
     student_id: "6704864036"
     trigger: "S09-C26 / S09-X26: Interrupt SQL history reads while a known event is stored."
