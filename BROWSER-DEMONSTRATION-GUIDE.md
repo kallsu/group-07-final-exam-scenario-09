@@ -7,7 +7,7 @@ demonstration; no fixture, MQTT or SQL terminal commands are needed.
 The tank, readings, devices and transactions are **synthetic only**. Never use
 real customer data, real equipment or real credentials.
 
-## 1. Team responsibilities
+## 1. Team responsibilitie
 
 The workstreams and failure leads below follow the existing
 [scenario](SCENARIO.md#workstreams), [failure runbook](integration/FAILURE_RUNBOOK.md)
