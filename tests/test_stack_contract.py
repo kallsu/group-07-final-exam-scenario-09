@@ -129,7 +129,7 @@ class StackContractTests(unittest.TestCase):
         )
 
         ingestion = self.services["s09-ingestion"]
-        self.assertEqual(ingestion["command"], ["python", "-m", "s09.ingestion"])
+        self.assertEqual(ingestion["command"], ["python", "-m", "s09.ingestor"])
         self.assertEqual(ingestion["environment"]["S09_MQTT_HOST"], "public-broker")
         self.assertEqual(
             s09_api["environment"]["S09_RUN_ID"],
@@ -162,7 +162,7 @@ class StackContractTests(unittest.TestCase):
             "backend": "from app.data.registration_repository import RegistrationRepository; import app.data.actuator_mqtt; import configurations.device_registry,mqtt_connection; from s09.repository import S09Repository; from s09.service import S09Service; from pathlib import Path; assert all(Path('/app/database/' + name).is_file() for name in ('registration.sql', 'personal_access.sql', 's09.sql'))",
             "s09-api": "import s09.api",
             "s09-simulator": "import s09.simulator",
-            "s09-ingestion": "import s09.ingestion",
+            "s09-ingestion": "import s09.ingestor",
             "gateway": "import gateway.main,registration_client,configurations.room_layout,mqtt_connection",
             "environment": "import environment.main,configurations.room_layout",
             "sensors": "import sensors.main,configurations.device_registry",

@@ -72,19 +72,19 @@ Report the observed result regardless of whether the prototype demonstrates an i
 
 | Field | Value |
 |---|---|
-| Execution date | Pending |
-| Tested Git commit | Pending |
-| Operator identifier | Pending |
-| Stopwatch method | Pending |
-| Trial order | Pending |
-| Manual elapsed time (s) | null |
-| Manual observed answer | Pending |
-| Prototype elapsed time (s) | null |
-| Prototype observed answer | Pending |
-| Difference (s) | null |
-| Evidence paths | Pending |
+| Execution date | 2026-12-13 |
+| Tested Git commit | 0616f29f6885af8420536c598508d636345d37e9 (local candidate; not merged to main) |
+| Operator identifier | Phone Myat Htut (user-reported) |
+| Stopwatch method | Same browser-based stopwatch for both; full task from presentation to correct answer (user-reported) |
+| Trial order | Pending confirmation |
+| Manual elapsed time (s) | 0.4 |
+| Manual observed answer | TX-01 has a 10 L discrepancy alert (user-reported) |
+| Prototype elapsed time (s) | 0.6 |
+| Prototype observed answer | TX-01 has a 10 L discrepancy alert |
+| Difference (s) | +0.2 (prototype slower) |
+| Evidence paths | Prototype result screenshot shared in chat; stopwatch/manual timing evidence not yet added to repository |
 | Reviewer | Pending |
-| Final status | NOT RUN |
+| Final status | User-reported measurements recorded; supporting timing evidence and trial order pending |
 
 ## Financial Assessment
 
@@ -111,23 +111,13 @@ Until sufficient sourced inputs are available, annual benefit, annual net benefi
 - Cost sources, where applicable.
 - Reviewer and review findings.
 
-## Schema Limitation
+## Evidence Status
 
-The scenario requirements specify null elapsed times before execution. However, the current cost-benefit schema requires numeric baseline, prototype and difference fields.
-
-The existing evidence/cost-benefit.yml uses explicitly labelled zero placeholders for schema compatibility.
-
-These placeholders are not measured results and must be replaced after actual execution.
-
-The original schema is preserved.
+The current cost-benefit schema permits null elapsed times before execution. The values above are the operator's reported full-task measurements, not the earlier preliminary pre-integration timings. The shared dashboard screenshot confirms the prototype alert but does not independently verify either stopwatch value. Add the stopwatch/manual evidence and trial order before treating the results as independently verified.
 
 ## Current Status
 
-NOT RUN.
-
-The experiment procedure is prepared, but actual prototype timing requires the integrated Scenario 09 transaction and dashboard implementation.
-
-No measured performance improvement, annual savings or financial payback is claimed.
+Phone Myat Htut reported a 0.4 s manual baseline and 0.6 s prototype time on the local candidate commit listed above. The observed difference is +0.2 s, so the prototype was slower in these reported trials. The candidate is not yet merged to main, and stopwatch evidence and trial order remain pending. No annual savings or financial payback is claimed.
 
 ## References
 

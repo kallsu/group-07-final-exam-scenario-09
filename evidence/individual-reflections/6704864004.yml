@@ -58,11 +58,14 @@
     },
     {
       "topic": "Limitations and remaining work",
-      "reflection": "My independent integration tools have been prepared and tested locally. However, the external MQTT connection, formal acceptance tests, failure recovery experiments and two clean end-to-end runs still require further verification. The cost-benefit experiment procedure is prepared, but actual baseline and prototype timings have not been measured. These results must be collected before claiming that the complete system meets the assessment requirements.",
+      "reflection": "My independent integration tools have been prepared and tested locally. Subsequent project-team checks exercised C01-C09 and F01-F04 on the local stack. Two isolated local end-to-end runtime checks also passed on the current working tree, but they are not official GitHub Actions records for a merged revision. The required public MQTT C20 run still receives no QoS 1 acknowledgement, and the official merge workflow and ZIP remain outstanding. I later repeated the manual and prototype timing trials on local candidate commit 0616f29f6885af8420536c598508d636345d37e9, using the same browser-based stopwatch. Phone Myat Htut reported 0.4 s manual and 0.6 s prototype (+0.2 s, prototype slower). Stopwatch evidence and trial order still need to be archived, so these results remain user-reported and not independently verified. Full rubric completion should not be claimed until the remaining limitations are addressed.",
       "evidence_refs": [
         "integration/TEST_PLAN.md",
         "integration/FAILURE_RUNBOOK.md",
-        "integration/COST_EXPERIMENT.md"
+        "integration/COST_EXPERIMENT.md",
+        "evidence/group-answer.yml",
+        "evidence/debugging.yml",
+        "evidence/cost-benefit.yml"
       ]
     }
   ],

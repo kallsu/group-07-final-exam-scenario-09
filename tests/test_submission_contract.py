@@ -81,6 +81,14 @@ class SubmissionContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "prototype minus baseline"):
             validate(self.root)
 
+    def test_unmeasured_cost_timings_and_difference_may_be_null(self):
+        self.replace("evidence/cost-benefit.yml", '"value": 60', '"value": null')
+        self.replace("evidence/cost-benefit.yml", '"value": 40', '"value": null')
+        self.replace("evidence/cost-benefit.yml", '"kind": "simulated"', '"kind": "unverified"')
+        self.replace("evidence/cost-benefit.yml", '"difference": -20', '"difference": null')
+
+        self.assertEqual(validate(self.root)["scenario_id"], "S09")
+
     def test_escaping_evidence_path_rejected(self):
         self.replace("evidence/group-answer.yml", "SCENARIO.md", "../SCENARIO.md")
         with self.assertRaisesRegex(ValueError, "Invalid repository path"):

@@ -23,7 +23,18 @@ class FakeRepo:
         self.fail_typed_write_event_ids = set()
         self.typed_effect_counts = {}
     def ensure_schema(self): pass
-    def record_trace(self, *args): self.traces.append(args)
+    def record_trace(
+        self, run_id, event_id, device_id, stage, outcome, error=None, safe_message=None
+    ):
+        self.traces.append({
+            "run_id": run_id,
+            "event_id": event_id,
+            "device_id": device_id,
+            "stage": stage,
+            "outcome": outcome,
+            "error": error,
+            "safe_message": safe_message,
+        })
     def save_telemetry(self, event):
         return self.save_telemetry_batch([event])
     def save_telemetry_batch(self, events):
@@ -71,7 +82,7 @@ class S09IngestionTests(unittest.TestCase):
         p=self.payload(); p.pop("value")
         self.ingestor.on_message(None,None,FakeMessage("128-354/s09/run-test-01/telemetry/TANK-01",json.dumps(p).encode()))
         self.assertEqual(self.repo.events,[])
-        self.assertTrue(any(t[4]=="rejected" for t in self.repo.traces))
+        self.assertTrue(any(t["outcome"]=="rejected" for t in self.repo.traces))
 
     # S09-C09: one compound source event is stored as two typed metrics.
     def test_c09_compound_fixture_is_saved_as_two_metrics_under_one_event_id(self):
@@ -96,7 +107,7 @@ class S09IngestionTests(unittest.TestCase):
         self.assertEqual(len(self.repo.raw_events),1)
         self.assertEqual(len(self.repo.events),1)
         self.assertEqual(self.repo.typed_effect_counts["s09-test-01:tank_level"],1)
-        self.assertTrue(any(t[3]=="database_duplicate" for t in self.repo.traces))
+        self.assertTrue(any(t["outcome"]=="duplicate" for t in self.repo.traces))
 
     # F-02 / S09-C24: injected typed-write failure keeps raw, but not typed.
     def test_typed_write_failure_keeps_raw_and_rejects_typed_row(self):
@@ -107,7 +118,7 @@ class S09IngestionTests(unittest.TestCase):
         self.ingestor.on_message(None,None,message)
         self.assertEqual(len(self.repo.raw_events),1)
         self.assertEqual(self.repo.events,[])
-        self.assertTrue(any(t[3]=="database_write_failed" for t in self.repo.traces))
+        self.assertTrue(any(t["stage"]=="persistence" and t["outcome"]=="failed" for t in self.repo.traces))
 
     # F-03 / S09-C25: string "bad" is rejected before raw or typed insertion.
     def test_bad_string_value_is_rejected_without_save(self):
@@ -118,7 +129,7 @@ class S09IngestionTests(unittest.TestCase):
         self.ingestor.on_message(None,None,message)
         self.assertEqual(self.repo.events,[])
         self.assertEqual(self.repo.raw_events,[])
-        self.assertTrue(any(t[3]=="message_rejected" for t in self.repo.traces))
+        self.assertTrue(any(t["stage"]=="validation" and t["outcome"]=="rejected" for t in self.repo.traces))
 
     # F-03 / S09-C25: corrected payload uses a fresh event ID.
     def test_corrected_data_with_fresh_id_is_saved(self):

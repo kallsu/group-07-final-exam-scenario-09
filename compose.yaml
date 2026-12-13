@@ -164,7 +164,7 @@ services:
       context: .
       dockerfile: backend-api/Dockerfile
     restart: unless-stopped
-    command: ["python", "-m", "s09.ingestion"]
+    command: ["python", "-m", "s09.ingestor"]
     environment:
       DATABASE_URL: postgresql://telemetry:telemetry@postgres:5432/telemetry
       S09_MQTT_HOST: public-broker

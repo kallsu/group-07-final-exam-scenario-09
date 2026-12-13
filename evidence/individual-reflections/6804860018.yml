@@ -57,5 +57,9 @@ reflections:
       - "s09/contracts.py"
       - "s09/simulator.py"
       - "tests/test_s09_simulator.py"
-ai_entry_ids: []
-integrity_confirmation: false
+ai_entry_ids:
+  - "AI-S09-SAI-01"
+  - "AI-S09-SAI-02"
+  - "AI-S09-SAI-03"
+  - "AI-S09-SAI-04"
+integrity_confirmation: true

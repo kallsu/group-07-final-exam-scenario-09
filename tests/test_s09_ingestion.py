@@ -2,7 +2,7 @@ import json
 import unittest
 
 from s09.contracts import make_telemetry_topic
-from s09.ingestion import S09Ingestion
+from s09.ingestor import S09Ingestor
 
 
 class FakeRepository:
@@ -47,7 +47,7 @@ def valid_payload(**updates):
 class S09IngestionTests(unittest.TestCase):
     def setUp(self):
         self.repository = FakeRepository()
-        self.ingestion = S09Ingestion(repository=self.repository, run_id="s09-test-01")
+        self.ingestion = S09Ingestor(repository=self.repository, run_id="s09-test-01")
         self.topic = make_telemetry_topic("TANK-01", "s09-test-01")
 
     def test_valid_event_is_persisted_and_traced(self):

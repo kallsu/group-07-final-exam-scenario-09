@@ -46,6 +46,8 @@ class S09RuleTests(unittest.TestCase):
         result = evaluate_tank_rules({"tank_level": 900, "pressure": 310})
         self.assertEqual(result["actuators"]["INLET-01"], "closed")
         self.assertEqual(result["actuators"]["SAFETY-01"], "closed")
+        self.assertNotIn("PUMP-01", result["actuators"])
+        self.assertNotIn("pump_high", result["status"])
         self.assertEqual(result["effects"]["flow_rate"], Decimal("0"))
 
     def test_all_four_commands_return_expected_state_and_effect(self):

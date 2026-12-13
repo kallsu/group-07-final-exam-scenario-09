@@ -1,7 +1,7 @@
 student_id: "6704864036"
 reflections:
   - topic: "My implementation contribution"
-    reflection: "I implemented the W4 S09 API and dashboard changes in commit ff0634c: FastAPI routes and safe error responses (s09/api.py), operator authorization (s09/auth.py), MQTT command/state handling (s09/mqtt.py), the dashboard and client script, Nginx routing, and API/frontend tests. The dashboard presents readings, balance, transactions, discrepancies, and separates command acceptance from device confirmation. In this review, all six API tests were skipped because DATABASE_URL was unset; the frontend test could not run because Node.js was unavailable; and shared F-04 evidence remains NOT RUN. I do not claim those checks passed."
+    reflection: "I implemented the W4 S09 API and dashboard changes in commit ff0634c: FastAPI routes and safe error responses (s09/api.py), operator authorization (s09/auth.py), MQTT command/state handling (s09/mqtt.py), the dashboard and client script, Nginx routing, and API/frontend tests. The dashboard presents readings, balance, transactions, discrepancies, and separates command acceptance from device confirmation. The API unit-test command `python -m unittest discover -s tests -p \"test_s09_api.py\" -v` passed all six tests after I set a temporary placeholder DATABASE_URL; these tests use a fake repository and do not verify live PostgreSQL. The frontend test command `node --test .\\tests\\test_s09_frontend.mjs` passed all three checks with Node v26.15.0 (the project specifies Node 22). I also completed the live F-04 API/SQL outage-and-recovery check: the API returned a safe 503 while PostgreSQL was stopped, then returned the same stored flow_rate event after recovery. The event was present in both raw and typed SQL. Dashboard behavior during the outage was not separately verified; details are in evidence/debugging.yml."
     evidence_refs:
       - "s09/api.py"
       - "s09/auth.py"
@@ -13,7 +13,7 @@ reflections:
       - "tests/test_s09_api.py"
       - "tests/test_s09_frontend.mjs"
   - topic: "Technical decisions, testing and learning"
-    reflection: "For F-04, I chose to return a safe HTTP 503 without database details and show a retrieval error in the dashboard instead of blank or misleading data. The code includes that handling, but the live F-04 recovery case remains unverified. I learned to align backend error responses with clear UI states and to distinguish implemented behavior from observed test results."
+    reflection: "For F-04, I chose to return a safe HTTP 503 without database details and show a retrieval error in the dashboard instead of blank or misleading data. The live API/SQL check confirmed the safe 503 during the PostgreSQL outage and that the same stored flow_rate event was readable after recovery. I did not separately verify the dashboard during the outage. I learned to align backend error responses with clear UI states and to distinguish implemented behavior from observed test results."
     evidence_refs:
       - "s09/api.py"
       - "frontend-web/scripts/s09.js"
