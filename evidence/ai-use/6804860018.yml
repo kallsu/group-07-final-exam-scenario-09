@@ -25,7 +25,6 @@ entries:
       - "tests/test_s09_contracts.py"
       - "tests/test_s09_rules.py"
       - "tests/test_s09_simulator.py"
-      - "https://github.com/kallsu/group-07-final-exam-scenario-09/pull/4"
     limitations: "This entry summarises the project-planning and repository-review interaction visible in the current project conversation. It does not claim that every item in the work checklist is finished."
 
   - id: "AI-S09-SAI-02"

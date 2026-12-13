@@ -13,5 +13,11 @@ reflections:
     evidence_refs:
       - "tests/test_s09_ingestion.py"
       - "SCENARIO.md"
-ai_entry_ids: []
-integrity_confirmation: false
+ai_entry_ids:
+  - "AI-S09-ZAY-MERGE-01"
+  - "AI-S09-ZAY-GIT-02"
+  - "AI-S09-ZAY-DOCKER-03"
+  - "AI-S09-ZAY-FRONTEND-04"
+  - "AI-S09-ZAY-TOKEN-05"
+  - "AI-S09-ZAY-EVIDENCE-06"
+integrity_confirmation: true

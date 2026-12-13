@@ -98,7 +98,7 @@ class S09Repository:
         return row is not None
 
     @staticmethod
-    def telemetry_status(event: dict[str, Any]) -> str:
+    def telemetry_status(event: dict[str, Any], pressure_kpa: object | None = None) -> str:
         metric = event["metric"]
         value = Decimal(str(event["numeric_value"]))
         if metric == "tank_level" and value >= 900:
@@ -106,6 +106,8 @@ class S09Repository:
         if metric == "oil_temperature" and value > 40:
             return "cooling_required"
         if metric == "flow_rate" and value < 20:
+            if pressure_kpa is not None and Decimal(str(pressure_kpa)) > 300:
+                return "safety_shutdown"
             return "pump_increase_required"
         if metric == "pressure" and value > 300:
             return "safety_valve_close_required"
@@ -127,7 +129,24 @@ class S09Repository:
 
         with self.connection() as conn:
             inserted = True
+            pressure_kpa = next(
+                (event["numeric_value"] for event in events if event["metric"] == "pressure"),
+                None,
+            )
             for event in events:
+                if event["metric"] == "flow_rate" and pressure_kpa is None:
+                    pressure_row = conn.execute(
+                        """
+                        SELECT numeric_value
+                        FROM s09_telemetry
+                        WHERE run_id = %s AND tank_id = %s AND metric = 'pressure'
+                        ORDER BY observed_at DESC, processed_at DESC
+                        LIMIT 1
+                        """,
+                        (event["run_id"], event["tank_id"]),
+                    ).fetchone()
+                    if pressure_row is not None:
+                        pressure_kpa = pressure_row["numeric_value"]
                 inlet_closed = event["metric"] == "tank_level" and Decimal(
                     str(event["numeric_value"])
                 ) >= 900
@@ -147,7 +166,7 @@ class S09Repository:
                         event["metric"],
                         event["numeric_value"],
                         event["unit"],
-                        self.telemetry_status(event),
+                        self.telemetry_status(event, pressure_kpa),
                         inlet_closed,
                         event["observed_at"],
                     ),
