@@ -1,6 +1,6 @@
 # Thein Htet Aung — individual reflection
-# DRAFT ONLY: Replace each TODO with your own truthful reflection and evidence links.
-# Set integrity_confirmation to true only after you personally review and confirm the statement.
+# The integrity confirmation below was already present; the later AI-use links
+# were added by the assistant and are not evidence of a new personal review.
 student_id: "6804860006"
 reflections:
   - topic: "My implementation contribution"
@@ -22,4 +22,13 @@ ai_entry_ids:
   - "AI-S09-MEMBER03-EVIDENCE-01"
   - "AI-S09-MEMBER03-BALANCE-02"
   - "AI-S09-MEMBER03-SCHEMA-03"
+  - "AI-S09-MEMBER03-REFLECTION-04"
+  - "AI-S09-MEMBER03-CONFIRMATION-05"
+  - "AI-S09-MEMBER03-LIVE-GUIDE-06"
+  - "AI-S09-MEMBER03-BROWSER-GUIDE-07"
+  - "AI-S09-MEMBER03-REDESIGN-08"
+  - "AI-S09-MEMBER03-TEAM-GUIDE-09"
+  - "AI-S09-MEMBER03-GUIDE-STEPS-10"
+  - "AI-S09-MEMBER03-MEMBER-GUIDES-11"
+  - "AI-S09-MEMBER03-REVIEW-12"
 integrity_confirmation: true
