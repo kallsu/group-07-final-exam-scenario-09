@@ -31,6 +31,20 @@ Open [the baseline API readiness endpoint](http://127.0.0.1:18000/api/v1/health)
 
 The S09 services share `S09_RUN_ID` (default `s09-local-demo`). To enable receipt, dispatch, discrepancy and actuator-command actions, set `S09_OPERATOR_TOKEN` before starting Compose; keep it private and enter the same value in the S09 page. `S09_VIEWER_TOKEN` is optional and permits read-only role checks.
 
+### Browser demonstration
+
+The [S09 dashboard](http://127.0.0.1:18080/s09.html) provides a guided selector for US-01 through US-06 and F-01 through F-04, plus a stopwatch for US-07. It uses the actual configured MQTT broker, simulator, ingestion service and PostgreSQL; it does not fabricate a pass or assessment evidence. The stack still needs to be started once before opening the page.
+
+1. Copy `.env.s09.example` to `.env.s09`. Set a fresh synthetic `S09_RUN_ID` and separate private operator and viewer tokens. Set `S09_ENABLE_BROWSER_DEMO=true` and `S09_ENABLE_FAULT_INJECTION=true` for a disposable demonstration.
+2. Start the stack with `docker compose --env-file .env.s09 up --build --wait`. To use the required public broker for assessed evidence, instead include `-f compose.yaml -f compose.s09.external.yaml` before `up`. The default broker is local and is not a substitute for the assessed public-broker run.
+3. Open the dashboard, enter the operator token, select a case and choose **Run selected case**. The evidence panel shows the actual observer messages, raw row, typed SQL rows, ingestion trace and relevant command or movement results. Use **Test an adjacent boundary** to inject custom readings and use the movement forms for transaction and discrepancy boundaries. Download observations before resetting. The browser observer is a separate MQTT subscriber; its last 500 observations are kept in API memory and are lost on restart or reset.
+4. Fixed fixture and transaction IDs require a clean run. **Reset this run** asks for confirmation, resets the synthetic simulator over MQTT, then deletes only the configured run's S09 rows. It does not delete other runs or the shared tank definition. The simulator may immediately publish fresh readings. Do not use a shared run or run demonstrations concurrently.
+5. For C30 use the same operator, task and stopwatch procedure in both trials. Stop each timer only after confirming the correct answer; download the actual measurements and transfer them to `evidence/cost-benefit.yml`. Unsupported projections stay null.
+
+F-02 uses the existing one-shot typed SQL write fault; the original event remains missed unless explicitly replayed. F-04 injects a single failure at the API's SQL read boundary; it does **not** stop PostgreSQL. The panel shows the safe 503 and the same event read after the injected failure. The guided cases do not automatically perform adjacent-boundary tests, two clean assessment runs, or create the required group evidence files; collect and verify those separately.
+
+Browser demo endpoints are disabled by default and require the operator token. The simulator reset message is synthetic and unauthenticated on MQTT, as are the other public-broker messages; never connect real equipment, real data or credentials to this broker. Disable both test flags when finished. The default web port binds to `127.0.0.1`; use browser responsive mode at 390 CSS pixels for a phone-sized view. A physical phone requires a separately secured network configuration.
+
 If startup fails, check `docker compose ps` and `docker compose logs gateway ingestion postgres backend s09-api s09-simulator s09-ingestion frontend`. Check the port mappings and use the browser's API requests to distinguish an empty history from a failed read. Restart with `docker compose down` followed by the startup command. This retains SQL data. For a disposable test, start with `docker compose -p s09-replay up --build --wait` and finish with `docker compose -p s09-replay down --volumes`. This erases that test project's database.
 
 The S09 tables are created by Compose on a fresh PostgreSQL volume. If the stack already has an initialized volume, apply the additive S09 schema once from the repository root:

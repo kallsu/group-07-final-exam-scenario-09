@@ -136,6 +136,7 @@ services:
       S09_OPERATOR_TOKEN: "${S09_OPERATOR_TOKEN:-}"
       S09_VIEWER_TOKEN: "${S09_VIEWER_TOKEN:-}"
       S09_ENABLE_FAULT_INJECTION: "${S09_ENABLE_FAULT_INJECTION:-false}"
+      S09_ENABLE_BROWSER_DEMO: "${S09_ENABLE_BROWSER_DEMO:-false}"
     depends_on:
       postgres:
         condition: service_healthy
@@ -156,6 +157,7 @@ services:
       S09_MQTT_HOST: public-broker
       S09_MQTT_PORT: "1883"
       S09_RUN_ID: "${S09_RUN_ID:-s09-local-demo}"
+      S09_ENABLE_BROWSER_DEMO: "${S09_ENABLE_BROWSER_DEMO:-false}"
     depends_on:
       public-broker:
         condition: service_healthy

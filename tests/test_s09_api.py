@@ -60,6 +60,11 @@ class FakeRepo:
         self.commands[command_id]["state"] = "publication_failed"
     def get_command(self, run_id, command_id): return self.commands.get(command_id)
     def inject_typed_write_failure(self, run_id, event_id): return None
+    def raw_event(self, run_id, event_id): return None
+    def event_telemetry(self, run_id, event_id): return []
+    def event_trace(self, run_id, event_id): return []
+    def event_movements(self, run_id, event_id): return {"transactions": [], "discrepancies": []}
+    def reset_run(self, run_id): self.reset_id = run_id
 
 
 class FakeMqtt:
@@ -158,6 +163,50 @@ class S09ApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 503)
         self.assertNotIn("private database", response.text)
         self.assertIn('"database_unavailable"', response.text)
+
+    def test_browser_demo_is_operator_only_and_opt_in(self):
+        headers = {"Authorization": "Bearer test-operator-token"}
+        self.assertEqual(self.client.get("/api/testing/demo", headers=headers).status_code, 404)
+        with patch.dict(os.environ, {"S09_ENABLE_BROWSER_DEMO": "true"}):
+            self.assertEqual(self.client.get("/api/testing/demo").status_code, 401)
+            self.assertEqual(self.client.get("/api/testing/demo", headers={
+                "Authorization": "Bearer test-viewer-token"}).status_code, 403)
+            self.assertEqual(self.client.get("/api/testing/demo", headers=headers).status_code, 200)
+
+    def test_read_failure_is_safe_and_does_not_prevent_recovery(self):
+        headers = {"Authorization": "Bearer test-operator-token"}
+        with patch.dict(os.environ, {"S09_ENABLE_BROWSER_DEMO": "true"}):
+            failed = self.client.get("/api/testing/read-probe/event-1?fail=true", headers=headers)
+            recovered = self.client.get("/api/testing/read-probe/event-1", headers=headers)
+        self.assertEqual(failed.status_code, 503)
+        self.assertNotIn("Injected", failed.text)
+        self.assertEqual(recovered.status_code, 200)
+        self.assertEqual(recovered.json()["event_id"], "event-1")
+
+    def test_reset_waits_for_simulator_and_scopes_database(self):
+        headers = {"Authorization": "Bearer test-operator-token"}
+        with patch.dict(os.environ, {"S09_ENABLE_BROWSER_DEMO": "true"}):
+            with patch("s09.demo.DemoObserver.reset_simulator", side_effect=ConnectionError("offline")):
+                self.assertEqual(self.client.post("/api/testing/reset", headers=headers).status_code, 503)
+                self.assertFalse(hasattr(self.repo, "reset_id"))
+            with patch("s09.demo.DemoObserver.reset_simulator"):
+                result = self.client.post("/api/testing/reset", headers=headers)
+        self.assertEqual(result.status_code, 200)
+        self.assertEqual(self.repo.reset_id, result.json()["run_id"])
+
+    def test_boundary_injection_validates_values_and_publishes_fixture(self):
+        headers = {"Authorization": "Bearer test-operator-token"}
+        with patch.dict(os.environ, {"S09_ENABLE_BROWSER_DEMO": "true"}):
+            with patch("s09.demo.DemoObserver.publish", return_value="topic") as publish:
+                good = self.client.post("/api/testing/fixtures/S09-X01", headers=headers,
+                                        json={"value": 899, "event_id": "boundary-1"})
+                bad = self.client.post("/api/testing/fixtures/S09-X01", headers=headers,
+                                       json={"value": -1})
+        self.assertEqual(good.status_code, 200)
+        self.assertEqual(publish.call_count, 1)
+        self.assertEqual(publish.call_args.args[0]["value"], 899)
+        self.assertEqual(good.json()["event_id"], "boundary-1")
+        self.assertEqual(bad.status_code, 400)
 
 
 if __name__ == "__main__":

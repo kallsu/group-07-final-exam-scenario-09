@@ -7,6 +7,7 @@ COPY backend-api/app ./app
 COPY configurations ./configurations
 COPY mqtt_connection.py ./
 COPY s09 ./s09
+COPY fixtures/scenario-cases.yml ./fixtures/scenario-cases.yml
 COPY database/registration.sql ./database/registration.sql
 COPY database/personal_access.sql ./database/personal_access.sql
 COPY database/s09.sql ./database/s09.sql
